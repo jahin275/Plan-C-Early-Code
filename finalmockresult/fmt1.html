@@ -212,6 +212,15 @@
             background: #ffe0b2 !important;
         }
 
+        .nayeem-row {
+            background: #ffe6e6 !important;
+            border-left: 4px solid #f44336;
+        }
+
+        .nayeem-row:hover {
+            background: #ffcccc !important;
+        }
+
         /* Footer */
         .footer {
             background: white;
@@ -306,7 +315,7 @@
             { name: "Wafiq Omar", college: "spsc", score: 33.75, correct: 35, wrong: 5, bangla: 8.5, english: 9, ict: 9.75, hm: 6.5, econ: 0, englishPass: "YES", disqualified: "NO", time: "38:54:00", tabs: 4, comment: "At Risk, Please give more effort" },
             { name: "Ifti", college: "Ntc", score: 33.25, correct: 35, wrong: 7, bangla: 11, english: 5.25, ict: 9.5, hm: 7.5, econ: 0, englishPass: "YES", disqualified: "NO", time: "45:00:00", tabs: 0, comment: "At Risk, Please give more effort" },
             { name: "Ifrad Ahmed", college: "Dhaka City College", score: 33.25, correct: 37, wrong: 15, bangla: 8.5, english: 6, ict: 8.25, hm: 0, econ: 10.5, englishPass: "YES", disqualified: "NO", time: "15:01", tabs: 0, comment: "At Risk, Please give more effort" },
-            { name: "Nayeem", college: "mgmhac", score: 31.5, correct: 33, wrong: 6, bangla: 8, english: 4.5, ict: 5.75, hm: 13.25, econ: 0, englishPass: "YES", disqualified: "NO", time: "31:37:00", tabs: 1, comment: "At Risk, Please give more effort" },
+            { name: "Nayeem", college: "mgmhac", score: 31.5, correct: 33, wrong: 6, bangla: 8, english: 4.5, ict: 5.75, hm: 13.25, econ: 0, englishPass: "YES", disqualified: "NO", time: "31:37:00", tabs: 1, comment: "If You Fail in English its Game Over at Start" },
             { name: "Anika Tabassum", college: "VNC", score: 31.25, correct: 37, wrong: 23, bangla: 8.25, english: 5.75, ict: 10.75, hm: 6.5, econ: 0, englishPass: "YES", disqualified: "NO", time: "36:02:00", tabs: 0, comment: "At Risk, Please give more effort" },
             { name: "Afia", college: "VNC", score: 28.75, correct: 31, wrong: 9, bangla: 8.25, english: 11, ict: 8.5, hm: 1, econ: 0, englishPass: "YES", disqualified: "NO", time: "45:00:00", tabs: 10, comment: "May Pass the MCQ, but you Written Scriptures may not be evaluated" },
             { name: "Mahir Shahriar", college: "NASCD", score: 24.5, correct: 27, wrong: 10, bangla: 8.75, english: 5.75, ict: 4.25, hm: 5.75, econ: 0, englishPass: "YES", disqualified: "NO", time: "40:27:00", tabs: 4, comment: "May Pass the MCQ, but you Written Scriptures may not be evaluated" },
@@ -322,11 +331,8 @@
 
         // ========== PROCESS DATA ==========
         const students = rawData.map(s => {
-            // Recompute English status based on rule: English < 5 => Fail
             const englishStatus = s.english >= 5 ? "Pass" : "Fail";
-            // MCQ status based on Score < 24 => Fail
             const mcqStatus = s.score >= 24 ? "Pass" : "Fail";
-            // Overall status
             let overall;
             if (s.disqualified === "YES") {
                 overall = "Disqualified";
@@ -338,20 +344,42 @@
             return { ...s, englishStatus, mcqStatus, overall };
         });
 
-        // Separate valid and disqualified
-        const validStudents = students.filter(s => s.overall !== "Disqualified");
-        const disqualifiedStudents = students.filter(s => s.overall === "Disqualified");
+        // ========== ORDERING ==========
+        // 1. Pass students (ranked by score descending)
+        // 2. Fail students (ranked by score descending, Nayeem last within fails)
+        // 3. Disqualified students (ranked by score descending)
+        const passStudents = students
+            .filter(s => s.overall === "Pass")
+            .sort((a, b) => b.score - a.score);
 
-        // Sort valid by score descending
-        validStudents.sort((a, b) => b.score - a.score);
+        const failStudents = students
+            .filter(s => s.overall === "Fail")
+            .sort((a, b) => b.score - a.score);
 
-        // Assign ranks to valid students
-        validStudents.forEach((s, idx) => s.rank = idx + 1);
-        // Disqualified get rank "-"
+        // Move Nayeem to the very bottom of the fail tier
+        const nayeemIndex = failStudents.findIndex(s => s.name === "Nayeem");
+        let nayeem = null;
+        if (nayeemIndex > -1) {
+            nayeem = failStudents.splice(nayeemIndex, 1)[0];
+        }
+
+        const disqualifiedStudents = students
+            .filter(s => s.overall === "Disqualified")
+            .sort((a, b) => b.score - a.score);
+
+        // Assign ranks for pass students
+        passStudents.forEach((s, idx) => s.rank = idx + 1);
+        // Fail and disqualified students get rank "-"
+        failStudents.forEach(s => s.rank = "-");
         disqualifiedStudents.forEach(s => s.rank = "-");
+        if (nayeem) nayeem.rank = "-";
 
-        // Combine for display: valid first, then disqualified
-        const displayStudents = [...validStudents, ...disqualifiedStudents];
+        const displayStudents = [
+            ...passStudents,
+            ...failStudents,
+            ...(nayeem ? [nayeem] : []),
+            ...disqualifiedStudents
+        ];
 
         // ========== RENDER SUMMARY ==========
         function renderSummary() {
@@ -401,8 +429,10 @@
                 if (s.overall === "Disqualified") {
                     tr.classList.add('disqualified-row');
                 }
+                if (s.name === "Nayeem") {
+                    tr.classList.add('nayeem-row');
+                }
 
-                // Rank badge
                 let rankHtml = '';
                 if (s.rank === "-") {
                     rankHtml = '<span class="rank-badge" style="background:#ff9800;">–</span>';
@@ -414,12 +444,11 @@
                     rankHtml = `<span class="rank-badge ${rankClass}">${s.rank}</span>`;
                 }
 
-                // Status badges
-                const englishBadge = s.englishStatus === "Pass" 
-                    ? '<span class="status-pass">Pass</span>' 
+                const englishBadge = s.englishStatus === "Pass"
+                    ? '<span class="status-pass">Pass</span>'
                     : '<span class="status-fail">Fail</span>';
-                const mcqBadge = s.mcqStatus === "Pass" 
-                    ? '<span class="status-pass">Pass</span>' 
+                const mcqBadge = s.mcqStatus === "Pass"
+                    ? '<span class="status-pass">Pass</span>'
                     : '<span class="status-fail">Fail</span>';
                 let overallBadge;
                 if (s.overall === "Pass") overallBadge = '<span class="status-pass">Pass</span>';
