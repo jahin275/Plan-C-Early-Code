@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>The Plan C Mock Leaderboard 1</title>
+
+<!-- MathJax -->
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'],['\\(','\\)']],
+    displayMath: [['$$','$$'],['\\[','\\]']],
+    processEscapes: true
+  },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<style>
+/* ───────────── Reset & base ───────────── */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;-webkit-tap-highlight-color:transparent}
+html{font-size:16px}
+body{
+  background:linear-gradient(135deg,#4a6fa5 0%,#2c3e50 100%);
+  min-height:100vh;padding:12px;color:#333;
+  overscroll-behavior-y:contain;
+  -webkit-font-smoothing:antialiased;
+}
+button,input{touch-action:manipulation}
+img{max-width:100%;height:auto}
+
+/* ───────────── Loading overlay + Snake game ───────────── */
+#loadingOverlay{
+  position:fixed;inset:0;z-index:9999;
+  background:radial-gradient(circle at 30% 20%,#3b5998 0%,#1e2a44 55%,#0f1a2e 100%);
+  display:flex;align-items:center;justify-content:center;
+  padding:16px;
+  transition:opacity .45s ease,visibility .45s ease;
+}
+#loadingOverlay.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.loading-content{
+  text-align:center;color:#fff;
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+  max-width:100%;
+}
+.snake-title{
+  font-size:1.35rem;font-weight:800;letter-spacing:.2px;
+  background:linear-gradient(135deg,#7dd3fc,#4ade80);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;
+  text-shadow:0 2px 20px rgba(74,222,128,.25);
+}
+.snake-subtitle{font-size:.82rem;color:#a5b4ce;margin-top:-4px}
+.snake-score-box{
+  background:rgba(74,222,128,.12);
+  border:1px solid rgba(74,222,128,.35);
+  padding:8px 20px;border-radius:22px;
+  font-size:.82rem;font-weight:700;color:#7ee2a5;
+  letter-spacing:.5px;
+  display:flex;align-items:center;gap:8px;
+}
+.snake-score-box::before{
+  content:'';width:6px;height:6px;border-radius:50%;
+  background:#4ade80;box-shadow:0 0 8px #4ade80;
+  animation:pulse 1.4s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.snake-score-box span{color:#fff;font-size:1rem}
+#snakeCanvas{
+  display:block;
+  background:#0b1220;
+  border-radius:14px;
+  box-shadow:
+    0 0 0 3px rgba(74,111,165,.35),
+    0 12px 40px rgba(0,0,0,.5),
+    0 0 60px rgba(74,222,128,.08);
+  max-width:100%;height:auto;
+  touch-action:none;
+  user-select:none;
+}
+.snake-hint{
+  font-size:.72rem;color:#8ea3c4;
+  letter-spacing:.3px;
+  margin-top:-2px;
+}
+.loading-error{
+  background:rgba(244,67,54,.15);
+  border:1px solid rgba(244,67,54,.4);
+  color:#ffcdd2;
+  padding:12px 18px;border-radius:10px;
+  font-size:.82rem;max-width:380px;text-align:center;
+}
+.loading-error strong{color:#ff8a80;display:block;margin-bottom:4px}
+.retry-btn{
+  margin-top:6px;padding:9px 22px;
+  background:linear-gradient(135deg,#4a6fa5,#2c3e50);
+  color:#fff;border:none;border-radius:22px;
+  font-weight:700;font-size:.82rem;cursor:pointer;
+  min-height:40px;
+  transition:transform .15s;
+}
+.retry-btn:active{transform:translateY(1px)}
+
+/* ───────────── Layout ───────────── */
+.container{max-width:1280px;margin:0 auto}
+
+/* ───────────── Header ───────────── */
+header{text-align:center;margin-bottom:18px;padding:4px 0}
+header h1{
+  color:#fff;font-size:1.8rem;line-height:1.2;
+  text-shadow:2px 2px 6px rgba(0,0,0,.35);
+}
+header p{color:#e0e7ff;font-size:.9rem;margin-top:6px}
+
+/* ───────────── Search ───────────── */
+.search-section{
+  background:#fff;padding:14px;border-radius:14px;
+  box-shadow:0 8px 24px rgba(0,0,0,.18);
+  margin-bottom:16px;
+}
+.search-row{display:flex;gap:8px;flex-wrap:wrap}
+.search-section input{
+  flex:1 1 240px;min-width:0;
+  padding:12px 16px;border:3px solid #4a6fa5;border-radius:50px;
+  font-size:16px;outline:none;background:#fafbff;
+  transition:border-color .2s;
+}
+.search-section input:focus{border-color:#2c3e50;background:#fff}
+.search-section button{
+  flex:0 0 auto;
+  padding:12px 26px;border:none;border-radius:50px;
+  background:linear-gradient(135deg,#4a6fa5,#2c3e50);
+  color:#fff;font-weight:700;font-size:16px;cursor:pointer;
+  min-height:48px;transition:transform .15s,box-shadow .15s;
+}
+.search-section button:active{transform:translateY(1px)}
+@media(hover:hover){
+  .search-section button:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(74,111,165,.4)}
+}
+
+/* ───────────── Cards ───────────── */
+.card{
+  background:#fff;border-radius:14px;
+  box-shadow:0 8px 24px rgba(0,0,0,.18);
+  padding:16px;margin-bottom:16px;overflow:hidden;
+}
+.card h2{color:#4a6fa5;font-size:1.25rem;margin-bottom:14px;text-align:center}
+
+/* ───────────── Leaderboard table ───────────── */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+table.lb{width:100%;border-collapse:collapse;font-size:.84rem;min-width:520px}
+table.lb th{
+  background:linear-gradient(135deg,#4a6fa5,#2c3e50);color:#fff;
+  padding:10px 8px;text-align:left;white-space:nowrap;font-weight:600;
+}
+table.lb th:first-child{border-radius:8px 0 0 0}
+table.lb th:last-child{border-radius:0 8px 0 0}
+table.lb td{padding:9px 8px;border-bottom:1px solid #f0f0f0;vertical-align:middle}
+table.lb tr:nth-child(even){background:#f9fafc}
+table.lb tr:active{background:#eef4ff}
+@media(hover:hover){table.lb tr:hover{background:#eef4ff}}
+.rank-b{display:inline-block;min-width:24px;height:24px;line-height:24px;
+  text-align:center;border-radius:12px;background:#eef2f8;color:#4a6fa5;
+  font-weight:700;font-size:.78rem;padding:0 6px}
+.rank-1{background:linear-gradient(135deg,#FFD700,#FFA500);color:#4a3500}
+.rank-2{background:linear-gradient(135deg,#C0C0C0,#A9A9A9);color:#2c2c2c}
+.rank-3{background:linear-gradient(135deg,#CD7F32,#A0522D);color:#fff}
+.pass{color:#2E7D32;background:#E8F5E9;padding:3px 9px;border-radius:11px;
+  font-weight:700;font-size:.72rem;white-space:nowrap}
+.fail{color:#C62828;background:#FFEBEE;padding:3px 9px;border-radius:11px;
+  font-weight:700;font-size:.72rem;white-space:nowrap}
+
+/* ───────────── Detail view ───────────── */
+.detail-header{
+  background:linear-gradient(135deg,#4a6fa5,#2c3e50);color:#fff;
+  padding:16px;border-radius:12px;margin-bottom:14px;
+}
+.detail-header .name-row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.detail-header h2{color:#fff;font-size:1.3rem;margin:0;text-align:left}
+.detail-header .rank-tag{
+  background:rgba(255,255,255,.2);padding:5px 12px;border-radius:20px;
+  font-weight:700;font-size:.82rem;white-space:nowrap;
+}
+.detail-header .college{font-size:.85rem;opacity:.9;margin-top:4px}
+.detail-header .exam{font-size:.78rem;opacity:.85;margin-top:2px}
+
+.info-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+  gap:8px;margin-bottom:12px;
+}
+.info-box{background:#f6f8fc;border-radius:10px;padding:10px 12px}
+.info-box .lbl{font-size:.62rem;text-transform:uppercase;color:#8492a6;
+  letter-spacing:.6px;font-weight:700}
+.info-box .val{font-size:1rem;font-weight:800;color:#2c3e50;margin-top:3px}
+.info-box .val.pass{color:#2E7D32}
+.info-box .val.fail{color:#C62828}
+
+/* Section titles */
+.section-title{
+  color:#4a6fa5;font-size:1rem;margin:16px 0 10px;
+  padding-bottom:6px;border-bottom:2px solid #f0f0f0;
+  display:flex;justify-content:space-between;align-items:baseline;gap:8px;
+}
+.section-title .total-info{font-size:.74rem;color:#8492a6;font-weight:700}
+
+/* Subject breakdown */
+.subject-breakdown{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:12px}
+@media(min-width:600px){.subject-breakdown{grid-template-columns:1fr 1fr}}
+
+.subj-row{
+  background:#f6f8fc;border-radius:10px;padding:11px 13px;
+  border-left:4px solid #4a6fa5;
+}
+.subj-row.pass{border-left-color:#4CAF50}
+.subj-row.warn{border-left-color:#ffb300}
+.subj-row.fail{border-left-color:#F44336}
+.subj-row.na{background:#fafbfc;border-left-color:#d0d7e2;opacity:.65}
+
+.subj-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.subj-name{font-weight:700;color:#2c3e50;font-size:.88rem}
+.subj-marks{font-weight:800;color:#2c3e50;font-size:.95rem}
+.subj-meta{font-size:.7rem;color:#8492a6;font-weight:700;text-transform:uppercase;letter-spacing:.3px}
+.subj-bar-bg{background:#e5ecf5;height:6px;border-radius:3px;overflow:hidden;margin-top:6px}
+.subj-bar-fill{height:100%;border-radius:3px;transition:width .35s}
+.subj-bar-fill.good{background:#4CAF50}
+.subj-bar-fill.mid{background:#ffb300}
+.subj-bar-fill.bad{background:#F44336}
+
+/* Test details */
+.test-details{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:14px;
+}
+@media(min-width:640px){.test-details{grid-template-columns:repeat(6,1fr)}}
+.test-detail-item{background:#f6f8fc;border-radius:8px;padding:9px 8px;text-align:center}
+.test-detail-item.alert{background:#FFF3E0}
+.test-detail-item.ok{background:#E8F5E9}
+.test-detail-item .lbl{font-size:.58rem;text-transform:uppercase;color:#8492a6;letter-spacing:.4px;font-weight:700}
+.test-detail-item .val{font-size:.92rem;font-weight:800;color:#2c3e50;margin-top:3px}
+.test-detail-item.alert .val{color:#E65100}
+.test-detail-item.ok .val{color:#2E7D32}
+
+/* Feedback */
+.feedback-box{
+  background:#fff8e1;border-left:4px solid #ffb300;border-radius:8px;
+  padding:11px 14px;font-size:.86rem;line-height:1.5;margin-bottom:12px;
+}
+.na-box{
+  background:#fff3e0;border-left:4px solid #ff9800;border-radius:8px;
+  padding:12px 14px;font-size:.88rem;color:#7a4a00;margin-bottom:12px;
+}
+
+/* Filter bar */
+.filter-bar{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.filter-btn{
+  flex:1 1 auto;min-width:110px;
+  padding:9px 14px;border:2px solid #dde6f3;border-radius:22px;
+  background:#eef2f8;color:#4a6fa5;font-size:.82rem;font-weight:700;
+  cursor:pointer;min-height:42px;transition:all .15s;
+}
+.filter-btn.active{background:linear-gradient(135deg,#4a6fa5,#2c3e50);
+  color:#fff;border-color:transparent}
+
+/* Subject accordion cards */
+.subject-card{
+  background:#fff;border:1px solid #e5ecf5;border-radius:12px;
+  margin-bottom:10px;overflow:hidden;
+}
+.subject-header{
+  display:flex;align-items:center;gap:10px;
+  padding:13px 14px;cursor:pointer;background:#f6f8fc;
+  min-height:52px;transition:background .15s;
+  user-select:none;
+}
+.subject-header:active{background:#e8eefc}
+@media(hover:hover){.subject-header:hover{background:#e8eefc}}
+.subject-name{font-weight:700;color:#2c3e50;flex:1;font-size:.94rem}
+.subject-score{font-size:.78rem;font-weight:700;padding:3px 9px;
+  border-radius:11px;white-space:nowrap}
+.subject-score.good{background:#E8F5E9;color:#2E7D32}
+.subject-score.mid{background:#FFF3E0;color:#E65100}
+.subject-score.bad{background:#FFEBEE;color:#C62828}
+.chevron{
+  width:22px;height:22px;display:flex;align-items:center;justify-content:center;
+  color:#8492a6;font-size:.8rem;transition:transform .2s;
+}
+.subject-card.open .chevron{transform:rotate(180deg)}
+.subject-body{display:none}
+.subject-card.open .subject-body{display:block}
+
+/* Question card */
+.question-card{
+  padding:12px 14px;border-bottom:1px solid #f0f0f0;font-size:.86rem;
+  border-left:4px solid transparent;
+}
+.question-card:last-child{border-bottom:none}
+.question-card.correct{border-left-color:#4CAF50;background:#fafffa}
+.question-card.wrong{border-left-color:#F44336;background:#fffafa}
+.q-head{display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.q-num{font-weight:800;color:#4a6fa5;font-size:.82rem}
+.q-badge{
+  font-size:.68rem;font-weight:700;padding:2px 8px;border-radius:9px;
+  text-transform:uppercase;letter-spacing:.4px;
+}
+.q-badge.correct{background:#E8F5E9;color:#2E7D32}
+.q-badge.wrong{background:#FFEBEE;color:#C62828}
+.q-text{
+  white-space:pre-line;line-height:1.55;color:#2c3e50;
+  margin-bottom:8px;font-size:.88rem;
+}
+.q-options{display:flex;flex-direction:column;gap:5px}
+.opt{
+  padding:7px 11px;border-radius:8px;background:#f6f8fc;
+  border:1.5px solid transparent;font-size:.85rem;line-height:1.4;
+  display:flex;align-items:flex-start;gap:8px;
+}
+.opt-letter{font-weight:800;color:#4a6fa5;flex:0 0 auto}
+.opt-text{flex:1;min-width:0;word-break:break-word}
+.opt.correct{background:#E8F5E9;border-color:#4CAF50;color:#1B5E20}
+.opt.correct .opt-letter{color:#2E7D32}
+.opt.wrong{background:#FFEBEE;border-color:#F44336;color:#B71C1C}
+.opt.wrong .opt-letter{color:#C62828}
+.opt-tag{
+  font-size:.66rem;font-weight:800;padding:2px 7px;border-radius:8px;
+  white-space:nowrap;flex:0 0 auto;align-self:flex-start;
+}
+.opt-tag.you-correct{background:#4CAF50;color:#fff}
+.opt-tag.you-wrong{background:#F44336;color:#fff}
+.opt-tag.answer-key{background:#2E7D32;color:#fff}
+
+/* Back */
+.back-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:11px 22px;border:none;border-radius:24px;
+  background:linear-gradient(135deg,#4a6fa5,#2c3e50);color:#fff;
+  font-weight:700;cursor:pointer;font-size:.9rem;margin-top:14px;
+  min-height:44px;transition:transform .15s;
+}
+.back-btn:active{transform:translateY(1px)}
+@media(hover:hover){.back-btn:hover{transform:translateY(-2px)}}
+
+/* Sheet link */
+.sheet-link{
+  display:flex;align-items:center;gap:8px;
+  padding:11px 14px;background:#eef2f8;border-radius:10px;
+  margin-top:12px;color:#4a6fa5;text-decoration:none;
+  font-weight:700;font-size:.86rem;
+}
+.sheet-link:active{background:#dde6f3}
+@media(hover:hover){.sheet-link:hover{background:#dde6f3}}
+
+/* Loading state inside detail */
+.loading{text-align:center;padding:30px 16px;color:#8492a6;font-size:.9rem}
+.spinner{
+  width:32px;height:32px;border:3px solid #e0e7ff;border-top-color:#4a6fa5;
+  border-radius:50%;margin:0 auto 12px;animation:spin .8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Hide correct when wrong-only */
+.detail-view.wrong-only .question-card.correct{display:none}
+
+/* ───────────── Mobile fine-tuning ───────────── */
+@media(max-width:480px){
+  header h1{font-size:1.45rem}
+  .search-section input{font-size:16px}
+  .card{padding:13px}
+  .card h2{font-size:1.1rem}
+  .info-grid{grid-template-columns:repeat(2,1fr);gap:6px}
+  .info-box{padding:8px 10px}
+  .info-box .val{font-size:.92rem}
+  .q-text{font-size:.85rem}
+  .opt{font-size:.82rem;padding:6px 9px}
+  table.lb{font-size:.78rem}
+  table.lb th,table.lb td{padding:8px 6px}
+  .snake-title{font-size:1.1rem}
+  .snake-subtitle{font-size:.74rem}
+  #snakeCanvas{max-width:min(92vw,340px)}
+}
+
+/* ───────────── Desktop enhancement ───────────── */
+@media(min-width:900px){
+  .container{padding:6px}
+  header h1{font-size:2.2rem}
+  .info-grid{grid-template-columns:repeat(3,1fr)}
+  .q-text{font-size:.92rem}
+  .snake-title{font-size:1.6rem}
+  .snake-subtitle{font-size:.9rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ LOADING OVERLAY WITH SNAKE ═══════════ -->
+<div id="loadingOverlay">
+  <div class="loading-content">
+    <h1 class="snake-title">The Plan C Mock Leaderboard 1</h1>
+    <p class="snake-subtitle">Fetching results — play snake while you wait!</p>
+
+    <div class="snake-score-box">Score: <span id="snakeScore">0</span></div>
+
+    <canvas id="snakeCanvas" width="320" height="320"></canvas>
+
+    <div class="snake-hint" id="snakeHint">↑ ↓ ← → &nbsp;·&nbsp; or swipe on the board</div>
+
+    <div id="loadingError" class="loading-error" style="display:none;"></div>
+  </div>
+</div>
+
+<!-- ═══════════ MAIN CONTENT ═══════════ -->
+<div class="container" id="mainContent" style="display:none;">
+  <header>
+    <h1>The Plan C Mock Leaderboard 1</h1>
+    <p>Combined Rank List &amp; Detailed Answer Review</p>
+  </header>
+
+  <div class="search-section">
+    <div class="search-row">
+      <input type="email" id="emailInput" placeholder="Enter your email for detailed result"
+             autocomplete="email" autocapitalize="off" spellcheck="false">
+      <button onclick="searchStudent()">Search</button>
+    </div>
+  </div>
+
+  <div class="card" id="leaderboardCard">
+    <h2>Combined Rank List</h2>
+    <div id="leaderboardBody"></div>
+  </div>
+
+  <div class="card" id="resultCard" style="display:none;"></div>
+</div>
+
+<script>
+/* ══════════════════════════════════════════════════════════════════
+   CONFIG
+   ══════════════════════════════════════════════════════════════════ */
+const EXEC_URL = 'https://script.google.com/macros/s/AKfycbwn6nyREVzcWt6EWKN9CyOjyykSF1d9jUaDbfBV0GJjjCc-wyoNe905HKOgifgGXkZ6YA/exec';
+const SHEET_LINK = {
+  'Exam 1':            'https://drive.google.com/file/d/1ei4JqWyLFS6vGByNnZjiaKl15CyZ-cXt/view?usp=sharing',
+  'Full Model Test 1': 'https://drive.google.com/file/d/1T36abrF7dIrGdhEpuwJLo2CtGe6enFIR/view?usp=sharing'
+};
+const SUBJECT_DISPLAY = {
+  Bangla:'Bangla', English:'English', ICT:'ICT', HM:'Higher Math',
+  Econ:'Economics', AdvEnglish:'Adv. English',
+  BusinessStudies:'Business Studies', HMath:'Higher Math', Accounting:'Accounting'
+};
+
+/* ══════════════════════════════════════════════════════════════════
+   STATE
+   ══════════════════════════════════════════════════════════════════ */
+const state = {
+  students: [],
+  answersByEmail: {},
+  bankE1: [],
+  bankF2: [],
+  wrongOnly: false
+};
+
+/* ══════════════════════════════════════════════════════════════════
+   UTILITIES
+   ══════════════════════════════════════════════════════════════════ */
+const $ = id => document.getElementById(id);
+function escapeHtml(s){
+  return String(s ?? '')
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function fmtNum(n){
+  return (n===null||n===undefined||n==='') ? '—' : Number(n).toString();
+}
+async function typeset(container){
+  try{
+    if (!window.MathJax){
+      for (let i=0;i<50;i++){
+        if (window.MathJax?.typesetPromise) break;
+        await new Promise(r=>setTimeout(r,100));
+      }
+    }
+    if (window.MathJax?.typesetPromise){
+      await MathJax.typesetPromise([container]);
+    }
+  }catch(e){ console.warn('MathJax error:', e); }
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   SNAKE GAME
+   ══════════════════════════════════════════════════════════════════ */
+const SnakeGame = (() => {
+  const GRID = 16;
+  const TICK_MS = 140;
+  const COLORS = {
+    bg:       '#0b1220',
+    grid:     'rgba(74,111,165,0.08)',
+    food:     '#ffb300',
+    head:     '#7ee2a5',
+    body:     '#4ade80',
+    bodyTail: '#22c55e',
+    dead:     '#F44336'
+  };
+
+  let canvas, ctx, cellSize = 20;
+  let snake, dir, nextDir, food, score, gameOver, deadFlash, loopId;
+  let touchStart = null;
+  let initialized = false;
+
+  function init(){
+    canvas = $('snakeCanvas');
+    if (!canvas) return;
+    ctx = canvas.getContext('2d');
+    resize();
+    bindControls();
+    reset();
+    loopId = setInterval(tick, TICK_MS);
+    initialized = true;
+    window.addEventListener('resize', resize);
+  }
+
+  function resize(){
+    if (!canvas) return;
+    const maxW = Math.min(window.innerWidth - 32, 380);
+    const maxH = Math.min(window.innerHeight - 260, maxW);
+    const size = Math.max(200, Math.min(maxW, maxH, 380));
+    const px = Math.floor(size / GRID) * GRID;
+    canvas.style.width  = px + 'px';
+    canvas.style.height = px + 'px';
+    canvas.width  = px * (window.devicePixelRatio || 1);
+    canvas.height = px * (window.devicePixelRatio || 1);
+    ctx.setTransform(window.devicePixelRatio || 1, 0, 0, window.devicePixelRatio || 1, 0, 0);
+    cellSize = px / GRID;
+    draw();
+  }
+
+  function reset(){
+    snake = [
+      { x: 8, y: 8 },
+      { x: 7, y: 8 },
+      { x: 6, y: 8 }
+    ];
+    dir = { x: 1, y: 0 };
+    nextDir = { x: 1, y: 0 };
+    score = 0;
+    gameOver = false;
+    deadFlash = 0;
+    spawnFood();
+    updateScore();
+    draw();
+  }
+
+  function spawnFood(){
+    const empty = [];
+    for (let x = 0; x < GRID; x++)
+      for (let y = 0; y < GRID; y++)
+        if (!snake.some(s => s.x === x && s.y === y)) empty.push({ x, y });
+    if (!empty.length) return;
+    food = empty[Math.floor(Math.random() * empty.length)];
+  }
+
+  function tick(){
+    if (gameOver){
+      deadFlash--;
+      if (deadFlash <= 0){ reset(); }
+      else { draw(); }
+      return;
+    }
+    dir = nextDir;
+    const head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
+
+    if (head.x < 0 || head.x >= GRID || head.y < 0 || head.y >= GRID){
+      return die();
+    }
+    if (snake.some((s, i) => i > 0 && s.x === head.x && s.y === head.y)){
+      return die();
+    }
+
+    snake.unshift(head);
+    if (head.x === food.x && head.y === food.y){
+      score++;
+      updateScore();
+      spawnFood();
+    } else {
+      snake.pop();
+    }
+    draw();
+  }
+
+  function die(){
+    gameOver = true;
+    deadFlash = 8;
+    draw();
+  }
+
+  function updateScore(){
+    const el = $('snakeScore');
+    if (el) el.textContent = score;
+  }
+
+  function draw(){
+    if (!ctx) return;
+    const px = cellSize * GRID;
+
+    // Background
+    ctx.fillStyle = gameOver ? '#2a0e10' : COLORS.bg;
+    ctx.fillRect(0, 0, px, px);
+
+    // Grid dots
+    ctx.fillStyle = COLORS.grid;
+    for (let x = 0; x < GRID; x++){
+      for (let y = 0; y < GRID; y++){
+        ctx.fillRect(
+          x * cellSize + cellSize / 2 - 1,
+          y * cellSize + cellSize / 2 - 1,
+          2, 2
+        );
+      }
+    }
+
+    // Food
+    if (food){
+      ctx.fillStyle = COLORS.food;
+      ctx.beginPath();
+      ctx.arc(
+        (food.x + 0.5) * cellSize,
+        (food.y + 0.5) * cellSize,
+        cellSize * 0.35, 0, Math.PI * 2
+      );
+      ctx.fill();
+    }
+
+    // Snake
+    snake.forEach((s, i) => {
+      const inset = cellSize * 0.08;
+      const x = s.x * cellSize + inset;
+      const y = s.y * cellSize + inset;
+      const w = cellSize - inset * 2;
+      const h = cellSize - inset * 2;
+
+      if (i === 0){
+        ctx.fillStyle = gameOver ? COLORS.dead : COLORS.head;
+        ctx.beginPath();
+        const r = Math.min(w, h) * 0.3;
+        roundRect(ctx, x, y, w, h, r);
+        ctx.fill();
+
+        // Eyes
+        if (!gameOver){
+          ctx.fillStyle = '#0b1220';
+          const eyeSize = Math.max(2, w * 0.16);
+          const ex1 = x + w * 0.3;
+          const ex2 = x + w * 0.7;
+          const ey = y + h * 0.35;
+          ctx.fillRect(ex1 - eyeSize / 2, ey - eyeSize / 2, eyeSize, eyeSize);
+          ctx.fillRect(ex2 - eyeSize / 2, ey - eyeSize / 2, eyeSize, eyeSize);
+        }
+      } else {
+        const t = i / snake.length;
+        ctx.fillStyle = t < 0.5 ? COLORS.body : COLORS.bodyTail;
+        ctx.globalAlpha = 1 - t * 0.35;
+        roundRect(ctx, x, y, w, h, cellSize * 0.2);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+    });
+
+    // Game-over overlay text
+    if (gameOver && deadFlash > 0){
+      ctx.fillStyle = 'rgba(0,0,0,0.45)';
+      ctx.fillRect(0, 0, px, px);
+      ctx.fillStyle = '#fff';
+      ctx.font = `bold ${Math.max(14, cellSize * 0.9)}px 'Segoe UI',sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('Game Over', px / 2, px / 2 - 8);
+      ctx.font = `${Math.max(11, cellSize * 0.55)}px 'Segoe UI',sans-serif`;
+      ctx.fillStyle = '#cbd6e6';
+      ctx.fillText('Restarting…', px / 2, px / 2 + 16);
+    }
+  }
+
+  function roundRect(ctx, x, y, w, h, r){
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y,     x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x,     y + h, r);
+    ctx.arcTo(x,     y + h, x,     y,     r);
+    ctx.arcTo(x,     y,     x + w, y,     r);
+    ctx.closePath();
+  }
+
+  function bindControls(){
+    document.addEventListener('keydown', e => {
+      if (!initialized || isHidden()) return;
+      const k = e.key.toLowerCase();
+      if ((k === 'arrowup'    || k === 'w') && dir.y !== 1)  { nextDir = { x: 0, y: -1 }; e.preventDefault(); }
+      if ((k === 'arrowdown'  || k === 's') && dir.y !== -1) { nextDir = { x: 0, y:  1 }; e.preventDefault(); }
+      if ((k === 'arrowleft'  || k === 'a') && dir.x !== 1)  { nextDir = { x: -1, y: 0 }; e.preventDefault(); }
+      if ((k === 'arrowright' || k === 'd') && dir.x !== -1) { nextDir = { x: 1, y: 0 }; e.preventDefault(); }
+    });
+
+    canvas.addEventListener('touchstart', e => {
+      if (isHidden()) return;
+      e.preventDefault();
+      touchStart = {
+        x: e.touches[0].clientX,
+        y: e.touches[0].clientY
+      };
+    }, { passive: false });
+
+    canvas.addEventListener('touchend', e => {
+      if (!touchStart || isHidden()) return;
+      const dx = e.changedTouches[0].clientX - touchStart.x;
+      const dy = e.changedTouches[0].clientY - touchStart.y;
+      const abs = Math.abs(dx) > Math.abs(dy) ? Math.abs(dx) : Math.abs(dy);
+      if (abs < 20) { touchStart = null; return; }
+      if (Math.abs(dx) > Math.abs(dy)){
+        if (dx > 0 && dir.x !== -1) nextDir = { x: 1, y: 0 };
+        if (dx < 0 && dir.x !== 1)  nextDir = { x: -1, y: 0 };
+      } else {
+        if (dy > 0 && dir.y !== -1) nextDir = { x: 0, y: 1 };
+        if (dy < 0 && dir.y !== 1)  nextDir = { x: 0, y: -1 };
+      }
+      touchStart = null;
+    }, { passive: true });
+  }
+
+  function isHidden(){
+    const el = $('loadingOverlay');
+    return !el || el.classList.contains('hidden');
+  }
+
+  return { init };
+})();
+
+/* ══════════════════════════════════════════════════════════════════
+   NORMALIZE ROW
+   ══════════════════════════════════════════════════════════════════ */
+function normalizeRow(r){
+  const get = (...names) => {
+    for (const name of names){
+      if (r[name] !== undefined && r[name] !== null && r[name] !== '') return r[name];
+      const target = name.toLowerCase().replace(/\s+/g,'');
+      for (const key of Object.keys(r)){
+        if (key.toLowerCase().replace(/\s+/g,'') === target) return r[key];
+      }
+    }
+    return '';
+  };
+  const num = v => (v === '' || v === null || v === undefined) ? null : (isNaN(Number(v)) ? null : Number(v));
+
+  let answers = get('Answers');
+  if (typeof answers === 'string' && answers.trim().startsWith('{')){
+    try { answers = JSON.parse(answers); } catch { answers = null; }
+  }
+  if (typeof answers !== 'object' || answers === null) answers = null;
+
+  let subjectBreakdown = get('SubjectBreakdown');
+  if (typeof subjectBreakdown === 'string'){
+    try { subjectBreakdown = JSON.parse(subjectBreakdown); } catch { subjectBreakdown = []; }
+  }
+  if (!Array.isArray(subjectBreakdown)) subjectBreakdown = [];
+
+  return {
+    rank: Number(get('Rank','rank')) || 0,
+    name: String(get('Name','name') || ''),
+    college: String(get('College','college') || ''),
+    email: String(get('Email','email') || '').toLowerCase().trim(),
+    exam: String(get('Exam','exam') || ''),
+    totalScore: Number(get('Total Score','TotalScore')) || 0,
+    writtenScore: Number(get('Written Score','WrittenScore')) || 0,
+    mcqScore: Number(get('MCQ Score','MCQScore')) || 0,
+    advEnglishPass: String(get('AdvEnglish_Pass','AdvEnglish Pass','advEnglishPass') || ''),
+    mcqPass: String(get('MCQ Pass','MCQPass','mcqPass') || ''),
+    feedback: String(get('FeedBack','Feedback','feedback') || ''),
+    correct: num(get('Correct','correct')),
+    wrong: num(get('Wrong','wrong')),
+    skipped: num(get('Skipped','skipped')),
+    tabSwitches: num(get('TabSwitches','Tab Switches','tabSwitches')),
+    timeTaken: String(get('TimeTaken','Time Taken','timeTaken') || ''),
+    autoSubmitted: String(get('AutoSubmitted','Auto Submitted','autoSubmitted') || ''),
+    subjectBreakdown,
+    answers
+  };
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   FETCH & LOAD BANKS
+   ══════════════════════════════════════════════════════════════════ */
+async function fetchLiveData(){
+  const res = await fetch(EXEC_URL, { method:'GET', mode:'cors', cache:'no-store' });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  const data = await res.json();
+  if (data && data.error) throw new Error(data.error);
+
+  let rows = [];
+  if (Array.isArray(data)) rows = data;
+  else if (data.combined) rows = data.combined;
+  else if (data.data) rows = data.data;
+  else if (data.rows) rows = data.rows;
+  else throw new Error('Unexpected server response shape');
+
+  const cleaned = rows.map(normalizeRow).filter(r => r.email && r.name);
+  if (!cleaned.length) throw new Error('Server returned no students');
+  return cleaned;
+}
+
+function loadBank(src){
+  return new Promise((resolve, reject) => {
+    delete window.EXAM_QUESTIONS;
+    const s = document.createElement('script');
+    s.src = src;
+    s.async = false;
+    s.onload = () => {
+      const data = window.EXAM_QUESTIONS || [];
+      delete window.EXAM_QUESTIONS;
+      resolve(data);
+    };
+    s.onerror = () => reject(new Error('Failed to load ' + src));
+    document.head.appendChild(s);
+  });
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   LOADING SCREEN HELPERS
+   ══════════════════════════════════════════════════════════════════ */
+function hideLoading(){
+  const ov = $('loadingOverlay');
+  if (!ov) return;
+  ov.classList.add('hidden');
+  setTimeout(() => { ov.style.display = 'none'; }, 500);
+  $('mainContent').style.display = 'block';
+}
+
+function showLoadingError(msg){
+  const box = $('loadingError');
+  if (!box) return;
+  box.style.display = 'block';
+  box.innerHTML = `
+    <strong>Couldn't load results</strong>
+    ${escapeHtml(msg)}
+    <br>
+    <button class="retry-btn" onclick="retryLoad()">↻ Retry</button>
+  `;
+  const hint = $('snakeHint');
+  if (hint) hint.textContent = 'Keep playing — tap Retry when the server is back';
+}
+
+async function retryLoad(){
+  const box = $('loadingError');
+  if (box){ box.style.display = 'none'; box.innerHTML = ''; }
+  const hint = $('snakeHint');
+  if (hint) hint.textContent = '↑ ↓ ← → · or swipe on the board';
+  await bootstrap();
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   BOOTSTRAP
+   ══════════════════════════════════════════════════════════════════ */
+async function bootstrap(){
+  const results = await Promise.allSettled([
+    fetchLiveData(),
+    loadBank('tca26e1.js'),
+    loadBank('tca26f2.js')
+  ]);
+
+  const [fetchRes, e1Res, f2Res] = results;
+
+  if (e1Res.status === 'fulfilled') state.bankE1 = e1Res.value;
+  else console.warn('[Banks] tca26e1.js failed:', e1Res.reason?.message);
+
+  if (f2Res.status === 'fulfilled') state.bankF2 = f2Res.value;
+  else console.warn('[Banks] tca26f2.js failed:', f2Res.reason?.message);
+
+  if (fetchRes.status === 'rejected'){
+    console.error('[Live] fetch failed:', fetchRes.reason?.message);
+    showLoadingError(fetchRes.reason?.message || 'Unknown error');
+    return;
+  }
+
+  state.students = fetchRes.value;
+  state.answersByEmail = {};
+  state.students.forEach(s => {
+    if (s.answers) state.answersByEmail[s.email] = s.answers;
+  });
+
+  renderLeaderboard();
+  hideLoading();
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   LEADERBOARD
+   ══════════════════════════════════════════════════════════════════ */
+function renderLeaderboard(){
+  const sorted = [...state.students].sort((a,b) => a.rank - b.rank);
+  const rows = sorted.map(s => {
+    const pass = s.mcqPass === 'YES' && s.advEnglishPass === 'YES';
+    const rc = s.rank === 1 ? 'rank-1' : s.rank === 2 ? 'rank-2' : s.rank === 3 ? 'rank-3' : '';
+    return `<tr>
+      <td><span class="rank-b ${rc}">${s.rank}</span></td>
+      <td><strong>${escapeHtml(s.name)}</strong></td>
+      <td>${escapeHtml(s.college)}</td>
+      <td><strong>${fmtNum(s.totalScore)}</strong></td>
+      <td>${fmtNum(s.writtenScore)}</td>
+      <td>${fmtNum(s.mcqScore)}</td>
+      <td><span class="${pass?'pass':'fail'}">${pass?'PASS':'FAIL'}</span></td>
+    </tr>`;
+  }).join('');
+
+  $('leaderboardBody').innerHTML = `
+    <div class="table-wrap">
+      <table class="lb">
+        <thead><tr>
+          <th>Rank</th><th>Name</th><th>College</th>
+          <th>Total</th><th>Written</th><th>MCQ</th><th>Status</th>
+        </tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>`;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   SEARCH
+   ══════════════════════════════════════════════════════════════════ */
+function searchStudent(){
+  const q = $('emailInput').value.trim().toLowerCase();
+  if (!q){ $('emailInput').focus(); return; }
+
+  const student = state.students.find(s => s.email === q);
+  if (!student){
+    alert('No result found for that email. Please double-check and try again.');
+    return;
+  }
+
+  const isE1 = student.exam === 'Exam 1';
+  const bank = isE1 ? state.bankE1 : state.bankF2;
+  const answers = state.answersByEmail[student.email] || student.answers || null;
+
+  $('leaderboardCard').style.display = 'none';
+  const rc = $('resultCard');
+  rc.style.display = 'block';
+  rc.innerHTML = '<div class="loading"><div class="spinner"></div>Rendering detailed result…</div>';
+  rc.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  renderDetail(student, answers, bank, rc);
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   SUBJECT BREAKDOWN + TEST DETAILS
+   ══════════════════════════════════════════════════════════════════ */
+function buildSubjectBreakdownHTML(student, bank, answers){
+  const totals = {};
+  bank.forEach(q => { totals[q.subject] = (totals[q.subject] || 0) + 1; });
+
+  const hasSheet = Array.isArray(student.subjectBreakdown) && student.subjectBreakdown.length > 0;
+  let rows = [];
+
+  if (hasSheet){
+    rows = student.subjectBreakdown.map(s => ({
+      name: SUBJECT_DISPLAY[s.name] || s.name,
+      correct: s.correct || 0,
+      marks: s.marks || 0,
+      total: totals[s.name] || 0,
+      hasMarks: true
+    }));
+  } else if (answers && bank.length){
+    const correctBySub = {};
+    bank.forEach(q => {
+      const a = answers[String(q.index)];
+      if (!a || a === '-') return;
+      if (a === q.ansKey) correctBySub[q.subject] = (correctBySub[q.subject] || 0) + 1;
+    });
+    rows = Object.keys(totals).map(sub => ({
+      name: SUBJECT_DISPLAY[sub] || sub,
+      correct: correctBySub[sub] || 0,
+      marks: null,
+      total: totals[sub],
+      hasMarks: false
+    }));
+  } else {
+    return '';
+  }
+
+  rows = rows.filter(r => r.total > 0 || r.correct > 0 || (r.marks && r.marks !== 0));
+  if (!rows.length) return '';
+
+  const attempted = rows.filter(r => (r.hasMarks ? r.marks > 0 : r.correct > 0));
+  const totalMarks = attempted.reduce((sum, r) => sum + (r.marks || 0), 0);
+
+  const html = rows.map(r => {
+    const pct = r.total > 0 ? Math.round(r.correct / r.total * 100) : 0;
+    const notAttempted = (r.hasMarks && r.marks === 0 && r.correct === 0)
+                      || (!r.hasMarks && r.correct === 0);
+    let cls = 'subj-row', barCls = 'good';
+    if (notAttempted) cls += ' na';
+    else if (pct >= 70) cls += ' pass';
+    else if (pct >= 40) { cls += ' warn'; barCls = 'mid'; }
+    else { cls += ' fail'; barCls = 'bad'; }
+
+    return `
+      <div class="${cls}">
+        <div class="subj-top">
+          <span class="subj-name">${escapeHtml(r.name)}</span>
+          <span class="subj-marks">${notAttempted ? '—' : (r.hasMarks ? fmtNum(r.marks) : pct + '%')}</span>
+        </div>
+        <div class="subj-meta">
+          ${notAttempted ? 'Not Attempted' : `${r.correct}/${r.total} correct${r.hasMarks ? ' · ' + pct + '%' : ''}`}
+        </div>
+        <div class="subj-bar-bg">
+          <div class="subj-bar-fill ${barCls}" style="width:${notAttempted ? 0 : pct}%"></div>
+        </div>
+      </div>`;
+  }).join('');
+
+  const headerInfo = attempted.length
+    ? `${attempted.length} subject${attempted.length !== 1 ? 's' : ''}${hasSheet ? ' · ' + fmtNum(totalMarks) + ' marks' : ''}`
+    : '';
+
+  return `
+    <h3 class="section-title">Subject Breakdown <span class="total-info">${headerInfo}</span></h3>
+    <div class="subject-breakdown">${html}</div>
+  `;
+}
+
+function buildTestDetailsHTML(student){
+  const hasAny = student.correct !== null || student.wrong !== null ||
+                 student.tabSwitches !== null || student.timeTaken;
+  if (!hasAny) return '';
+
+  const tabs = student.tabSwitches ?? 0;
+  const tabsCls = tabs > 0 ? 'alert' : 'ok';
+  const autoCls = student.autoSubmitted === 'YES' ? 'alert' : '';
+  const shortTime = String(student.timeTaken || '—').replace(':00','').replace(/^00:/,'0:');
+
+  return `
+    <h3 class="section-title">Test Details</h3>
+    <div class="test-details">
+      <div class="test-detail-item ok"><div class="lbl">Correct</div><div class="val">${fmtNum(student.correct)}</div></div>
+      <div class="test-detail-item alert"><div class="lbl">Wrong</div><div class="val">${fmtNum(student.wrong)}</div></div>
+      <div class="test-detail-item"><div class="lbl">Skipped</div><div class="val">${fmtNum(student.skipped)}</div></div>
+      <div class="test-detail-item ${tabsCls}"><div class="lbl">Tab Switches</div><div class="val">${tabs}</div></div>
+      <div class="test-detail-item"><div class="lbl">Time Taken</div><div class="val">${escapeHtml(shortTime)}</div></div>
+      <div class="test-detail-item ${autoCls}"><div class="lbl">Auto Submit</div><div class="val">${student.autoSubmitted === 'YES' ? 'Yes' : 'No'}</div></div>
+    </div>
+  `;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   DETAIL RENDER
+   ══════════════════════════════════════════════════════════════════ */
+function renderDetail(student, answers, questions, container){
+  const isPass = student.mcqPass === 'YES' && student.advEnglishPass === 'YES';
+
+  const header = `
+    <div class="detail-header">
+      <div class="name-row">
+        <div>
+          <h2>${escapeHtml(student.name)}</h2>
+          <div class="college">${escapeHtml(student.college)}</div>
+          <div class="exam">${escapeHtml(student.exam)}</div>
+        </div>
+        <div class="rank-tag">Rank #${student.rank}</div>
+      </div>
+    </div>
+    <div class="info-grid">
+      <div class="info-box"><div class="lbl">Total Score</div><div class="val">${fmtNum(student.totalScore)}</div></div>
+      <div class="info-box"><div class="lbl">Written</div><div class="val">${fmtNum(student.writtenScore)}</div></div>
+      <div class="info-box"><div class="lbl">MCQ Score</div><div class="val">${fmtNum(student.mcqScore)}</div></div>
+      <div class="info-box"><div class="lbl">English</div><div class="val ${student.advEnglishPass==='YES'?'pass':'fail'}">${student.advEnglishPass==='YES'?'PASS':'FAIL'}</div></div>
+      <div class="info-box"><div class="lbl">MCQ</div><div class="val ${student.mcqPass==='YES'?'pass':'fail'}">${student.mcqPass==='YES'?'PASS':'FAIL'}</div></div>
+      <div class="info-box"><div class="lbl">Overall</div><div class="val ${isPass?'pass':'fail'}">${isPass?'PASS':'FAIL'}</div></div>
+    </div>
+  `;
+
+  const breakdownHTML  = buildSubjectBreakdownHTML(student, questions, answers);
+  const testDetailsHTML = buildTestDetailsHTML(student);
+
+  let attempted = [];
+  if (answers && questions.length){
+    questions.forEach(q => {
+      const a = answers[String(q.index)];
+      if (a && a !== '-' && a !== '') attempted.push({ ...q, studentAns: a });
+    });
+  }
+
+  const totalCorrect = attempted.filter(q => q.studentAns === q.ansKey).length;
+  const totalWrong   = attempted.length - totalCorrect;
+
+  const subjectOrder = [];
+  const bySubject = {};
+  attempted.forEach(q => {
+    if (!bySubject[q.subject]){ bySubject[q.subject] = []; subjectOrder.push(q.subject); }
+    bySubject[q.subject].push(q);
+  });
+
+  const filterBar = attempted.length ? `
+    <div class="filter-bar">
+      <button class="filter-btn ${state.wrongOnly?'':'active'}" data-filter="all">Show All (${attempted.length})</button>
+      <button class="filter-btn ${state.wrongOnly?'active':''}" data-filter="wrong">Wrong Only (${totalWrong})</button>
+    </div>` : '';
+
+  const subjectCards = subjectOrder.map(sub => {
+    const qs = bySubject[sub];
+    const c = qs.filter(q => q.studentAns === q.ansKey).length;
+    const pct = Math.round(c / qs.length * 100);
+    const cls = pct >= 70 ? 'good' : pct >= 40 ? 'mid' : 'bad';
+    return `
+      <div class="subject-card" data-subject="${escapeHtml(sub)}">
+        <div class="subject-header">
+          <span class="subject-name">${escapeHtml(SUBJECT_DISPLAY[sub] || sub)}</span>
+          <span class="subject-score ${cls}">${c}/${qs.length} · ${pct}%</span>
+          <span class="chevron">▼</span>
+        </div>
+        <div class="subject-body"></div>
+      </div>`;
+  }).join('');
+
+  let noAnsNotice = '';
+  if (!answers) noAnsNotice = `<div class="na-box"><strong>Detailed answer breakdown not available.</strong><br>Your individual MCQ answers were not recorded. Please refer to your written answer sheet below.</div>`;
+  else if (!questions.length) noAnsNotice = `<div class="na-box"><strong>Question bank not loaded.</strong> Make sure <code>tca26e1.js</code> and <code>tca26f2.js</code> are in the same folder.</div>`;
+  else if (!attempted.length) noAnsNotice = `<div class="na-box">No questions were attempted in this exam.</div>`;
+
+  const sheetUrl = SHEET_LINK[student.exam] || '#';
+  const sheetBox = sheetUrl !== '#'
+    ? `<a class="sheet-link" href="${sheetUrl}" target="_blank" rel="noopener">📄 Open Written Answer Sheet (${escapeHtml(student.exam)})</a>`
+    : '';
+
+  container.innerHTML = `
+    <div class="detail-view ${state.wrongOnly?'wrong-only':''}">
+      ${header}
+      ${student.feedback ? `<div class="feedback-box"><strong>Feedback:</strong> ${escapeHtml(student.feedback)}</div>` : ''}
+      ${breakdownHTML}
+      ${testDetailsHTML}
+      ${noAnsNotice}
+      ${filterBar}
+      <div class="subjects-container">${subjectCards}</div>
+      ${sheetBox}
+      <button class="back-btn" onclick="backToLeaderboard()">← Back to Leaderboard</button>
+    </div>
+  `;
+
+  container.querySelectorAll('.subject-header').forEach(h => {
+    h.addEventListener('click', () => {
+      const card = h.closest('.subject-card');
+      toggleSubject(card, card.dataset.subject, bySubject[card.dataset.subject]);
+    });
+  });
+
+  container.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.wrongOnly = btn.dataset.filter === 'wrong';
+      container.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+      container.querySelector('.detail-view').classList.toggle('wrong-only', state.wrongOnly);
+    });
+  });
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   SUBJECT ACCORDION
+   ══════════════════════════════════════════════════════════════════ */
+async function toggleSubject(card, subject, questions){
+  const isOpen = card.classList.toggle('open');
+  const body = card.querySelector('.subject-body');
+  if (!isOpen){ body.innerHTML = ''; return; }
+  if (!body.dataset.rendered){
+    body.innerHTML = questions.map(q => questionCardHTML(q)).join('');
+    body.dataset.rendered = '1';
+    await typeset(body);
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   QUESTION CARD
+   ══════════════════════════════════════════════════════════════════ */
+function questionCardHTML(q){
+  const isCorrect = q.studentAns === q.ansKey;
+  const letters = ['A','B','C','D'];
+  const opts = letters.map(L => {
+    const isAns = L === q.ansKey;
+    const isChosen = L === q.studentAns;
+    let cls = 'opt', tag = '';
+    if (isAns && isChosen){ cls += ' correct'; tag = '<span class="opt-tag you-correct">✓ Your Answer</span>'; }
+    else if (isAns){ cls += ' correct'; tag = '<span class="opt-tag answer-key">✓ Correct</span>'; }
+    else if (isChosen){ cls += ' wrong'; tag = '<span class="opt-tag you-wrong">✗ Your Answer</span>'; }
+    return `<div class="${cls}">
+      <span class="opt-letter">${L}.</span>
+      <span class="opt-text">${escapeHtml(q[L])}</span>
+      ${tag}
+    </div>`;
+  }).join('');
+
+  return `<div class="question-card ${isCorrect?'correct':'wrong'}">
+    <div class="q-head">
+      <span class="q-num">Q${q.index}</span>
+      <span class="q-badge ${isCorrect?'correct':'wrong'}">${isCorrect?'✓ Correct':'✗ Wrong'}</span>
+    </div>
+    <div class="q-text">${escapeHtml(q.question)}</div>
+    <div class="q-options">${opts}</div>
+  </div>`;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   BACK
+   ══════════════════════════════════════════════════════════════════ */
+function backToLeaderboard(){
+  $('resultCard').style.display = 'none';
+  $('resultCard').innerHTML = '';
+  $('leaderboardCard').style.display = 'block';
+  $('leaderboardCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  state.wrongOnly = false;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   INIT
+   ══════════════════════════════════════════════════════════════════ */
+window.addEventListener('DOMContentLoaded', () => {
+  SnakeGame.init();
+  bootstrap();
+});
+
+$('emailInput').addEventListener('keypress', e => {
+  if (e.key === 'Enter'){ e.preventDefault(); searchStudent(); }
+});
+</script>
+</body>
+</html>
