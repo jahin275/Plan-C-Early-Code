@@ -70,7 +70,6 @@ button,input{touch-action:manipulation}
 
 .snake-hint{font-size:.7rem;color:#8ea3c4;letter-spacing:.3px;margin-top:-2px}
 
-/* Progress list */
 .progress-list{
   display:flex;flex-direction:column;gap:5px;
   background:rgba(255,255,255,.04);
@@ -191,22 +190,26 @@ table.lb tr:active{background:#eef4ff}
 .test-detail-item{background:#f6f8fc;border-radius:8px;padding:9px 8px;text-align:center}
 .test-detail-item.alert{background:#FFF3E0}
 .test-detail-item.ok{background:#E8F5E9}
+.test-detail-item.skip{background:#FFF8E1}
 .test-detail-item .lbl{font-size:.58rem;text-transform:uppercase;color:#8492a6;letter-spacing:.4px;font-weight:700}
 .test-detail-item .val{font-size:.92rem;font-weight:800;color:#2c3e50;margin-top:3px}
 .test-detail-item.alert .val{color:#E65100}
 .test-detail-item.ok .val{color:#2E7D32}
+.test-detail-item.skip .val{color:#B7791F}
 
 .feedback-box{background:#fff8e1;border-left:4px solid #ffb300;border-radius:8px;padding:11px 14px;font-size:.86rem;line-height:1.5;margin-bottom:12px}
 .na-box{background:#fff3e0;border-left:4px solid #ff9800;border-radius:8px;padding:12px 14px;font-size:.88rem;color:#7a4a00;margin-bottom:12px}
 
 .filter-bar{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
-.filter-btn{flex:1 1 auto;min-width:110px;padding:9px 14px;border:2px solid #dde6f3;border-radius:22px;background:#eef2f8;color:#4a6fa5;font-size:.82rem;font-weight:700;cursor:pointer;min-height:42px;transition:all .15s}
+.filter-btn{flex:1 1 auto;min-width:90px;padding:9px 12px;border:2px solid #dde6f3;border-radius:22px;background:#eef2f8;color:#4a6fa5;font-size:.8rem;font-weight:700;cursor:pointer;min-height:42px;transition:all .15s}
 .filter-btn.active{background:linear-gradient(135deg,#4a6fa5,#2c3e50);color:#fff;border-color:transparent}
+.filter-btn[data-filter="wrong"].active{background:linear-gradient(135deg,#E53935,#B71C1C)}
+.filter-btn[data-filter="skipped"].active{background:linear-gradient(135deg,#FFA726,#E65100)}
 
 .subject-card{background:#fff;border:1px solid #e5ecf5;border-radius:12px;margin-bottom:10px;overflow:hidden}
-.subject-header{display:flex;align-items:center;gap:10px;padding:13px 14px;cursor:pointer;background:#f6f8fc;min-height:52px;transition:background .15s;user-select:none}
-.subject-name{font-weight:700;color:#2c3e50;flex:1;font-size:.94rem}
-.subject-score{font-size:.78rem;font-weight:700;padding:3px 9px;border-radius:11px;white-space:nowrap}
+.subject-header{display:flex;align-items:center;gap:10px;padding:13px 14px;cursor:pointer;background:#f6f8fc;min-height:52px;transition:background .15s;user-select:none;flex-wrap:wrap}
+.subject-name{font-weight:700;color:#2c3e50;flex:1;font-size:.94rem;min-width:100px}
+.subject-score{font-size:.72rem;font-weight:700;padding:3px 8px;border-radius:11px;white-space:nowrap}
 .subject-score.good{background:#E8F5E9;color:#2E7D32}
 .subject-score.mid{background:#FFF3E0;color:#E65100}
 .subject-score.bad{background:#FFEBEE;color:#C62828}
@@ -219,11 +222,13 @@ table.lb tr:active{background:#eef4ff}
 .question-card:last-child{border-bottom:none}
 .question-card.correct{border-left-color:#4CAF50;background:#fafffa}
 .question-card.wrong{border-left-color:#F44336;background:#fffafa}
+.question-card.skipped{border-left-color:#ffb300;background:#fffbf0}
 .q-head{display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
 .q-num{font-weight:800;color:#4a6fa5;font-size:.82rem}
 .q-badge{font-size:.68rem;font-weight:700;padding:2px 8px;border-radius:9px;text-transform:uppercase;letter-spacing:.4px}
 .q-badge.correct{background:#E8F5E9;color:#2E7D32}
 .q-badge.wrong{background:#FFEBEE;color:#C62828}
+.q-badge.skipped{background:#FFF3E0;color:#E65100}
 .q-text{white-space:pre-line;line-height:1.55;color:#2c3e50;margin-bottom:8px;font-size:.88rem}
 .q-options{display:flex;flex-direction:column;gap:5px}
 .opt{padding:7px 11px;border-radius:8px;background:#f6f8fc;border:1.5px solid transparent;font-size:.85rem;line-height:1.4;display:flex;align-items:flex-start;gap:8px}
@@ -237,6 +242,12 @@ table.lb tr:active{background:#eef4ff}
 .opt-tag.you-correct{background:#4CAF50;color:#fff}
 .opt-tag.you-wrong{background:#F44336;color:#fff}
 .opt-tag.answer-key{background:#2E7D32;color:#fff}
+.opt-tag.answer-key-skip{background:#E65100;color:#fff}
+
+/* Filter-driven visibility */
+.detail-view[data-filter="correct"] .question-card:not(.correct){display:none}
+.detail-view[data-filter="wrong"]   .question-card:not(.wrong)  {display:none}
+.detail-view[data-filter="skipped"] .question-card:not(.skipped){display:none}
 
 .back-btn{display:inline-flex;align-items:center;gap:6px;padding:11px 22px;border:none;border-radius:24px;background:linear-gradient(135deg,#4a6fa5,#2c3e50);color:#fff;font-weight:700;cursor:pointer;font-size:.9rem;margin-top:14px;min-height:44px}
 
@@ -244,8 +255,6 @@ table.lb tr:active{background:#eef4ff}
 
 .loading{text-align:center;padding:30px 16px;color:#8492a6;font-size:.9rem}
 .spinner{width:32px;height:32px;border:3px solid #e0e7ff;border-top-color:#4a6fa5;border-radius:50%;margin:0 auto 12px;animation:spin .8s linear infinite}
-
-.detail-view.wrong-only .question-card.correct{display:none}
 
 @media(max-width:480px){
   header h1{font-size:1.45rem}
@@ -261,6 +270,9 @@ table.lb tr:active{background:#eef4ff}
   .snake-title{font-size:1.05rem}
   .snake-subtitle{font-size:.7rem}
   .progress-list{font-size:.66rem;padding:8px 10px}
+  .filter-btn{font-size:.72rem;min-width:70px;padding:8px 10px}
+  .subject-name{font-size:.85rem}
+  .subject-score{font-size:.66rem}
 }
 @media(min-width:900px){
   .container{padding:6px}
@@ -332,29 +344,13 @@ table.lb tr:active{background:#eef4ff}
 
 <script>
 /* ══════════════════════════════════════════════════════════════════
-   ▓▓▓ DATA SOURCES — READ THIS ▓▓▓
-   ══════════════════════════════════════════════════════════════════
-
-   ① LEADERBOARD + STUDENT RESULTS
-      Google Sheet → Apps Script → JSON
-      Edit the EXEC_URL constant below to point at your deployment.
-
-   ② QUESTION BANKS (for showing wrong answers + LaTeX)
-      tca26e1.js  →  Exam 1 questions (set 1)
-      tca26f2.js  →  Full Model Test 1 questions (set 2)
-
-      These two JS files MUST be in the SAME FOLDER as this HTML file.
-      They are loaded at runtime by loadBank() using:
-         <script src="tca26e1.js">   ← appended to <head> dynamically
-         <script src="tca26f2.js">   ← appended to <head> dynamically
-
-      Why dynamic instead of <script src="…"> in <head>?
-      Both files set window.EXAM_QUESTIONS — loading them as static
-      tags would let the second overwrite the first. We load them
-      sequentially, capture the array, then clean up.
-
+   DATA SOURCES
+   ──────────────────────────────────────────────────────────────────
+   ① EXEC_URL  → Google Apps Script returning JSON array of students
+   ② BANK_FILES → local JS question banks (same folder as this HTML)
+      tca26e1.js = Exam 1 questions
+      tca26f2.js = Full Model Test 1 questions
    ══════════════════════════════════════════════════════════════════ */
-
 const EXEC_URL = 'https://script.google.com/macros/s/AKfycbwn6nyREVzcWt6EWKN9CyOjyykSF1d9jUaDbfBV0GJjjCc-wyoNe905HKOgifgGXkZ6YA/exec';
 
 const SHEET_LINK = {
@@ -362,16 +358,21 @@ const SHEET_LINK = {
   'Full Model Test 1': 'https://drive.google.com/file/d/1T36abrF7dIrGdhEpuwJLo2CtGe6enFIR/view?usp=sharing'
 };
 
-/* Question bank filenames — must be in same folder as this HTML */
 const BANK_FILES = {
-  E1: 'tca26e1.js',   // Exam 1
-  F2: 'tca26f2.js'    // Full Model Test 1
+  E1: 'tca26e1.js',
+  F2: 'tca26f2.js'
 };
 
 const SUBJECT_DISPLAY = {
   Bangla:'Bangla', English:'English', ICT:'ICT', HM:'Higher Math',
   Econ:'Economics', AdvEnglish:'Adv. English',
   BusinessStudies:'Business Studies', HMath:'Higher Math', Accounting:'Accounting'
+};
+
+/* Subjects every student must take — optional ones only show if student engaged */
+const MANDATORY_SUBJECTS = {
+  'Exam 1':            ['English', 'AdvEnglish'],
+  'Full Model Test 1': ['Bangla', 'English', 'ICT']
 };
 
 /* ══════════════════════════════════════════════════════════════════
@@ -382,7 +383,7 @@ const state = {
   answersByEmail: {},
   bankE1: [],
   bankF2: [],
-  wrongOnly: false
+  filter: 'all'   // 'all' | 'correct' | 'wrong' | 'skipped'
 };
 
 /* ══════════════════════════════════════════════════════════════════
@@ -407,7 +408,7 @@ async function typeset(container){
 }
 
 /* ══════════════════════════════════════════════════════════════════
-   SNAKE GAME  (fixed init order + safety guards)
+   SNAKE GAME
    ══════════════════════════════════════════════════════════════════ */
 const SnakeGame = (() => {
   const GRID = 16;
@@ -424,13 +425,10 @@ const SnakeGame = (() => {
 
   function init(){
     canvas = $('snakeCanvas');
-    if (!canvas) { console.warn('[Snake] canvas not found'); return; }
+    if (!canvas) return;
     ctx = canvas.getContext('2d');
-    if (!ctx) { console.warn('[Snake] 2d context failed'); return; }
+    if (!ctx) return;
 
-    // ⚠ Order matters: reset() initializes snake/food/etc, THEN resize()
-    // recalculates cellSize and draws. Previously resize() ran first and
-    // crashed on snake.forEach because snake was still undefined.
     reset();
     resize();
     bindControls();
@@ -453,15 +451,11 @@ const SnakeGame = (() => {
     canvas.height = px * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     cellSize = px / GRID;
-    if (snake) draw();     // guard: only draw if game state exists
+    if (snake) draw();
   }
 
   function reset(){
-    snake = [
-      { x: 8, y: 8 },
-      { x: 7, y: 8 },
-      { x: 6, y: 8 }
-    ];
+    snake = [{ x: 8, y: 8 }, { x: 7, y: 8 }, { x: 6, y: 8 }];
     dir = { x: 1, y: 0 };
     nextDir = { x: 1, y: 0 };
     score = 0;
@@ -482,64 +476,45 @@ const SnakeGame = (() => {
 
   function tick(){
     if (!initialized || !snake) return;
-
     if (gameOver){
       deadFlash--;
-      if (deadFlash <= 0) reset();
-      else draw();
+      if (deadFlash <= 0) reset(); else draw();
       return;
     }
-
     dir = nextDir;
     const head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
-
     if (head.x < 0 || head.x >= GRID || head.y < 0 || head.y >= GRID) return die();
     if (snake.some((s, i) => i > 0 && s.x === head.x && s.y === head.y)) return die();
-
     snake.unshift(head);
-    if (food && head.x === food.x && head.y === food.y){
-      score++;
-      updateScore();
-      spawnFood();
-    } else {
-      snake.pop();
-    }
+    if (food && head.x === food.x && head.y === food.y){ score++; updateScore(); spawnFood(); }
+    else snake.pop();
     draw();
   }
 
   function die(){ gameOver = true; deadFlash = 8; draw(); }
-
-  function updateScore(){
-    const el = $('snakeScore');
-    if (el) el.textContent = score;
-  }
+  function updateScore(){ const el = $('snakeScore'); if (el) el.textContent = score; }
 
   function draw(){
     if (!ctx || !snake || !cellSize) return;
     const px = cellSize * GRID;
-
     ctx.fillStyle = gameOver ? '#2a0e10' : C.bg;
     ctx.fillRect(0, 0, px, px);
-
     ctx.fillStyle = C.grid;
     for (let x = 0; x < GRID; x++)
       for (let y = 0; y < GRID; y++)
         ctx.fillRect(x * cellSize + cellSize / 2 - 1, y * cellSize + cellSize / 2 - 1, 2, 2);
-
     if (food){
       ctx.fillStyle = C.food;
       ctx.beginPath();
       ctx.arc((food.x + 0.5) * cellSize, (food.y + 0.5) * cellSize, cellSize * 0.35, 0, Math.PI * 2);
       ctx.fill();
     }
-
     snake.forEach((s, i) => {
       const inset = cellSize * 0.08;
       const x = s.x * cellSize + inset;
       const y = s.y * cellSize + inset;
       const w = cellSize - inset * 2;
       const h = cellSize - inset * 2;
-
       if (i === 0){
         ctx.fillStyle = gameOver ? C.dead : C.head;
         roundRect(x, y, w, h, Math.min(w, h) * 0.3);
@@ -560,7 +535,6 @@ const SnakeGame = (() => {
         ctx.globalAlpha = 1;
       }
     });
-
     if (gameOver && deadFlash > 0){
       ctx.fillStyle = 'rgba(0,0,0,0.45)';
       ctx.fillRect(0, 0, px, px);
@@ -692,7 +666,6 @@ function normalizeRow(r){
 async function fetchLiveData(){
   console.log('[Fetch] GET ' + EXEC_URL);
   const res = await fetch(EXEC_URL, { method: 'GET', mode: 'cors', cache: 'no-store' });
-  console.log('[Fetch] HTTP ' + res.status);
   if (!res.ok) throw new Error('HTTP ' + res.status);
   const data = await res.json();
   if (data && data.error) throw new Error(data.error);
@@ -722,10 +695,7 @@ function loadBank(src){
     s.onload = () => {
       const data = window.EXAM_QUESTIONS || [];
       delete window.EXAM_QUESTIONS;
-      if (!data.length){
-        reject(new Error(src + ' loaded but defined no questions'));
-        return;
-      }
+      if (!data.length){ reject(new Error(src + ' loaded but defined no questions')); return; }
       console.log('[Bank] ' + src + ' → ' + data.length + ' questions');
       resolve(data);
     };
@@ -753,8 +723,7 @@ function showLoadingError(msg){
     <strong>Couldn't load data</strong>
     ${escHtml(msg)}
     <br>
-    <button class="retry-btn" onclick="retryLoad()">↻ Retry</button>
-  `;
+    <button class="retry-btn" onclick="retryLoad()">↻ Retry</button>`;
 }
 
 async function retryLoad(){
@@ -770,7 +739,6 @@ async function retryLoad(){
    BOOTSTRAP
    ══════════════════════════════════════════════════════════════════ */
 async function bootstrap(){
-  // Mark all three as loading
   setProgress('progSheet', 'loading', 'Fetching leaderboard data…');
   setProgress('progE1', 'loading', 'Loading ' + BANK_FILES.E1 + '…');
   setProgress('progF2', 'loading', 'Loading ' + BANK_FILES.F2 + '…');
@@ -781,12 +749,10 @@ async function bootstrap(){
     loadBank(BANK_FILES.F2)
   ]);
 
-  // Question banks
   if (e1Res.status === 'fulfilled'){
     state.bankE1 = e1Res.value;
     setProgress('progE1', 'done', BANK_FILES.E1 + ' (' + state.bankE1.length + ' questions)');
   } else {
-    console.error('[E1]', e1Res.reason);
     setProgress('progE1', 'error', BANK_FILES.E1 + ' — ' + (e1Res.reason?.message || 'failed'));
   }
 
@@ -794,13 +760,10 @@ async function bootstrap(){
     state.bankF2 = f2Res.value;
     setProgress('progF2', 'done', BANK_FILES.F2 + ' (' + state.bankF2.length + ' questions)');
   } else {
-    console.error('[F2]', f2Res.reason);
     setProgress('progF2', 'error', BANK_FILES.F2 + ' — ' + (f2Res.reason?.message || 'failed'));
   }
 
-  // Sheet data — hard requirement
   if (fetchRes.status === 'rejected'){
-    console.error('[Sheet]', fetchRes.reason);
     setProgress('progSheet', 'error', 'Leaderboard fetch failed');
     showLoadingError(fetchRes.reason?.message || 'Unknown error');
     return;
@@ -808,14 +771,10 @@ async function bootstrap(){
 
   state.students = fetchRes.value;
   state.answersByEmail = {};
-  state.students.forEach(s => {
-    if (s.answers) state.answersByEmail[s.email] = s.answers;
-  });
+  state.students.forEach(s => { if (s.answers) state.answersByEmail[s.email] = s.answers; });
   setProgress('progSheet', 'done', state.students.length + ' students loaded');
 
   renderLeaderboard();
-
-  // Small delay so player sees the checkmarks before fade-out
   setTimeout(hideLoading, 400);
 }
 
@@ -866,6 +825,7 @@ function searchStudent(){
   const bank = student.exam === 'Exam 1' ? state.bankE1 : state.bankF2;
   const answers = state.answersByEmail[student.email] || student.answers || null;
 
+  state.filter = 'all';
   $('leaderboardCard').style.display = 'none';
   const rc = $('resultCard');
   rc.style.display = 'block';
@@ -883,15 +843,24 @@ function buildSubjectBreakdownHTML(student, bank, answers){
   bank.forEach(q => { totals[q.subject] = (totals[q.subject] || 0) + 1; });
 
   const hasSheet = Array.isArray(student.subjectBreakdown) && student.subjectBreakdown.length > 0;
-  let rows = [];
 
+  const skippedBySub = {};
+  if (answers && bank.length){
+    bank.forEach(q => {
+      const a = answers[String(q.index)];
+      if (!a || a === '-') skippedBySub[q.subject] = (skippedBySub[q.subject] || 0) + 1;
+    });
+  }
+
+  let rows = [];
   if (hasSheet){
     rows = student.subjectBreakdown.map(s => ({
       name: SUBJECT_DISPLAY[s.name] || s.name,
       correct: s.correct || 0,
       marks: s.marks || 0,
       total: totals[s.name] || 0,
-      hasMarks: true
+      hasMarks: true,
+      skipped: skippedBySub[s.name] || 0
     }));
   } else if (answers && bank.length){
     const correctBySub = {};
@@ -905,7 +874,8 @@ function buildSubjectBreakdownHTML(student, bank, answers){
       correct: correctBySub[sub] || 0,
       marks: null,
       total: totals[sub],
-      hasMarks: false
+      hasMarks: false,
+      skipped: skippedBySub[sub] || 0
     }));
   } else return '';
 
@@ -932,7 +902,9 @@ function buildSubjectBreakdownHTML(student, bank, answers){
           <span class="subj-marks">${notAttempted ? '—' : (r.hasMarks ? fmtNum(r.marks) : pct + '%')}</span>
         </div>
         <div class="subj-meta">
-          ${notAttempted ? 'Not Attempted' : `${r.correct}/${r.total} correct${r.hasMarks ? ' · ' + pct + '%' : ''}`}
+          ${notAttempted
+            ? 'Not Attempted'
+            : `${r.correct}/${r.total} correct${r.hasMarks ? ' · ' + pct + '%' : ''}${r.skipped > 0 ? ' · ' + r.skipped + ' skipped' : ''}`}
         </div>
         <div class="subj-bar-bg">
           <div class="subj-bar-fill ${barCls}" style="width:${notAttempted ? 0 : pct}%"></div>
@@ -964,7 +936,7 @@ function buildTestDetailsHTML(student){
     <div class="test-details">
       <div class="test-detail-item ok"><div class="lbl">Correct</div><div class="val">${fmtNum(student.correct)}</div></div>
       <div class="test-detail-item alert"><div class="lbl">Wrong</div><div class="val">${fmtNum(student.wrong)}</div></div>
-      <div class="test-detail-item"><div class="lbl">Skipped</div><div class="val">${fmtNum(student.skipped)}</div></div>
+      <div class="test-detail-item skip"><div class="lbl">Skipped</div><div class="val">${fmtNum(student.skipped)}</div></div>
       <div class="test-detail-item ${tabsCls}"><div class="lbl">Tab Switches</div><div class="val">${tabs}</div></div>
       <div class="test-detail-item"><div class="lbl">Time Taken</div><div class="val">${escHtml(shortTime)}</div></div>
       <div class="test-detail-item ${autoCls}"><div class="lbl">Auto Submit</div><div class="val">${student.autoSubmitted === 'YES' ? 'Yes' : 'No'}</div></div>
@@ -1000,34 +972,61 @@ function renderDetail(student, answers, questions, container){
   const breakdownHTML = buildSubjectBreakdownHTML(student, questions, answers);
   const testDetailsHTML = buildTestDetailsHTML(student);
 
-  let attempted = [];
+  /* Build per-subject data: correct + wrong + skipped */
+  const subjectOrder = [];
+  const bySubject = {};
+
   if (answers && questions.length){
+    const bySubjectAll = {};
     questions.forEach(q => {
-      const a = answers[String(q.index)];
-      if (a && a !== '-' && a !== '') attempted.push({ ...q, studentAns: a });
+      if (!bySubjectAll[q.subject]) bySubjectAll[q.subject] = [];
+      bySubjectAll[q.subject].push(q);
+    });
+
+    const mandatorySubs = MANDATORY_SUBJECTS[student.exam] || [];
+
+    Object.keys(bySubjectAll).forEach(sub => {
+      const subQs = bySubjectAll[sub];
+      const isMandatory = mandatorySubs.includes(sub);
+      const hasAttempts = subQs.some(q => {
+        const a = answers[String(q.index)];
+        return a && a !== '-';
+      });
+      if (!isMandatory && !hasAttempts) return;
+
+      subjectOrder.push(sub);
+      bySubject[sub] = subQs.map(q => {
+        const a = answers[String(q.index)];
+        if (a && a !== '-') return { ...q, studentAns: a, wasSkipped: false };
+        return { ...q, studentAns: null, wasSkipped: true };
+      });
     });
   }
 
-  const totalCorrect = attempted.filter(q => q.studentAns === q.ansKey).length;
-  const totalWrong   = attempted.length - totalCorrect;
-
-  const subjectOrder = [];
-  const bySubject = {};
-  attempted.forEach(q => {
-    if (!bySubject[q.subject]){ bySubject[q.subject] = []; subjectOrder.push(q.subject); }
-    bySubject[q.subject].push(q);
+  let totalQ = 0, totalCorrect = 0, totalWrong = 0, totalSkipped = 0;
+  subjectOrder.forEach(sub => {
+    bySubject[sub].forEach(q => {
+      totalQ++;
+      if (q.wasSkipped) totalSkipped++;
+      else if (q.studentAns === q.ansKey) totalCorrect++;
+      else totalWrong++;
+    });
   });
 
-  const filterBar = attempted.length ? `
+  const filterBar = totalQ ? `
     <div class="filter-bar">
-      <button class="filter-btn ${state.wrongOnly?'':'active'}" data-filter="all">Show All (${attempted.length})</button>
-      <button class="filter-btn ${state.wrongOnly?'active':''}" data-filter="wrong">Wrong Only (${totalWrong})</button>
+      <button class="filter-btn ${state.filter==='all'?'active':''}"     data-filter="all">All (${totalQ})</button>
+      <button class="filter-btn ${state.filter==='correct'?'active':''}" data-filter="correct">Correct (${totalCorrect})</button>
+      <button class="filter-btn ${state.filter==='wrong'?'active':''}"   data-filter="wrong">Wrong (${totalWrong})</button>
+      <button class="filter-btn ${state.filter==='skipped'?'active':''}" data-filter="skipped">Skipped (${totalSkipped})</button>
     </div>` : '';
 
   const subjectCards = subjectOrder.map(sub => {
     const qs = bySubject[sub];
-    const c = qs.filter(q => q.studentAns === q.ansKey).length;
-    const pct = Math.round(c / qs.length * 100);
+    const c = qs.filter(q => !q.wasSkipped && q.studentAns === q.ansKey).length;
+    const w = qs.filter(q => !q.wasSkipped && q.studentAns !== q.ansKey).length;
+    const s = qs.filter(q => q.wasSkipped).length;
+    const pct = qs.length > 0 ? Math.round(c / qs.length * 100) : 0;
     const cls = pct >= 70 ? 'good' : pct >= 40 ? 'mid' : 'bad';
     return `
       <div class="subject-card" data-subject="${escHtml(sub)}">
@@ -1041,9 +1040,12 @@ function renderDetail(student, answers, questions, container){
   }).join('');
 
   let noAnsNotice = '';
-  if (!answers) noAnsNotice = `<div class="na-box"><strong>Detailed answer breakdown not available.</strong><br>Your individual MCQ answers were not recorded. Please refer to your written answer sheet below.</div>`;
-  else if (!questions.length) noAnsNotice = `<div class="na-box"><strong>Question bank not loaded.</strong> Make sure <code>${BANK_FILES.E1}</code> and <code>${BANK_FILES.F2}</code> are in the same folder as this page.</div>`;
-  else if (!attempted.length) noAnsNotice = `<div class="na-box">No questions were attempted in this exam.</div>`;
+  if (!answers)
+    noAnsNotice = `<div class="na-box"><strong>Detailed answer breakdown not available.</strong><br>Your individual MCQ answers were not recorded. Please refer to your written answer sheet below.</div>`;
+  else if (!questions.length)
+    noAnsNotice = `<div class="na-box"><strong>Question bank not loaded.</strong> Make sure <code>${BANK_FILES.E1}</code> and <code>${BANK_FILES.F2}</code> are in the same folder as this page.</div>`;
+  else if (!totalQ)
+    noAnsNotice = `<div class="na-box">No questions were attempted in this exam.</div>`;
 
   const sheetUrl = SHEET_LINK[student.exam] || '#';
   const sheetBox = sheetUrl !== '#'
@@ -1051,7 +1053,7 @@ function renderDetail(student, answers, questions, container){
     : '';
 
   container.innerHTML = `
-    <div class="detail-view ${state.wrongOnly?'wrong-only':''}">
+    <div class="detail-view" data-filter="${state.filter}">
       ${header}
       ${student.feedback ? `<div class="feedback-box"><strong>Feedback:</strong> ${escHtml(student.feedback)}</div>` : ''}
       ${breakdownHTML}
@@ -1072,9 +1074,9 @@ function renderDetail(student, answers, questions, container){
 
   container.querySelectorAll('.filter-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      state.wrongOnly = btn.dataset.filter === 'wrong';
+      state.filter = btn.dataset.filter;
       container.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b === btn));
-      container.querySelector('.detail-view').classList.toggle('wrong-only', state.wrongOnly);
+      container.querySelector('.detail-view').dataset.filter = state.filter;
     });
   });
 }
@@ -1094,8 +1096,36 @@ async function toggleSubject(card, subject, questions){
 }
 
 function questionCardHTML(q){
-  const isCorrect = q.studentAns === q.ansKey;
   const letters = ['A','B','C','D'];
+
+  // ═══ SKIPPED — show correct answer only (green) ═══
+  if (q.wasSkipped){
+    const opts = letters.map(L => {
+      const isAns = L === q.ansKey;
+      let cls = 'opt', tag = '';
+      if (isAns){
+        cls += ' correct';
+        tag = '<span class="opt-tag answer-key-skip">✓ Correct Answer</span>';
+      }
+      return `<div class="${cls}">
+        <span class="opt-letter">${L}.</span>
+        <span class="opt-text">${escHtml(q[L])}</span>
+        ${tag}
+      </div>`;
+    }).join('');
+
+    return `<div class="question-card skipped">
+      <div class="q-head">
+        <span class="q-num">Q${q.index}</span>
+        <span class="q-badge skipped">⊘ Skipped</span>
+      </div>
+      <div class="q-text">${escHtml(q.question)}</div>
+      <div class="q-options">${opts}</div>
+    </div>`;
+  }
+
+  // ═══ ANSWERED — correct in green, wrong pick in red ═══
+  const isCorrect = q.studentAns === q.ansKey;
   const opts = letters.map(L => {
     const isAns = L === q.ansKey;
     const isChosen = L === q.studentAns;
@@ -1128,7 +1158,7 @@ function backToLeaderboard(){
   $('resultCard').innerHTML = '';
   $('leaderboardCard').style.display = 'block';
   $('leaderboardCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  state.wrongOnly = false;
+  state.filter = 'all';
 }
 
 /* ══════════════════════════════════════════════════════════════════
