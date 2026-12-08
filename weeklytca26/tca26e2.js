@@ -265,61 +265,57 @@ window.EXAM_QUESTIONS = [
   A: '25 years', B: '10 years', C: '50 years', D: '100 years', ansKey: 'A' },
 
 /* ═══════════════ HIGHER MATH (61–76) — optional ═══════════════ */
-{ index: 61, subject: 'HMath', question: '$\\tan A (1 + \\sec 2A) = ?$',
-  A: '$\\sin A$', B: '$\\sin 2A$', C: '$\\tan A$', D: '$\\tan 2A$', ansKey: 'D' },
+/* ═══════════════ HIGHER MATH (61–76) — optional ═══════════════ */
+{ index: 61, subject: 'HMath', question: 'Solving the system $2x + 3y = 5$, $5x - 2y = 3$, what is the value of $\\Delta_x$?',
+  A: '$-19$', B: '$19$', C: '$15$', D: '$-15$', ansKey: 'A' },
 
-{ index: 62, subject: 'HMath', question: 'If $\\sin^{-1} x + \\sin^{-1} y = \\dfrac{\\pi}{2}$, which of the following is correct?',
-  A: '$x^2 + y^2 = 1$', B: '$x^2 - y^2 = 1$',
-  C: '$x + y = 1$', D: '$x - y = 1$', ansKey: 'A' },
+{ index: 62, subject: 'HMath', question: 'What is the area of the triangle formed by the points $(0, 0)$, $(3, 3)$, $(3, -5)$?',
+  A: '$10$', B: '$11$', C: '$12$', D: '$13$', ansKey: 'C' },
 
-{ index: 63, subject: 'HMath', question: '$2\\tan^{-1}\\!\\left(\\dfrac{1}{3}\\right) + \\tan^{-1}\\!\\left(\\dfrac{1}{7}\\right) = ?$',
-  A: '$\\dfrac{\\pi}{2}$', B: '$\\pi$', C: '$2\\pi$', D: '$\\dfrac{\\pi}{4}$', ansKey: 'D' },
+{ index: 63, subject: 'HMath', question: 'Find the equation of the straight line that passes through $(2, -3)$ and is perpendicular to the line $2x - 3y = 7$.',
+  A: '$x + 2y = 0$', B: '$5x + 2y = 13$', C: '$3x + 2y = 0$', D: '$3x + 2y = 12$', ansKey: 'C' },
 
-{ index: 64, subject: 'HMath', question: 'If the Cartesian coordinates are $(-1, -\\sqrt{3})$, what are the polar coordinates? (where $r \\ge 0$ and $\\theta \\in [0, 2\\pi)$ or $\\theta \\in [-\\pi, \\pi]$)',
-  A: '$\\left(2, \\dfrac{4\\pi}{3}\\right)$ or $\\left(2, -\\dfrac{2\\pi}{3}\\right)$',
-  B: '$\\left(1, \\dfrac{4\\pi}{3}\\right)$ or $\\left(2, -\\dfrac{4\\pi}{3}\\right)$',
-  C: '$\\left(-1, \\dfrac{4\\pi}{3}\\right)$ or $\\left(2, -\\dfrac{4\\pi}{3}\\right)$',
-  D: '$\\left(3, \\dfrac{4\\pi}{3}\\right)$ or $\\left(3, -\\dfrac{4\\pi}{3}\\right)$', ansKey: 'A' },
+{ index: 64, subject: 'HMath', question: 'The length of the perpendicular from the point $(-2, 1)$ to the line $4x - 3y + 1 = 0$ is-',
+  A: '$1$', B: '$-2$', C: '$2$', D: '$3$', ansKey: 'C' },
 
-{ index: 65, subject: 'HMath', question: 'What is the perpendicular distance between the lines $4y = 3(x - 4)$ and $4y = 3(x - 1)$?',
-  A: '$\\dfrac{9}{4}$', B: '$\\dfrac{15}{9}$', C: '$\\dfrac{9}{5}$', D: 'None of the above', ansKey: 'C' },
+{ index: 65, subject: 'HMath', question: 'If the point $(1, 1)$ lies on the circle $x^2 + y^2 + 8x - c = 0$, then $c = ?$',
+  A: '$10$', B: '$-10$', C: '$20$', D: '$1$', ansKey: 'A' },
 
-{ index: 66, subject: 'HMath', question: 'For what value of $k$ will the lines $2x - y + 7 = 0$ and $3x + ky - 5 = 0$ be perpendicular to each other?',
-  A: '$6$', B: '$8$', C: '$10$', D: '$12$', ansKey: 'A' },
+{ index: 66, subject: 'HMath', question: 'If the letters of the word TIME are rearranged, how many arrangements begin with a vowel?',
+  A: '$6$', B: '$24$', C: '$32$', D: '$12$', ansKey: 'D' },
 
-{ index: 67, subject: 'HMath', question: 'Which of the following points is the reflection (image) of the point $(3, -3)$ in the line $2y = x + 1$?',
-  A: '$(-1, -5)$', B: '$(1, -5)$', C: '$(1, 5)$', D: '$(-1, 5)$', ansKey: 'D' },
+{ index: 67, subject: 'HMath', question: 'From a group of $7$ senators and $5$ governors, in how many ways can a committee of $4$ senators and $3$ governors be formed?',
+  A: '$350$', B: '$10$', C: '$35$', D: '$30$', ansKey: 'A' },
 
-{ index: 68, subject: 'HMath', question: 'A committee of $5$ is to be formed from $6$ boys and $5$ girls so that it includes at least one boy and one girl. In how many ways can the committee be formed?',
-  A: '$360$', B: '$160$', C: '$410$', D: '$455$', ansKey: 'D' },
+{ index: 68, subject: 'HMath', question: 'Which vector has no definite direction?',
+  A: 'Proper vector', B: 'Unit vector', C: 'Zero vector', D: 'Perpendicular vector', ansKey: 'C' },
 
-{ index: 69, subject: 'HMath', question: 'In the expansion of $(1 + x)^{44}$, if the $21$st term and the $22$nd term are equal, what is the value of $x$?',
-  A: '$\\dfrac{3}{4}$', B: '$\\dfrac{7}{8}$', C: '$\\dfrac{5}{6}$', D: '$\\dfrac{9}{10}$', ansKey: 'B' },
+{ index: 69, subject: 'HMath', question: 'If the diameter of a wheel is $100$ cm, through how many degrees does it turn to travel $10$ cm?',
+  A: '$7^\\circ 11\\prime$', B: '$9^\\circ 13\\prime$',
+  C: '$10^\\circ 27\\prime$', D: '$11^\\circ 27\\prime$', ansKey: 'D' },
 
-{ index: 70, subject: 'HMath', question: 'A class has $30$ boys and $20$ girls. What is the probability that in the annual exam a boy comes first and a girl comes second?',
-  A: '$\\dfrac{12}{49}$', B: '$\\dfrac{1}{25}$', C: '$\\dfrac{6}{25}$', D: '$\\dfrac{24}{49}$', ansKey: 'A' },
+{ index: 70, subject: 'HMath', question: 'If $\\theta = \\sin^{-1}(3/5)$, then $\\dfrac{1 - \\tan^2\\theta}{1 + \\tan^2\\theta} = ?$',
+  A: '$\\dfrac{7}{25}$', B: '$\\dfrac{7}{16}$',
+  C: '$\\dfrac{41}{25}$', D: '$\\dfrac{41}{16}$', ansKey: 'A' },
 
-{ index: 71, subject: 'HMath', question: 'Under which condition does the line $x + y = 1$ touch the circle $x^2 + y^2 - 2ax = 0$?',
-  A: '$a^2 - 2a = 1$', B: '$a^2 + 2a = -1$',
-  C: '$a^2 + 2a = 1$', D: '$a^2 - 2a = -1$', ansKey: 'C' },
+{ index: 71, subject: 'HMath', question: 'The inverse of $f(x) = 2x - 1$ is',
+  A: '$\\dfrac{x + 1}{2}$', B: '$\\dfrac{x - 1}{2}$', C: '$2x - 1$', D: '$2x + 1$', ansKey: 'A' },
 
-{ index: 72, subject: 'HMath', question: 'For what value(s) of $k$ will the roots of $(k^2 - 3)x^2 + 3kx + (3k + 1) = 0$ be reciprocals of each other?',
-  A: '$4,\\ -1$', B: '$-4,\\ 1$', C: '$4,\\ 2$', D: '$1,\\ 4$', ansKey: 'A' },
+{ index: 72, subject: 'HMath', question: 'If $z = x + iy$ and $|z - 2| = 3$, what is the centre of the circle?',
+  A: '$(3, 0)$', B: '$(0, 2)$', C: '$(2, 0)$', D: '$(0, 3)$', ansKey: 'C' },
 
-{ index: 73, subject: 'HMath', question: 'The equation of the tangent to the curve $x^2 + 2y^2 = 3$ at the point $(1, -1)$ is-',
-  A: '$2x + y - 1 = 0$', B: '$x - y = 0$',
-  C: '$x - 2y - 3 = 0$', D: '$x + y = 3$', ansKey: 'C' },
+{ index: 73, subject: 'HMath', question: 'What is the slope of the tangent to the curve $y = 2x^2 - x + 1$ at the point $(1, 2)$?',
+  A: '$2$', B: '$7$', C: '$3$', D: '$0$', ansKey: 'C' },
 
-{ index: 74, subject: 'HMath', question: 'The area of the region bounded by $y^2 = 4x$ and $y = x$ is-',
-  A: '$\\dfrac{3}{8}$ sq. units', B: '$\\dfrac{8}{3}$ sq. units',
-  C: '$3$ sq. units', D: '$8$ sq. units', ansKey: 'B' },
+{ index: 74, subject: 'HMath', question: 'If $\\displaystyle\\int_0^1 f(x)\\,dx = 2$ and $\\displaystyle\\int_0^5 f(x)\\,dx = 1$, then $\\displaystyle\\int_1^5 f(x)\\,dx = ?$',
+  A: '$3$', B: '$1$', C: '$-1$', D: '$0$', ansKey: 'C' },
 
-{ index: 75, subject: 'HMath', question: 'The value and the argument of $\\dfrac{i - i^{-1}}{i + 2i^{-1}}$ will be, respectively-',
-  A: '$0,\\ 0$', B: '$-2i,\\ -\\dfrac{\\pi}{2}$',
-  C: '$2i,\\ \\dfrac{\\pi}{2}$', D: '$-2,\\ \\pi$', ansKey: 'D' },
+{ index: 75, subject: 'HMath', question: 'What is the middle term in the expansion of $\\left(x - \\dfrac{1}{x}\\right)^8$?',
+  A: '$50$', B: '$60$', C: '$207$', D: '$70$', ansKey: 'D' },
 
-{ index: 76, subject: 'HMath', question: 'If $f(x) = x^2 - 2|x|$ and $g(x) = x^2 + 1$, then the value of $(f \\circ g)(2)$ will be-',
-  A: '$0$', B: '$15$', C: '$25$', D: '$5$', ansKey: 'B' },
+{ index: 76, subject: 'HMath', question: 'A number is chosen at random from $4$ to $15$. What is the probability that it is prime or a multiple of $3$?',
+  A: '$\\dfrac{6}{7}$', B: '$\\dfrac{5}{12}$',
+  C: '$\\dfrac{2}{3}$', D: '$\\dfrac{7}{12}$', ansKey: 'C' },
 
 /* ═══════════════ ACCOUNTING (77–92) — optional ═══════════════ */
 { index: 77, subject: 'Accounting', question: 'Recording expenses in the same period as the revenues they helped to earn follows the:',
