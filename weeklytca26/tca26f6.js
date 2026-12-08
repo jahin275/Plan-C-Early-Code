@@ -161,86 +161,87 @@ window.EXAM_QUESTIONS = [
   A: '.txt', B: '.doc', C: '.html', D: '.exe', ansKey: 'C' },
 
 /* ═══════════════ HM / MATH (37–60) — Set 06 (24 Q) ═══════════════ */
-{ index: 37, subject: 'HM', question: '$y = \\tan^{-1}\\sqrt{\\dfrac{1 - \\cos x}{1 + \\cos x}}$ হলে $\\dfrac{dy}{dx} = ?$\nIf $y = \\tan^{-1}\\sqrt{\\dfrac{1 - \\cos x}{1 + \\cos x}}$, then $\\dfrac{dy}{dx} = ?$',
-  A: '$1/4$', B: '$1/2$', C: '$3/4$', D: '$1$', ansKey: 'B' },
+{ index: 37, subject: 'HM', question: '$3 \\times 2$ এবং $2 \\times 3$ ক্রমবিশিষ্ট দুটি ম্যাট্রিক্স যথাক্রমে $A$ এবং $B$ এর ভুক্তি $0$ বা $1$ হলে $\\operatorname{tr}(BA)$ এর সর্বোচ্চ মান হবে-\n$A$ and $B$ are matrices of order $3 \\times 2$ and $2 \\times 3$ whose entries are $0$ or $1$. The maximum value of $\\operatorname{tr}(BA)$ is-',
+  A: '$0$', B: '$1$', C: '$6$', D: '$9$', ansKey: 'C' },
 
-{ index: 38, subject: 'HM', question: '${}^nC_{12} = {}^nC_8$ হলে ${}^{22}C_n$ এর মান কত?\nIf ${}^nC_{12} = {}^nC_8$, what is the value of ${}^{22}C_n$?',
-  A: '$228$', B: '$229$', C: '$230$', D: '$231$', ansKey: 'D' },
+{ index: 38, subject: 'HM', question: 'কোনো বিন্দুর পোলার স্থানাঙ্ক $(c, \\pi)$ হলে বিন্দুটির কার্তেসীয় স্থানাঙ্ক কত?\nIf the polar coordinates of a point are $(c, \\pi)$, what are its Cartesian coordinates?',
+  A: '$(-1, 0)$', B: '$(-c, 0)$', C: '$(c, -c)$', D: '$(-c, c)$', ansKey: 'B' },
 
-{ index: 39, subject: 'HM', question: '$200$ জন শিক্ষার্থী গণিত ও পদার্থবিজ্ঞান উভয় পরীক্ষা দিয়েছে। তাদের মধ্যে $40$ জন গণিতে এবং $20$ জন পদার্থবিজ্ঞানে ফেল করেছে। উভয় বিষয়ে ফেল করেছে $10$ জন। দৈবভাবে একজনকে নিলে সে গণিতে ফেল কিন্তু পদার্থবিজ্ঞানে পাস করেছে এমন হওয়ার সম্ভাবনা কত?\n$200$ students have taken both the math and physics exams. $40$ fail in math and $20$ fail in physics. In both exams, $10$ students have failed. If a student is picked at random, what is the probability that he failed math and passed physics?',
-  A: '$3/20$', B: '$4/20$', C: '$2/20$', D: '$1/20$', ansKey: 'A' },
+{ index: 39, subject: 'HM', question: 'ত্রিভুজের শীর্ষবিন্দুগুলি $(0, 0)$, $(0, 3)$ এবং $(4, 0)$ হলে, অন্তঃকেন্দ্র-\nIf the vertices of a triangle are $(0, 0)$, $(0, 3)$ and $(4, 0)$, the incentre is-',
+  A: '$(-1, 1)$', B: '$(-1, -1)$', C: '$(1, 1)$', D: '$(1, -1)$', ansKey: 'C' },
 
-{ index: 40, subject: 'HM', question: '$3x^2 - kx + 4 = 0$ সমীকরণের একটি মূল অপরটির $3$ গুণ হলে $k$ এর মান-\nIf one root of $3x^2 - kx + 4 = 0$ is $3$ times the other, the value of $k$ is-',
-  A: '$8$', B: '$-8$', C: '$\\sqrt{8}$', D: '$\\pm 8$', ansKey: 'D' },
+{ index: 40, subject: 'HM', question: 'একটি সরলরেখার অক্ষদ্বয়ের মধ্যবর্তী অংশ $(2, 3)$ বিন্দুতে সমদ্বিখণ্ডিত হয়। সরলরেখাটির সমীকরণ-\nThe part of a line intercepted between the axes is bisected at the point $(2, 3)$. The equation of the line is-',
+  A: '$2x + 3y - 12 = 0$', B: '$3x + 2y - 12 = 0$',
+  C: '$2x + 3y - 6 = 0$', D: '$3x + 2y - 6 = 0$', ansKey: 'B' },
 
-/* ⚠ 5-option source: option e) 2/5 was a pure distractor (correct answer b). E dropped, lossless. */
-{ index: 41, subject: 'HM', question: '$(1 + x)^{44}$ এর বিস্তৃতিতে $21$-তম পদ ও $22$-তম পদ দুটি পরস্পর সমান হলে $x$ এর মান কত?\nIn the expansion of $(1 + x)^{44}$, if the $21$st term and the $22$nd term are equal, what is the value of $x$?',
-  A: '$3/4$', B: '$7/8$', C: '$5/6$', D: '$9/10$', ansKey: 'B' },
+{ index: 41, subject: 'HM', question: 'নিচের কোনটি $(4, -3)$ বিন্দু দিয়ে যায় এবং $2x + 11y - 2 = 0$ রেখাটির সমান্তরাল?\nWhich line passes through $(4, -3)$ and is parallel to the line $2x + 11y - 2 = 0$?',
+  A: '$2x + y + 25 = 0$', B: '$2x + 5y + 15 = 0$',
+  C: '$2x + 11y + 25 = 0$', D: '$2x + 11y - 25 = 0$', ansKey: 'C' },
 
-{ index: 42, subject: 'HM', question: '$y = 3x + 7$ এবং $3y - x = 8$ সরলরেখাদ্বয়ের মধ্যে অন্তর্ভুক্ত সূক্ষ্মকোণের মান কত?\nWhat is the acute angle between the lines $y = 3x + 7$ and $3y - x = 8$?',
-  A: '$\\tan^{-1}(1)$', B: '$\\tan^{-1}(3/4)$',
-  C: '$\\tan^{-1}(4/3)$', D: '$\\tan^{-1}(1/2)$', ansKey: 'C' },
+{ index: 42, subject: 'HM', question: '$3x + 4y - 12 = 0$ সরলরেখা অক্ষদ্বয়ের সাথে যে ত্রিভুজ গঠন করে তার পরিসীমা কত একক?\nWhat is the perimeter (in units) of the triangle formed by the line $3x + 4y - 12 = 0$ with the axes?',
+  A: '$12$', B: '$13$', C: '$16$', D: '$24$', ansKey: 'A' },
 
-{ index: 43, subject: 'HM', question: 'স্বরবর্ণগুলোকে পাশাপাশি না রেখে DAUGHTER শব্দটির অক্ষরগুলো কত সংখ্যক উপায়ে সাজানো যায়?\nIn how many ways can the letters of the word DAUGHTER be arranged so that the vowels are not placed side by side?',
-  A: '$34 \\times 100$', B: '$34 \\times 1000$',
-  C: '$36 \\times 100$', D: '$36 \\times 1000$', ansKey: 'D' },
+{ index: 43, subject: 'HM', question: '$(4, 3)$ কেন্দ্র ও $7$ ব্যাসার্ধবিশিষ্ট বৃত্তটির পরিধির উপর কোন বিন্দুটি অবস্থিত?\nWhich point lies on the circle with centre $(4, 3)$ and radius $7$?',
+  A: '$(3, 3)$', B: '$(4, -4)$', C: '$(3, 4)$', D: '$(3, -4)$', ansKey: 'B' },
 
-{ index: 44, subject: 'HM', question: '$y = \\tan^{-1}(\\sqrt{x})$ হলে, $\\dfrac{dy}{dx}$ হবে-\nIf $y = \\tan^{-1}(\\sqrt{x})$, then $\\dfrac{dy}{dx}$ will be-',
-  A: '$\\dfrac{\\sqrt{x}}{1 + x}$', B: '$\\dfrac{1}{2\\sqrt{x}(1 + x)}$',
-  C: '$\\dfrac{1}{2\\sqrt{x}(1 + x^2)}$', D: '$\\dfrac{2}{\\sqrt{x}(1 + x)}$', ansKey: 'B' },
+{ index: 44, subject: 'HM', question: '$(3, 2)$ বিন্দুটি $(1, -4)$ কেন্দ্র ও $6$ ব্যাসার্ধবিশিষ্ট বৃত্তের-\nThe point $(3, 2)$, with respect to the circle with centre $(1, -4)$ and radius $6$, is-',
+  A: 'অন্তঃস্থ (Inside)', B: 'বহিঃস্থ (Outside)',
+  C: 'উপরিস্থ (On the circle)', D: 'কোনোটিই নয় (None)', ansKey: 'B' },
 
-{ index: 45, subject: 'HM', question: '$\\displaystyle\\lim_{x \\to 0} \\dfrac{\\sqrt{1 + x} - \\sqrt{1 - x}}{x} = ?$\n$\\displaystyle\\lim_{x \\to 0} \\dfrac{\\sqrt{1 + x} - \\sqrt{1 - x}}{x} = ?$',
-  A: '$1/2$', B: '$1$', C: '$-1$', D: '$-1/2$', ansKey: 'B' },
+{ index: 45, subject: 'HM', question: 'যদি একটি বৃত্তের দুটি সমান্তরাল স্পর্শকের দূরত্ব $18$ সে.মি. হয়, তাহলে বৃত্তটির ব্যাসার্ধ কত?\nIf the distance between two parallel tangents of a circle is $18$ cm, what is its radius?',
+  A: '$7$ cm', B: '$10$ cm', C: '$9$ cm', D: '$8$ cm', ansKey: 'C' },
 
-{ index: 46, subject: 'HM', question: '$\\dfrac{\\sin 75^\\circ + \\sin 15^\\circ}{\\sin 75^\\circ - \\sin 15^\\circ} = ?$\n$\\dfrac{\\sin 75^\\circ + \\sin 15^\\circ}{\\sin 75^\\circ - \\sin 15^\\circ} = ?$',
-  A: '$\\sqrt{3}$', B: '$1/\\sqrt{3}$', C: '$1$', D: '$1/2$', ansKey: 'A' },
+{ index: 46, subject: 'HM', question: '$4$টি চিঠি ও $4$টি নির্দিষ্ট ঠিকানাবিশিষ্ট খাম আছে। কত উপায়ে $4$টি চিঠির প্রত্যেকটিই ভুল ঠিকানাবিশিষ্ট খামে রাখা যায়?\nThere are $4$ letters and $4$ addressed envelopes. In how many ways can every letter be put in a wrong envelope?',
+  A: '$6$', B: '$8$', C: '$9$', D: '$12$', ansKey: 'C' },
 
-{ index: 47, subject: 'HM', question: '$2\\tan^{-1}(1/3) + \\tan^{-1}(1/7) = ?$\n$2\\tan^{-1}(1/3) + \\tan^{-1}(1/7) = ?$',
-  A: '$\\pi/2$', B: '$\\pi$', C: '$2\\pi$', D: '$\\pi/4$', ansKey: 'D' },
+{ index: 47, subject: 'HM', question: "'MOBILE' শব্দটির স্বরবর্ণগুলোকে একত্রে রেখে কত উপায়ে সাজানো যাবে?\nIn how many ways can the letters of 'MOBILE' be arranged keeping the vowels together?",
+  A: '$36$', B: '$144$', C: '$288$', D: '$720$', ansKey: 'B' },
 
-{ index: 48, subject: 'HM', question: 'একটি বস্তু উপর থেকে মুক্তভাবে $4$ সেকেন্ডে পড়ল। বস্তুটি শেষের $2$ সেকেন্ডে কত ফুট পড়েছিল? ($g = 32$ ft/s²)\nA body falls freely from a height in $4$ seconds. How many feet did it fall in the last $2$ seconds? ($g = 32$ ft/s²)',
-  A: '$128$ ft', B: '$16$ ft', C: '$96$ ft', D: '$192$ ft', ansKey: 'D' },
+{ index: 48, subject: 'HM', question: 'EXAMINATION শব্দটির সব অক্ষরগুলোকে নিয়ে কতটি বিন্যাস তৈরি করা যায়?\nHow many arrangements can be made using all the letters of EXAMINATION?',
+  A: '$498960$', B: '$39916800$', C: '$4989600$', D: '$40320$', ansKey: 'C' },
 
-{ index: 49, subject: 'HM', question: '$4x + 3y + 16 = 0$ এবং $4x + 3y + 26 = 0$ রেখাদ্বয়ের মধ্যবর্তী দূরত্ব কত?\nWhat is the distance between $4x + 3y + 16 = 0$ and $4x + 3y + 26 = 0$?',
-  A: '$10$', B: '$2$', C: '$5$', D: '$20$', ansKey: 'B' },
+{ index: 49, subject: 'HM', question: '$10$টি বইয়ের মধ্যে $4$টি বই কত প্রকারে বাছাই করা যায়, যাতে নির্দিষ্ট $2$টি বই সর্বদা থাকে?\nIn how many ways can $4$ books be chosen from $10$ so that $2$ particular books are always included?',
+  A: '$220$', B: '$28$', C: '$70$', D: '$45$', ansKey: 'B' },
 
-{ index: 50, subject: 'HM', question: '$x = a$ এবং $\\sqrt{3}\\,x - y + 1 = 0$ রেখাদ্বয়ের মধ্যবর্তী সূক্ষ্মকোণের মান-\nThe acute angle between the lines $x = a$ and $\\sqrt{3}\\,x - y + 1 = 0$ is-',
-  A: '$30^\\circ$', B: '$45^\\circ$', C: '$60^\\circ$', D: '$75^\\circ$', ansKey: 'A' },
+{ index: 50, subject: 'HM', question: 'দুটি ভেক্টর পরস্পর লম্ব হওয়ার শর্ত কী?\nWhat is the condition for two vectors to be perpendicular?',
+  A: 'তাদের ডট গুণন শূন্য হয় (Their dot product is zero)',
+  B: 'তাদের ক্রস গুণন শূন্য হয় (Their cross product is zero)',
+  C: 'তাদের ডট গুণন এক হয় (Their dot product is one)',
+  D: 'তাদের ক্রস গুণন এক হয় (Their cross product is one)', ansKey: 'A' },
 
-{ index: 51, subject: 'HM', question: '$ABC$ সমবাহু ত্রিভুজের $AB$, $AC$ ও $BC$ বাহু বরাবর যথাক্রমে $4$, $2$ এবং $1$ একক মানের বলত্রয় ক্রিয়ারত হলে এদের লব্ধির মান কত?\nForces of magnitude $4$, $2$ and $1$ units act along the sides $AB$, $AC$ and $BC$ (in the directions $A \\to B$, $A \\to C$, $B \\to C$) of an equilateral triangle $ABC$. The magnitude of their resultant is-',
-  A: '$3\\sqrt{3}$', B: '$2\\sqrt{3}$', C: '$\\sqrt{3}$', D: '$3\\sqrt{2}$', ansKey: 'A' },
+{ index: 51, subject: 'HM', question: 'বাস্তব সংখ্যা $x$ এর জন্য $\\sec x - \\tan x = 2$ হলে, $\\sec x + \\tan x = ?$\nFor real $x$, if $\\sec x - \\tan x = 2$, then $\\sec x + \\tan x = ?$',
+  A: '$0.3$', B: '$0.4$', C: '$0.5$', D: '$0.1$', ansKey: 'C' },
 
-{ index: 52, subject: 'HM', question: '$y = 1 + \\dfrac{1}{2 + x}$ বক্ররেখা $x$ অক্ষকে $A$ বিন্দুতে এবং $y$ অক্ষকে $B$ বিন্দুতে ছেদ করলে $AB$ সরলরেখার সমীকরণ নিচের কোনটি?\nThe curve $y = 1 + \\dfrac{1}{2 + x}$ meets the $x$-axis at $A$ and the $y$-axis at $B$. Which of the following is the equation of the line $AB$?',
-  A: '$x + 2y + 3 = 0$', B: '$x + 2y - 3 = 0$',
-  C: '$x - 2y + 3 = 0$', D: '$x - 2y - 3 = 0$', ansKey: 'C' },
+{ index: 52, subject: 'HM', question: '$\\dfrac{x^2}{9} + \\dfrac{y^2}{4} = 1$ উপবৃত্তের ক্ষুদ্র অক্ষের দৈর্ঘ্য কোনটি?\nWhat is the length of the minor axis of the ellipse $\\dfrac{x^2}{9} + \\dfrac{y^2}{4} = 1$?',
+  A: '$3$', B: '$8$', C: '$6$', D: '$4$', ansKey: 'D' },
 
-{ index: 53, subject: 'HM', question: '$x^2 + y^2 - 4x - 8y + p = 0$ বৃত্তটি $x$ অক্ষকে স্পর্শ করে। $p$ এর মান কোনটি?\nThe circle $x^2 + y^2 - 4x - 8y + p = 0$ touches the $x$-axis. What is the value of $p$?',
-  A: '$4$', B: '$5$', C: '$7$', D: '$11$', ansKey: 'A' },
+{ index: 53, subject: 'HM', question: 'কোনো একটি ফাংশনের বিপরীত ফাংশন থাকার শর্ত, ফাংশনটি-\nFor a function to have an inverse, the function must be-',
+  A: 'এক-এক (One-one)', B: 'সার্বিক (Onto)',
+  C: 'এক-এক ও সার্বিক (One-one and onto)', D: 'কোনোটিই নয় (None)', ansKey: 'C' },
 
-{ index: 54, subject: 'HM', question: '$A = \\begin{bmatrix} 3 & -4 \\\\ 2 & -3 \\end{bmatrix}$ হলে $\\det(2A^{-1})$ এর মান হলো-\nIf $A = \\begin{bmatrix} 3 & -4 \\\\ 2 & -3 \\end{bmatrix}$, the value of $\\det(2A^{-1})$ is-',
-  A: '$1/4$', B: '$-4$', C: '$4$', D: '$-1/4$', ansKey: 'B' },
+{ index: 54, subject: 'HM', question: '$(1 + i)(x + iy) = 2 + 4i$ হলে, $5x$ এর মান কোনটি?\nIf $(1 + i)(x + iy) = 2 + 4i$, what is the value of $5x$?',
+  A: '$11$', B: '$13$', C: '$14$', D: '$15$', ansKey: 'D' },
 
-{ index: 55, subject: 'HM', question: '$\\tan\\theta + \\cot\\theta = 2\\csc\\theta$, $0 \\le \\theta < \\pi/2$ হলে $\\theta$ এর মান কত?\nWhat value of $\\theta$ satisfies $\\tan\\theta + \\cot\\theta = 2\\csc\\theta$, $0 \\le \\theta < \\pi/2$?',
-  A: '$\\pi/4$', B: '$5\\pi/3$', C: '$\\pi/6$', D: '$\\pi/3$', ansKey: 'D' },
+{ index: 55, subject: 'HM', question: '$|x + 4| < 3$ এর পরমমান বিহীন প্রকাশ কোনটি?\nWhich is the form of $|x + 4| < 3$ without absolute value?',
+  A: '$-7 < x < -1$', B: '$-8 < x < -2$',
+  C: '$7 > x > 1$', D: 'কোনোটিই নয় (None)', ansKey: 'A' },
 
-{ index: 56, subject: 'HM', question: '$x^2 + y^2 = b(5x - 12y)$ বৃত্তের একটি ব্যাস মূলবিন্দু দিয়ে যায়। মূলবিন্দুতে অঙ্কিত স্পর্শকটির সমীকরণ হবে-\nA diameter of the circle $x^2 + y^2 = b(5x - 12y)$ passes through the origin. The equation of the tangent drawn at the origin will be-',
-  A: '$12x + 5y = 0$', B: '$12x + 5y = 1$',
-  C: '$12x + 5y = -1$', D: '$5x - 12y = 0$', ansKey: 'D' },
+{ index: 56, subject: 'HM', question: '$\\displaystyle\\lim_{x \\to 0} \\dfrac{x}{\\tan x}$ এর মান কোনটি?\nWhat is the value of $\\displaystyle\\lim_{x \\to 0} \\dfrac{x}{\\tan x}$?',
+  A: '$\\infty$', B: '$0$', C: '$1$', D: 'অসংজ্ঞায়িত (Undefined)', ansKey: 'C' },
 
-{ index: 57, subject: 'HM', question: '$f : \\mathbb{R} \\to \\mathbb{R}$ ফাংশনটি $f(x) = x^2 - 1$ দ্বারা সংজ্ঞায়িত হলে $f^{-1}(\\{-8, 8\\})$ এর মান কত হবে?\nIf the function $f : \\mathbb{R} \\to \\mathbb{R}$ is defined by $f(x) = x^2 - 1$, what will $f^{-1}(\\{-8, 8\\})$ be? (i.e., the set of real $x$ with $f(x) \\in \\{-8, 8\\}$)',
-  A: '$\\{-4, 4\\}$', B: '$\\{-3, 3\\}$', C: '$\\{-2, 2\\}$', D: '$\\{-1, 1\\}$', ansKey: 'B' },
+{ index: 57, subject: 'HM', question: '$\\displaystyle\\int_1^e \\dfrac{dx}{x(1 + \\ln x)} = ?$\n$\\displaystyle\\int_1^e \\dfrac{dx}{x(1 + \\ln x)} = ?$',
+  A: '$e$', B: '$e + 1$', C: '$\\ln e + 1$', D: '$\\ln 2$', ansKey: 'D' },
 
-{ index: 58, subject: 'HM', question: 'পূর্ণসংখ্যা সহগসহ দ্বিঘাত সমীকরণ, যার একটি মূল $\\sqrt{-5} - 1$ -\nThe quadratic equation with integer coefficients, one of whose roots is $\\sqrt{-5} - 1$, is-',
-  A: '$x^2 + 2x + 6 = 0$', B: '$x^2 + x + 3 = 0$',
-  C: '$x^2 + 2x - 6 = 0$', D: '$x^2 + x - 3 = 0$', ansKey: 'A' },
+{ index: 58, subject: 'HM', question: '$\\left(x - \\dfrac{1}{x}\\right)^8$ এর বিস্তৃতিতে $x$-বর্জিত পদটি কততম?\nWhich term in the expansion of $\\left(x - \\dfrac{1}{x}\\right)^8$ is independent of $x$?',
+  A: '$1$', B: '$5$', C: '$3$', D: '$4$', ansKey: 'B' },
 
-{ index: 59, subject: 'HM', question: '$x$ এর কোন কোন মানের জন্য নিম্নলিখিত নির্ণায়কের মান শূন্য হবে? $\\begin{vmatrix} x^2 & x & 2 \\\\ 2 & 1 & 1 \\\\ 0 & 0 & -5 \\end{vmatrix}$\nFor which values of $x$ will the following determinant be zero? $\\begin{vmatrix} x^2 & x & 2 \\\\ 2 & 1 & 1 \\\\ 0 & 0 & -5 \\end{vmatrix}$',
-  A: '$x = 0,\\ -2$', B: '$x = 1,\\ 2$', C: '$x = 0,\\ 1$', D: '$x = 0,\\ 2$', ansKey: 'D' },
+{ index: 59, subject: 'HM', question: 'একটি বাক্সে $3$টি লাল, $3$টি সবুজ ও $2$টি নীল বল আছে। দৈবভাবে $3$টি বল তোলা হলে $2$টি বল সবুজ হবার সম্ভাবনা কত?\nA box has $3$ red, $3$ green and $2$ blue balls. If $3$ balls are drawn at random, what is the probability that $2$ of them are green?',
+  A: '$\\dfrac{15}{56}$', B: '$\\dfrac{3}{7}$',
+  C: '$\\dfrac{28}{65}$', D: '$\\dfrac{13}{22}$', ansKey: 'A' },
 
-{ index: 60, subject: 'HM', question: "'ALGEBRA' শব্দটির বর্ণগুলো থেকে প্রতিবার $৩$টি করে নিয়ে গঠিত মোট শব্দ সংখ্যা-\nThe total number of words formed by taking $3$ letters at a time from the letters of the word 'ALGEBRA' is-",
-  A: '$135$', B: '$140$', C: '$125$', D: '$115$', ansKey: 'A' },
-
-/* ═══════════════ ECONOMICS (61–84) — Set 06 (24 Q) ═══════════════ */
+{ index: 60, subject: 'HM', question: 'দুটি সমান বলের লব্ধির বর্গ বলদ্বয়ের গুণফলের $3$ গুণ। বলদ্বয়ের অন্তর্ভুক্ত কোণ কত?\nThe square of the resultant of two equal forces is $3$ times their product. What is the angle between the forces?',
+  A: '$120^\\circ$', B: '$60^\\circ$', C: '$30^\\circ$', D: 'কোনোটিই নয় (None)', ansKey: 'B' },
+  /* ═══════════════ ECONOMICS (61–84) — Set 06 (24 Q) ═══════════════ */
 { index: 61, subject: 'Econ', question: 'কোনো দ্রব্য ভোগের ফলে প্রান্তিক উপযোগ (MU) ঋণাত্মক হলে মোট উপযোগ (TU) কী হয়?\nWhen marginal utility (MU) from consuming a good becomes negative, what happens to total utility (TU)?',
   A: 'সর্বোচ্চ হয় (Reaches maximum)',
   B: 'হ্রাস পেতে থাকে (Starts decreasing)',
