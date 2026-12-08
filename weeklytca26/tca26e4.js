@@ -270,62 +270,60 @@ window.EXAM_QUESTIONS = [
   A: 'Edwin Cannan', B: 'T. R. Malthus', C: 'Karl Marx', D: 'Adam Smith', ansKey: 'A' },
 
 /* ═══════════════ HIGHER MATH (61–76) — optional ═══════════════ */
-{ index: 61, subject: 'HMath', question: 'If $\\sin\\alpha + \\sin\\beta = a$ and $\\cos\\alpha + \\cos\\beta = b$, what is the value of $\\cos(\\alpha - \\beta)$?',
-  A: '$\\dfrac{a^2 + b^2 + 2}{2}$', B: '$\\dfrac{a^2 + b^2 - 2}{2}$',
-  C: '$\\dfrac{a^2 - b^2 - 2}{2}$', D: '$\\dfrac{a^2 - b^2 + 2}{2}$', ansKey: 'B' },
+{ index: 61, subject: 'HMath', question: '$A$ and $B$ are matrices of order $3 \\times 2$ and $2 \\times 3$ whose entries are $0$ or $1$. The maximum value of $\\operatorname{tr}(BA)$ is-',
+  A: '$0$', B: '$1$', C: '$6$', D: '$9$', ansKey: 'C' },
 
-{ index: 62, subject: 'HMath', question: 'The value of $\\tan 40^\\circ \\tan 50^\\circ \\tan 60^\\circ$ is-',
-  A: '$\\sqrt{3}$', B: '$\\tan 10^\\circ$', C: '$\\dfrac{1}{\\sqrt{3}}$', D: '$-\\sqrt{3}$', ansKey: 'A' },
+{ index: 62, subject: 'HMath', question: 'If the polar coordinates of a point are $(c, \\pi)$, what are its Cartesian coordinates?',
+  A: '$(-1, 0)$', B: '$(-c, 0)$', C: '$(c, -c)$', D: '$(-c, c)$', ansKey: 'B' },
 
-{ index: 63, subject: 'HMath', question: 'If $\\tan\\alpha - \\tan\\beta = p$, $\\cot\\beta - \\cot\\alpha = q$ and $\\alpha - \\beta = \\theta$, what is the value of $\\cot\\theta$?',
-  A: '$\\dfrac{1}{p} - \\dfrac{1}{q}$', B: '$\\dfrac{1}{q} - \\dfrac{1}{p}$',
-  C: '$\\dfrac{1}{p} + \\dfrac{1}{q}$', D: '$1 - \\dfrac{p}{q}$', ansKey: 'C' },
+{ index: 63, subject: 'HMath', question: 'The part of a line intercepted between the axes is bisected at the point $(2, 3)$. The equation of the line is-',
+  A: '$2x + 3y - 12 = 0$', B: '$3x + 2y - 12 = 0$',
+  C: '$2x + 3y - 6 = 0$', D: '$3x + 2y - 6 = 0$', ansKey: 'B' },
 
-{ index: 64, subject: 'HMath', question: 'From the point $P(1, 2)$, perpendiculars $PQ$ and $PR$ are drawn to the lines $2x - y + 5 = 0$ and $x + y - 4 = 0$ respectively. The area of $\\triangle PQR$ is-',
-  A: '$\\dfrac{3}{2}$', B: '$\\dfrac{5}{2}$', C: '$\\dfrac{3}{4}$', D: '$\\dfrac{5}{4}$', ansKey: 'C' },
+{ index: 64, subject: 'HMath', question: 'Which point lies on the circle with centre $(4, 3)$ and radius $7$?',
+  A: '$(3, 3)$', B: '$(4, -4)$', C: '$(3, 4)$', D: '$(3, -4)$', ansKey: 'B' },
 
-{ index: 65, subject: 'HMath', question: 'What is the angle between the lines $x + y = 1$ and $x = 0$?',
-  A: '$90^\\circ$', B: '$0^\\circ$', C: '$45^\\circ$', D: '$180^\\circ$', ansKey: 'C' },
+{ index: 65, subject: 'HMath', question: 'There are $4$ letters and $4$ addressed envelopes. In how many ways can every letter be put in a wrong envelope?',
+  A: '$6$', B: '$8$', C: '$9$', D: '$12$', ansKey: 'C' },
 
-{ index: 66, subject: 'HMath', question: 'If $(1, 1)$ is a point on the straight line through $(a, 0)$ and $(0, b)$, then-',
-  A: '$a + b = 1$', B: '$\\dfrac{1}{a} + \\dfrac{1}{b} = 1$',
-  C: '$a - b = 1$', D: '$\\dfrac{1}{a} - \\dfrac{1}{b} = 1$', ansKey: 'B' },
+{ index: 66, subject: 'HMath', question: 'How many arrangements can be made using all the letters of EXAMINATION?',
+  A: '$498960$', B: '$39916800$', C: '$4989600$', D: '$40320$', ansKey: 'C' },
 
-{ index: 67, subject: 'HMath', question: "The total number of words formed by taking 3 letters at a time from the letters of the word 'ALGEBRA' is-",
-  A: '$135$', B: '$140$', C: '$125$', D: '$115$', ansKey: 'A' },
+{ index: 67, subject: 'HMath', question: 'In how many ways can $4$ books be chosen from $10$ so that $2$ particular books are always included?',
+  A: '$220$', B: '$28$', C: '$70$', D: '$45$', ansKey: 'B' },
 
-/* ⚠ E-OPTION SHIFT — original E "Does not exist" moved into C; ansKey 'C'. Original C ("⁹C₅ 2⁴ 3⁵") displaced. */
-{ index: 68, subject: 'HMath', question: 'What is the $x$-free term (the term independent of $x$) in the expansion of $\\left(2x^2 - \\dfrac{3}{x^3}\\right)^9$?',
-  A: '$1$', B: '${}^9C_6\\, 2^3\\, 3^6$',
-  C: 'Does not exist', D: '${}^9C_4\\, 2^5\\, 3^4$', ansKey: 'C' },
+{ index: 68, subject: 'HMath', question: 'What is the condition for two vectors to be perpendicular?',
+  A: 'Their dot product is zero',
+  B: 'Their cross product is zero',
+  C: 'Their dot product is one',
+  D: 'Their cross product is one', ansKey: 'A' },
 
-{ index: 69, subject: 'HMath', question: 'A diameter of the circle $x^2 + y^2 = b(5x - 12y)$ passes through the origin. The equation of the tangent drawn at the origin will be-',
-  A: '$12x + 5y = 0$', B: '$12x + 5y = 1$',
-  C: '$12x + 5y = -1$', D: '$5x - 12y = 0$', ansKey: 'D' },
+{ index: 69, subject: 'HMath', question: 'For real $x$, if $\\sec x - \\tan x = 2$, then $\\sec x + \\tan x = ?$',
+  A: '$0.3$', B: '$0.4$', C: '$0.5$', D: '$0.1$', ansKey: 'C' },
 
-{ index: 70, subject: 'HMath', question: 'If $\\alpha, \\beta, \\gamma$ are the roots of $2x^3 - 5x + 3 = 0$, what is the value of $(\\beta + \\gamma)(\\gamma + \\alpha)(\\alpha + \\beta)$?',
-  A: '$3$', B: '$-3$', C: '$\\dfrac{3}{2}$', D: '$-\\dfrac{3}{2}$', ansKey: 'C' },
+{ index: 70, subject: 'HMath', question: 'What is the length of the minor axis of the ellipse $\\dfrac{x^2}{9} + \\dfrac{y^2}{4} = 1$?',
+  A: '$3$', B: '$8$', C: '$6$', D: '$4$', ansKey: 'D' },
 
-{ index: 71, subject: 'HMath', question: 'If $y = \\sqrt{\\cos 2x}$, then $\\dfrac{dy}{dx} = ?$',
-  A: '$-\\dfrac{\\sin 2x}{\\sqrt{\\cos 2x}}$', B: '$-\\dfrac{\\cos 2x}{\\sqrt{\\sin 2x}}$',
-  C: '$-\\dfrac{2\\sin x}{\\sqrt{\\tan x}}$', D: '$\\dfrac{\\tan 2x}{\\sqrt{\\sin 2x}}$', ansKey: 'A' },
+{ index: 71, subject: 'HMath', question: 'For a function to have an inverse, the function must be-',
+  A: 'One-one', B: 'Onto',
+  C: 'One-one and onto', D: 'None of these', ansKey: 'C' },
 
-{ index: 72, subject: 'HMath', question: '$\\displaystyle\\int \\dfrac{dx}{e^x + e^{-x}} = ?$',
-  A: '$\\sin^{-1}(e^x)$', B: '$\\dfrac{1}{1 + e^x}$',
-  C: '$\\cos^{-1}(e^{-x})$', D: '$\\tan^{-1}(e^x)$', ansKey: 'D' },
+{ index: 72, subject: 'HMath', question: 'If $(1 + i)(x + iy) = 2 + 4i$, what is the value of $5x$?',
+  A: '$11$', B: '$13$', C: '$14$', D: '$15$', ansKey: 'D' },
 
-{ index: 73, subject: 'HMath', question: 'If $\\omega$ is an imaginary cube root of unity, then $(1 - \\omega^4 + \\omega^8)(1 - \\omega^8 + \\omega^{16}) = ?$',
-  A: '$1$', B: '$-4$', C: '$4$', D: '$4\\omega^8$', ansKey: 'C' },
+{ index: 73, subject: 'HMath', question: 'What is the value of $\\displaystyle\\lim_{x \\to 0} \\dfrac{x}{\\tan x}$?',
+  A: '$\\infty$', B: '$0$', C: '$1$', D: 'Undefined', ansKey: 'C' },
 
-{ index: 74, subject: 'HMath', question: 'If $z = x + iy$, then $|z - 5| + |z + 5| = 16$ represents a-',
-  A: 'Circle', B: 'Parabola', C: 'Hyperbola', D: 'Ellipse', ansKey: 'D' },
+{ index: 74, subject: 'HMath', question: '$\\displaystyle\\int_1^e \\dfrac{dx}{x(1 + \\ln x)} = ?$',
+  A: '$e$', B: '$e + 1$', C: '$\\ln e + 1$', D: '$\\ln 2$', ansKey: 'D' },
 
-{ index: 75, subject: 'HMath', question: 'Three forces of magnitude $2$, $\\sqrt{5}$ and $3$ act at a point. If they are in equilibrium, the angle between the first two forces is-',
-  A: '$30^\\circ$', B: '$45^\\circ$', C: '$60^\\circ$', D: '$90^\\circ$', ansKey: 'D' },
+{ index: 75, subject: 'HMath', question: 'Which term in the expansion of $\\left(x - \\dfrac{1}{x}\\right)^8$ is independent of $x$?',
+  A: '$1$', B: '$5$', C: '$3$', D: '$4$', ansKey: 'B' },
 
-{ index: 76, subject: 'HMath', question: 'For which values of $x$ will the matrix $\\begin{bmatrix} 2 - x & 13 \\\\ 5 & 10 - x \\end{bmatrix}$ be singular?',
-  A: '$-15$ & $-3$', B: '$-15$ & $3$', C: '$15$ & $-3$', D: '$13$ & $5$', ansKey: 'C' },
-
+{ index: 76, subject: 'HMath', question: 'A box has $3$ red, $3$ green and $2$ blue balls. If $3$ balls are drawn at random, what is the probability that $2$ of them are green?',
+  A: '$\\dfrac{15}{56}$', B: '$\\dfrac{3}{7}$',
+  C: '$\\dfrac{28}{65}$', D: '$\\dfrac{13}{22}$', ansKey: 'A' },
+  
 /* ═══════════════ ACCOUNTING (77–92) — optional ═══════════════ */
 { index: 77, subject: 'Accounting', question: 'Using the same inventory valuation method year after year follows the:',
   A: 'Materiality concept', B: 'Consistency principle',
@@ -391,7 +389,6 @@ window.EXAM_QUESTIONS = [
 { index: 91, subject: 'Accounting', question: 'Total assets are Tk. 1,500,000, current liabilities Tk. 300,000 and earnings before interest and tax (EBIT) Tk. 240,000. What is the return on capital employed (ROCE)?',
   A: '16%', B: '20%', C: '25%', D: '12%', ansKey: 'B' },
 
-/* ⚠ SOURCE ANSWER SUSPECT — key says A (Tk. 920,000); a straight balance-sheet equation yields B (Tk. 900,000). The 20,000 gap equals "liabilities increased by Tk. 20,000"; A is defensible only if that increase is treated as an independent funding event. Verify against master. */
 { index: 92, subject: 'Accounting', question: 'A trial balance did not agree: the credit side exceeded the debit side by Tk. 2,100, and the difference was placed in a Suspense Account. Later these errors were found: (i) Rent paid Tk. 1,800 was credited to Cash but not debited to the Rent Account; (ii) Discount allowed Tk. 500 was posted to the credit side of the Discount Allowed Account; (iii) A cheque of Tk. 700 received from a debtor was debited to Bank but not posted to the debtor\'s account. If the draft net profit was Tk. 60,000, what is the corrected net profit?',
   A: 'Tk. 57,200', B: 'Tk. 58,200',
   C: 'Tk. 57,700', D: 'Tk. 62,800', ansKey: 'A' }
