@@ -153,85 +153,84 @@ window.EXAM_QUESTIONS = [
   C: 'ফিশিং (Phishing)', D: 'স্প্যামিং (Spamming)', ansKey: 'B' },
   
 /* ═══════════════ HM / MATH (37–60) — Set 04 (24 Q) ═══════════════ */
-{ index: 37, subject: 'HM', question: '$(1 + i)(x + iy) = 2 + 4i$ হলে $5x$ এর মান কোনটি?\nIf $(1 + i)(x + iy) = 2 + 4i$, what is the value of $5x$?',
-  A: '$11$', B: '$13$', C: '$14$', D: '$15$', ansKey: 'D' },
+{ index: 37, subject: 'HM', question: 'কোনটি স্কেলার ম্যাট্রিক্সের বৈশিষ্ট্য?\nWhich is a property of a scalar matrix?',
+  A: 'সারি ও কলামের সংখ্যা সমান (Number of rows and columns equal)',
+  B: 'সারি ও কলামের সংখ্যা অসমান (Number of rows and columns unequal)',
+  C: 'একটি মাত্র সারি থাকে (Has only one row)',
+  D: 'কর্ণ ম্যাট্রিক্সের অশূন্য উপাদানগুলো সমান (Non-zero elements of the diagonal matrix are equal)', ansKey: 'D' },
 
-{ index: 38, subject: 'HM', question: '$(0, 1)$ বিন্দুতে $y = e^x$ বক্ররেখার স্পর্শকের সমীকরণ নির্ণয় কর।\nFind the equation of the tangent to the curve $y = e^x$ at the point $(0, 1)$.',
-  A: '$y = x + 1$', B: '$y = 2x + e^x$', C: '$x = e + 1$', D: '$y = -x + 1$', ansKey: 'A' },
+{ index: 38, subject: 'HM', question: '$A$, $B$, $C$ ম্যাট্রিক্সগুলোর মাত্রা যথাক্রমে $4 \\times 5$, $5 \\times 4$ এবং $4 \\times 2$ হলে, $(A^T + B)C$ ম্যাট্রিক্সের মাত্রা হবে-\nIf the orders of matrices $A$, $B$, $C$ are $4 \\times 5$, $5 \\times 4$ and $4 \\times 2$ respectively, the order of $(A^T + B)C$ is-',
+  A: '$5 \\times 4$', B: '$4 \\times 2$', C: '$5 \\times 2$', D: '$2 \\times 5$', ansKey: 'C' },
 
-{ index: 39, subject: 'HM', question: '$\\sin^{-1}(4/5) + \\cos^{-1}(2/\\sqrt{5}) = ?$\n$\\sin^{-1}(4/5) + \\cos^{-1}(2/\\sqrt{5}) = ?$',
-  A: '$\\tan^{-1}(2/11)$', B: '$\\sin^{-1}(11/2)$',
-  C: '$\\tan^{-1}(11/2)$', D: '$\\cos^{-1}(11/2)$', ansKey: 'C' },
+{ index: 39, subject: 'HM', question: '$2x + 3y = 5$, $5x - 2y = 3$ সমীকরণজোটের সমাধান করলে $\\Delta_x$ এর মান কত হবে?\nSolving the system $2x + 3y = 5$, $5x - 2y = 3$, what is the value of $\\Delta_x$?',
+  A: '$-19$', B: '$19$', C: '$15$', D: '$-15$', ansKey: 'A' },
 
-{ index: 40, subject: 'HM', question: '$\\alpha$ এর মান কত হলে $\\alpha\\hat{i} - 2\\hat{j} + \\hat{k}$ এবং $2\\alpha\\hat{i} - \\alpha\\hat{j} - 4\\hat{k}$ পরস্পর লম্ব হবে?\nFor what value(s) of $\\alpha$ will the vectors $\\alpha\\hat{i} - 2\\hat{j} + \\hat{k}$ and $2\\alpha\\hat{i} - \\alpha\\hat{j} - 4\\hat{k}$ be perpendicular to each other?',
-  A: '$-2,\\ 1$', B: '$2,\\ -1$', C: '$2,\\ 1$', D: '$-2,\\ -1$', ansKey: 'A' },
+{ index: 40, subject: 'HM', question: '$(0, 0)$, $(3, 3)$, $(3, -5)$ বিন্দুগুলো দ্বারা গঠিত ত্রিভুজের ক্ষেত্রফল কোনটি?\nWhat is the area of the triangle formed by the points $(0, 0)$, $(3, 3)$, $(3, -5)$?',
+  A: '$10$', B: '$11$', C: '$12$', D: '$13$', ansKey: 'C' },
 
-{ index: 41, subject: 'HM', question: 'একজন মানুষের $6$ জন বন্ধু আছে। কত প্রকারে সে তার এক অথবা একাধিক বন্ধুকে দাওয়াত দিতে পারে?\nA person has $6$ friends. In how many ways can he invite one or more of his friends?',
-  A: '$6^2 - 1$', B: '$5^2 - 1$', C: '$2^6 - 1$', D: '$2^5 - 1$', ansKey: 'C' },
+{ index: 41, subject: 'HM', question: 'একটি ত্রিভুজের দুইটি শীর্ষবিন্দু যথাক্রমে $(2, 7)$ ও $(6, 1)$ এবং ভরকেন্দ্র $(6, 4)$। তৃতীয় শীর্ষবিন্দুর স্থানাঙ্ক কোনটি?\nTwo vertices of a triangle are $(2, 7)$ and $(6, 1)$ and its centroid is $(6, 4)$. What are the coordinates of the third vertex?',
+  A: '$(-10, -4)$', B: '$(10, -4)$', C: '$(10, 4)$', D: '$(4, 10)$', ansKey: 'C' },
 
-{ index: 42, subject: 'HM', question: '$(a, 0)$ এবং $(0, b)$ বিন্দুগামী সরলরেখার উপর $(1, 1)$ একটি বিন্দু হলে-\nIf $(1, 1)$ is a point on the straight line through $(a, 0)$ and $(0, b)$, then-',
-  A: '$a + b = 1$', B: '$1/a + 1/b = 1$', C: '$a - b = 1$', D: '$1/a - 1/b = 1$', ansKey: 'B' },
+{ index: 42, subject: 'HM', question: 'একটি সরলরেখার সমীকরণ নির্ণয় কর যা $(2, -3)$ বিন্দু দিয়ে যায় এবং $2x - 3y = 7$ রেখার উপর লম্ব।\nFind the equation of the straight line that passes through $(2, -3)$ and is perpendicular to the line $2x - 3y = 7$.',
+  A: '$x + 2y = 0$', B: '$5x + 2y = 13$', C: '$3x + 2y = 0$', D: '$3x + 2y = 12$', ansKey: 'C' },
 
-{ index: 43, subject: 'HM', question: '$\\tan A(1 + \\sec 2A) = ?$\n$\\tan A(1 + \\sec 2A) = ?$',
-  A: '$\\sin A$', B: '$\\sin 2A$', C: '$\\tan A$', D: '$\\tan 2A$', ansKey: 'D' },
+{ index: 43, subject: 'HM', question: '$(-2, 1)$ বিন্দু হতে $4x - 3y + 1 = 0$ সরলরেখার উপর অঙ্কিত লম্বের দৈর্ঘ্য-\nThe length of the perpendicular from the point $(-2, 1)$ to the line $4x - 3y + 1 = 0$ is-',
+  A: '$1$', B: '$-2$', C: '$2$', D: '$3$', ansKey: 'C' },
 
-{ index: 44, subject: 'HM', question: '$\\left(2x^2 - \\dfrac{3}{x^3}\\right)^9$ বিস্তৃতিতে $x$ বর্জিত পদটি কত?\nWhat is the $x$-free term (the term independent of $x$) in the expansion of $\\left(2x^2 - \\dfrac{3}{x^3}\\right)^9$?',
-  A: '$1$', B: '${}^9C_6\\, 2^3\\, 3^6$', C: '${}^9C_5\\, 2^4\\, 3^5$', D: 'Does not exist', ansKey: 'D' },
+{ index: 44, subject: 'HM', question: 'সরলরেখা $3x + 4y - 12 = 0$ দ্বারা অক্ষদ্বয়ের মধ্যবর্তী খণ্ডিত অংশের দৈর্ঘ্য-\nThe length of the part of the line $3x + 4y - 12 = 0$ intercepted between the axes is-',
+  A: '$3$', B: '$5$', C: '$9$', D: '$8$', ansKey: 'B' },
 
-{ index: 45, subject: 'HM', question: '$\\omega$ যদি $1$ এর একটি জটিল ঘনমূল হয়, তবে $\\begin{vmatrix} 1 & -\\omega & \\omega^2 \\\\ -\\omega & \\omega^2 & 1 \\\\ \\omega^2 & 1 & -\\omega \\end{vmatrix}$ নির্ণায়কটির মান কত?\nIf $\\omega$ is a complex cube root of $1$, what is the value of the determinant $\\begin{vmatrix} 1 & -\\omega & \\omega^2 \\\\ -\\omega & \\omega^2 & 1 \\\\ \\omega^2 & 1 & -\\omega \\end{vmatrix}$?',
-  A: '$4$', B: '$2$', C: '$3$', D: 'কোনোটিই নয় (None of the above)', ansKey: 'D' },
+{ index: 45, subject: 'HM', question: '$(1, 1)$ বিন্দুটি $x^2 + y^2 + 8x - c = 0$ বৃত্তের উপর অবস্থিত হলে $c = ?$\nIf the point $(1, 1)$ lies on the circle $x^2 + y^2 + 8x - c = 0$, then $c = ?$',
+  A: '$10$', B: '$-10$', C: '$20$', D: '$1$', ansKey: 'A' },
 
-{ index: 46, subject: 'HM', question: '$(x - 3)^2 + (y - 3)^2 = 4$ একটি বৃত্তের সমীকরণ। $A(4, 1)$ এবং $B(2, 1)$ বিন্দু দুটি কি বৃত্তের ভিতরে না বাহিরে অবস্থিত?\n$(x - 3)^2 + (y - 3)^2 = 4$ is the equation of a circle. Are the points $A(4, 1)$ and $B(2, 1)$ inside or outside the circle?',
-  A: '$A$ ও $B$ উভয়ই ভিতরে (both $A$ and $B$ inside)',
-  B: '$A$ ও $B$ উভয়ই বাহিরে (both $A$ and $B$ outside)',
-  C: '$A$ ভিতরে ও $B$ বাহিরে ($A$ inside, $B$ outside)',
-  D: '$A$ বাহিরে ও $B$ ভিতরে ($A$ outside, $B$ inside)', ansKey: 'B' },
+{ index: 46, subject: 'HM', question: 'কোন বৃত্তের কেন্দ্র $(5, 3)$ এবং তার একটি ব্যাসের একপ্রান্ত $(5, -5)$ হলে অপর প্রান্তের স্থানাঙ্ক কত?\nThe centre of a circle is $(5, 3)$ and one end of a diameter is $(5, -5)$. What are the coordinates of the other end?',
+  A: '$(-1, 7)$', B: '$(7, -1)$', C: '$(11, 5)$', D: '$(5, 11)$', ansKey: 'D' },
 
-{ index: 47, subject: 'HM', question: '$k$ এর মান কত হলে $(k^2 - 3)x^2 + 3kx + (3k + 1) = 0$ সমীকরণের মূল দুইটি পরস্পর বিপরীত (অর্থাৎ একটি অপরটির ব্যস্তক) হবে?\nFor what value(s) of $k$ will the roots of $(k^2 - 3)x^2 + 3kx + (3k + 1) = 0$ be reciprocals of each other?',
-  A: '$4,\\ -1$', B: '$-4,\\ 1$', C: '$4,\\ 2$', D: '$1,\\ 4$', ansKey: 'A' },
+{ index: 47, subject: 'HM', question: 'যদি TIME শব্দটির অক্ষরগুলিকে পুনর্বিন্যাস করা হয় তবে কতগুলো বিন্যাস স্বরবর্ণ দ্বারা শুরু হয়?\nIf the letters of the word TIME are rearranged, how many arrangements begin with a vowel?',
+  A: '$6$', B: '$24$', C: '$32$', D: '$12$', ansKey: 'D' },
 
-{ index: 48, subject: 'HM', question: 'একটি সভা শেষে প্রত্যেকে প্রত্যেকের সাথে করমর্দন করলেন। করমর্দনের সংখ্যা $66$ হলে কতজন লোক সভায় উপস্থিত ছিলেন?\nAt the end of a meeting, everyone shook hands with everyone else. If the number of handshakes was $66$, how many people were present at the meeting?',
-  A: '$11$', B: '$12$', C: '$24$', D: '$33$', ansKey: 'B' },
+{ index: 48, subject: 'HM', question: '$7$ জন সিনেটর ও $5$ জন গভর্নরের একটি দল থেকে কত উপায়ে $4$ জন সিনেটর ও $3$ জন গভর্নরের একটি কমিটি গঠন করা যায়?\nFrom a group of $7$ senators and $5$ governors, in how many ways can a committee of $4$ senators and $3$ governors be formed?',
+  A: '$350$', B: '$10$', C: '$35$', D: '$30$', ansKey: 'A' },
 
-{ index: 49, subject: 'HM', question: '$k$ এর মান কত হলে $2x - y + 7 = 0$ এবং $3x + ky - 5 = 0$ রেখা দুটি পরস্পর লম্ব হবে?\nFor what value of $k$ will the lines $2x - y + 7 = 0$ and $3x + ky - 5 = 0$ be perpendicular to each other?',
-  A: '$6$', B: '$8$', C: '$10$', D: '$12$', ansKey: 'A' },
+{ index: 49, subject: 'HM', question: 'একজন লোকের $7$ জন বন্ধু আছে। লোকটি তার এক বা একাধিক বন্ধুকে দাওয়াত করতে পারার উপায় কয়টি?\nA man has $7$ friends. In how many ways can he invite one or more of them?',
+  A: '$7$', B: '$127$', C: '$128$', D: '$130$', ansKey: 'B' },
 
-{ index: 50, subject: 'HM', question: '$x$ এর কোন কোন মানের জন্য $\\begin{bmatrix} 2 - x & 13 \\\\ 5 & 10 - x \\end{bmatrix}$ ম্যাট্রিক্সটি ব্যতিক্রমী হবে?\nFor which values of $x$ will the matrix $\\begin{bmatrix} 2 - x & 13 \\\\ 5 & 10 - x \\end{bmatrix}$ be singular?',
-  A: '$-15$ & $-3$', B: '$-15$ & $3$', C: '$15$ & $-3$', D: '$13$ & $5$', ansKey: 'C' },
+{ index: 50, subject: 'HM', question: 'কোন ভেক্টরের সুনির্দিষ্ট দিক নেই?\nWhich vector has no definite direction?',
+  A: 'প্রকৃত ভেক্টর (Proper vector)', B: 'একক ভেক্টর (Unit vector)',
+  C: 'শূন্য ভেক্টর (Zero vector)', D: 'লম্ব ভেক্টর (Perpendicular vector)', ansKey: 'C' },
 
-{ index: 51, subject: 'HM', question: '$z = x + iy$ হলে $|z - 5| + |z + 5| = 16$ নির্দেশ করে-\nIf $z = x + iy$, then $|z - 5| + |z + 5| = 16$ represents a-',
-  A: 'বৃত্ত (Circle)', B: 'পরাবৃত্ত (Parabola)',
-  C: 'অধিবৃত্ত (Hyperbola)', D: 'উপবৃত্ত (Ellipse)', ansKey: 'D' },
+{ index: 51, subject: 'HM', question: 'একটি চাকার ব্যাস $100$ সে.মি. হলে, $10$ সে.মি. যেতে চাকাটি কত ডিগ্রি ঘুরবে?\nIf the diameter of a wheel is $100$ cm, through how many degrees does it turn to travel $10$ cm?',
+  A: '$7^\\circ 11\\prime$', B: '$9^\\circ 13\\prime$',
+  C: '$10^\\circ 27\\prime$', D: '$11^\\circ 27\\prime$', ansKey: 'D' },
 
-{ index: 52, subject: 'HM', question: '$a$ এর মান কত হলে $3x + 2y - 5 = 0$, $ax + 4y - 9 = 0$ এবং $x + 2y - 7 = 0$ রেখাত্রয় সমবিন্দু?\nFor what value of $a$ are the three lines $3x + 2y - 5 = 0$, $ax + 4y - 9 = 0$ and $x + 2y - 7 = 0$ concurrent?',
-  A: '$-7$', B: '$5$', C: '$3$', D: '$7$', ansKey: 'D' },
+{ index: 52, subject: 'HM', question: '$\\theta = \\sin^{-1}(3/5)$ হলে, $\\dfrac{1 - \\tan^2\\theta}{1 + \\tan^2\\theta} = ?$\nIf $\\theta = \\sin^{-1}(3/5)$, then $\\dfrac{1 - \\tan^2\\theta}{1 + \\tan^2\\theta} = ?$',
+  A: '$\\dfrac{7}{25}$', B: '$\\dfrac{7}{16}$',
+  C: '$\\dfrac{41}{25}$', D: '$\\dfrac{41}{16}$', ansKey: 'A' },
 
-{ index: 53, subject: 'HM', question: '$f(x) = x^2 + 2x - 3$ এবং $g(x) = 3x - 4$ হলে $(g \\circ f)(2)$ এর মান নির্ণয় কর।\nIf $f(x) = x^2 + 2x - 3$ and $g(x) = 3x - 4$, find the value of $(g \\circ f)(2)$.',
-  A: '$6$', B: '$11$', C: '$5$', D: '$4$', ansKey: 'B' },
+{ index: 53, subject: 'HM', question: '$f(x) = 2x - 1$ এর বিপরীত ফাংশন কোনটি?\nThe inverse of $f(x) = 2x - 1$ is-',
+  A: '$\\dfrac{x + 1}{2}$', B: '$\\dfrac{x - 1}{2}$', C: '$2x - 1$', D: '$2x + 1$', ansKey: 'A' },
 
-{ index: 54, subject: 'HM', question: '$\\tan 40^\\circ \\tan 50^\\circ \\tan 60^\\circ$ এর মান-\nThe value of $\\tan 40^\\circ \\tan 50^\\circ \\tan 60^\\circ$ is-',
-  A: '$\\sqrt{3}$', B: '$\\tan 10^\\circ$', C: '$1/\\sqrt{3}$', D: '$-\\sqrt{3}$', ansKey: 'A' },
+{ index: 54, subject: 'HM', question: 'যদি $z = x + iy$ এবং $|z - 2| = 3$ হয়, বৃত্তের কেন্দ্র কোনটি?\nIf $z = x + iy$ and $|z - 2| = 3$, what is the centre of the circle?',
+  A: '$(3, 0)$', B: '$(0, 2)$', C: '$(2, 0)$', D: '$(0, 3)$', ansKey: 'C' },
 
-{ index: 55, subject: 'HM', question: '$2$, $\\sqrt{5}$ এবং $3$ মানের তিনটি বল কোনো এক বিন্দুতে ক্রিয়ারত। এরা পরস্পর ভারসাম্য সৃষ্টি করলে প্রথম দুইটি বলের মধ্যবর্তী কোণ-\nThree forces of magnitude $2$, $\\sqrt{5}$ and $3$ act at a point. If they are in equilibrium, the angle between the first two forces is-',
-  A: '$30^\\circ$', B: '$45^\\circ$', C: '$60^\\circ$', D: '$90^\\circ$', ansKey: 'D' },
+{ index: 55, subject: 'HM', question: '$x + y = 10$ হলে, $xy$ এর সর্বোচ্চ মান কোনটি?\nIf $x + y = 10$, what is the maximum value of $xy$?',
+  A: '$16$', B: '$25$', C: '$21$', D: '$35$', ansKey: 'B' },
 
-{ index: 56, subject: 'HM', question: 'তিনটি ছক্কা একই সময়ে নিক্ষেপ করলে প্রাপ্ত বিন্দুর যোগফল $17$ হওয়ার সম্ভাবনা হবে-\nThree dice are thrown at the same time. The probability that the sum of the points is $17$ is-',
-  A: '$1/72$', B: '$1/144$', C: '$1/216$', D: '$1/108$', ansKey: 'A' },
+{ index: 56, subject: 'HM', question: '$y = 2x^2 - x + 1$ বক্ররেখার $(1, 2)$ বিন্দুতে স্পর্শকের ঢাল কত?\nWhat is the slope of the tangent to the curve $y = 2x^2 - x + 1$ at the point $(1, 2)$?',
+  A: '$2$', B: '$7$', C: '$3$', D: '$0$', ansKey: 'C' },
 
-{ index: 57, subject: 'HM', question: 'যদি $(a + b + c)(b + c - a) = 3bc$ হয় তবে $A$ কোণের মান কত?\nIf $(a + b + c)(b + c - a) = 3bc$, what is the value of angle $A$?',
-  A: '$60^\\circ$', B: '$50^\\circ$', C: '$55^\\circ$', D: '$40^\\circ$', ansKey: 'A' },
+{ index: 57, subject: 'HM', question: '$\\displaystyle\\int_0^1 f(x)\\,dx = 2$ এবং $\\displaystyle\\int_0^5 f(x)\\,dx = 1$ হলে, $\\displaystyle\\int_1^5 f(x)\\,dx = ?$\nIf $\\displaystyle\\int_0^1 f(x)\\,dx = 2$ and $\\displaystyle\\int_0^5 f(x)\\,dx = 1$, then $\\displaystyle\\int_1^5 f(x)\\,dx = ?$',
+  A: '$3$', B: '$1$', C: '$-1$', D: '$0$', ansKey: 'C' },
 
-{ index: 58, subject: 'HM', question: '$x^2 + 2y^2 = 3$ বক্ররেখার $(1, -1)$ বিন্দুতে স্পর্শকের সমীকরণ-\nThe equation of the tangent to the curve $x^2 + 2y^2 = 3$ at the point $(1, -1)$ is-',
-  A: '$2x + y - 1 = 0$', B: '$x - y = 0$',
-  C: '$x - 2y - 3 = 0$', D: '$x + y = 3$', ansKey: 'C' },
+{ index: 58, subject: 'HM', question: '$\\left(x - \\dfrac{1}{x}\\right)^8$ এর বিস্তৃতিতে মধ্যপদটি কত?\nWhat is the middle term in the expansion of $\\left(x - \\dfrac{1}{x}\\right)^8$?',
+  A: '$50$', B: '$60$', C: '$207$', D: '$70$', ansKey: 'D' },
 
-{ index: 59, subject: 'HM', question: '$y^2 = 4x$ ও $y = x$ দ্বারা আবদ্ধ ক্ষেত্রের ক্ষেত্রফল-\nThe area of the region bounded by $y^2 = 4x$ and $y = x$ is-',
-  A: '$3/8$ sq. units', B: '$8/3$ sq. units',
-  C: '$3$ sq. units', D: '$8$ sq. units', ansKey: 'B' },
+{ index: 59, subject: 'HM', question: '$4$ থেকে $15$ পর্যন্ত সংখ্যা হতে যে কোনো একটিকে দৈবচয়নের মাধ্যমে নিলে সেই সংখ্যাটি মৌলিক অথবা $3$ এর গুণিতক হওয়ার সম্ভাবনা কত?\nA number is chosen at random from $4$ to $15$. What is the probability that it is prime or a multiple of $3$?',
+  A: '$\\dfrac{6}{7}$', B: '$\\dfrac{5}{12}$',
+  C: '$\\dfrac{2}{3}$', D: '$\\dfrac{7}{12}$', ansKey: 'C' },
 
-{ index: 60, subject: 'HM', question: 'একটি আর্ট গ্যালারির $25\\%$ চিত্রকর্ম আসল নয়। একজন সংগ্রাহক $15\\%$ ক্ষেত্রে চিত্রকর্ম আসল না নকল তা বিচারে ভুল করেন। তিনি আসল মনে করে একটি চিত্র কিনলে সেটি আসল না হওয়ার সম্ভাবনা কত?\n$25\\%$ of the paintings of an art gallery are not original. A collector makes a mistake in judging whether a painting is original or a copy in $15\\%$ of cases. If she buys one thinking it is original, what is the probability that it is not original?',
-  A: '$0.056$', B: '$0.25$', C: '$0.0625$', D: 'কোনোটিই নয় (None of these)', ansKey: 'A' },
-
+{ index: 60, subject: 'HM', question: 'একটি ভবনের ছাদ হতে মুক্তভাবে পড়ন্ত একটি বস্তু মাটিতে পড়তে $5$ সেকেন্ড সময় নেয়। ভবনের উচ্চতা কত? ($g = 9.8$ m/s$^2$)\nA body falling freely from the roof of a building takes $5$ seconds to reach the ground. What is the height of the building? ($g = 9.8$ m/s$^2$)',
+  A: '$245$ m', B: '$24.5$ m', C: '$122.5$ m', D: '$150.5$ m', ansKey: 'C' },
 /* ═══════════════ ECONOMICS (61–84) — Set 04 (24 Q) ═══════════════ */
 { index: 61, subject: 'Econ', question: 'ক্রমহ্রাসমান প্রান্তিক উপযোগ বিধি অনুযায়ী ভোগের পরিমাণ বাড়লে মোট উপযোগ (TU) প্রথমে কোন হারে বাড়ে?\nAccording to the Law of Diminishing Marginal Utility, as consumption increases, at what rate does Total Utility (TU) initially increase?',
   A: 'ক্রমবর্ধমান হারে (At an increasing rate)',
