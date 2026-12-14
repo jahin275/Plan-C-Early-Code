@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>DU B Unit EM Mock — Plan C</title>
+<style>
+:root{
+  --cyan:#3b7cbf;--yellow:#ef6c00;--green:#2e7d32;--purple:#6a4c93;--red:#c62828;
+  --bg:#f5f2eb;--card:#fff;--card-alt:#f9f7f2;--text:#2e3b4e;--border:#d8d4c8;--hh:140px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;-webkit-tap-highlight-color:transparent}
+.container{max-width:1000px;margin:0 auto;padding:1rem}
+.neon-title{font-size:clamp(1.8rem,6vw,3rem);text-align:center;color:var(--cyan);letter-spacing:.08em;margin:.5rem 0;font-weight:bold}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.5rem;margin-bottom:1rem;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.form-group{margin-bottom:1rem}
+.form-group label{display:block;font-size:.9rem;color:var(--cyan);margin-bottom:.4rem;font-weight:bold}
+.form-group input{width:100%;padding:.8rem;background:var(--card-alt);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:1rem;outline:none}
+.form-group input:focus{border-color:var(--cyan);box-shadow:0 0 0 2px rgba(59,124,191,.15)}
+.btn{font-size:1rem;padding:.9rem 1.5rem;border:2px solid var(--cyan);background:transparent;color:var(--cyan);border-radius:6px;cursor:pointer;font-weight:bold;transition:all .2s}
+.btn:hover,.btn:active{background:var(--cyan);color:#fff}
+.btn-primary{border-color:var(--green);color:var(--green);width:100%}
+.btn-primary:hover{background:var(--green);color:#fff}
+.btn-danger{border-color:var(--red);color:var(--red)}
+.btn-danger:hover{background:var(--red);color:#fff}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+#examScreen{min-height:100vh}
+.exam-sticky{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(245,242,235,.98);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.exam-header{display:flex;justify-content:space-between;align-items:center;padding:.75rem 1rem;gap:.8rem;max-width:1000px;margin:0 auto}
+.timer-box{display:flex;flex-direction:column;gap:.15rem}
+.timer{font-size:1.8rem;color:var(--yellow);font-weight:bold;font-variant-numeric:tabular-nums}
+.timer.warning{color:var(--red);animation:pulse .8s infinite}
+@keyframes pulse{50%{opacity:.6}}
+.timer-label{font-size:.75rem;color:var(--cyan);font-weight:bold}
+.submit-btn-header{font-size:.95rem!important;padding:.7rem 1.2rem!important;flex-shrink:0}
+.exam-info{padding:.5rem 1rem .75rem;border-top:1px solid var(--border);max-width:1000px;margin:0 auto}
+.info-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem;font-size:.85rem;gap:.5rem;flex-wrap:wrap;font-weight:bold}
+.tab-counter{color:var(--red)}.q-counter{color:var(--purple)}
+.progress-bar{width:100%;height:8px;background:var(--border);border-radius:4px;overflow:hidden;margin-bottom:.6rem}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--cyan),var(--green));transition:width .3s;border-radius:4px}
+.section-pills{display:flex;gap:.5rem;overflow-x:auto;padding-bottom:.2rem;scrollbar-width:none}
+.section-pills::-webkit-scrollbar{display:none}
+.pill{padding:.4rem .8rem;border:1px solid var(--border);border-radius:20px;font-size:.8rem;cursor:pointer;white-space:nowrap;flex-shrink:0;background:var(--card);transition:all .2s}
+.pill.active{border-color:var(--cyan);background:rgba(59,124,191,.1);color:var(--cyan)}
+.exam-content{padding:1rem;padding-top:calc(var(--hh) + .75rem);max-width:1000px;margin:0 auto}
+.question-block{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.25rem;margin-bottom:1rem}
+.question-block.answered{border-color:rgba(46,125,50,.4)}
+.question-block.filtered-out{display:none}
+.q-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:.75rem;gap:.5rem}
+.q-badge{font-size:.85rem;color:var(--cyan);background:rgba(59,124,191,.08);padding:.3rem .6rem;border-radius:4px;font-weight:bold}
+.q-subject{font-size:.8rem;color:var(--purple);padding:.3rem .6rem;border:1px solid var(--purple);border-radius:4px;font-weight:bold}
+.question-text{font-size:1.05rem;line-height:1.65;margin-bottom:1rem;color:#1a1a1a;word-break:break-word}
+.option{display:flex;align-items:flex-start;gap:.8rem;padding:.75rem 1rem;margin-bottom:.5rem;border:1px solid var(--border);border-radius:8px;cursor:pointer;transition:all .15s;background:var(--card-alt)}
+.option:hover{border-color:var(--cyan);background:rgba(59,124,191,.05)}
+.option.selected{border-color:var(--green);background:rgba(46,125,50,.08);box-shadow:0 0 0 2px rgba(46,125,50,.1)}
+.option-letter{font-size:1rem;color:var(--cyan);min-width:1.5rem;font-weight:bold}
+.option.selected .option-letter{color:var(--green)}
+.option-text{font-size:1rem;line-height:1.55;flex:1;word-break:break-word}
+#loadingScreen{min-height:100vh;padding:1rem;display:flex;flex-direction:column;align-items:center}
+#loadingScreen.hidden{display:none!important}
+.loading-container{max-width:1000px;width:100%;margin:0 auto}
+.loading-status{display:flex;align-items:center;justify-content:center;gap:.8rem;padding:1rem;background:var(--card);border:1px solid var(--border);border-radius:10px;margin-bottom:1rem;font-size:.95rem;color:var(--cyan);text-align:center}
+.loading-status.ready{color:var(--green);border-color:var(--green)}
+.loading-status.error{color:var(--red);border-color:var(--red)}
+.spinner{display:inline-block;width:16px;height:16px;border:2px solid var(--cyan);border-top-color:transparent;border-radius:50%;animation:spin .8s linear infinite;flex-shrink:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+.instruction-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.5rem}
+.instruction-card h2{font-size:1.2rem;color:var(--yellow);margin-bottom:1rem;text-align:center;font-weight:bold}
+.instruction-card h3{font-size:1rem;color:var(--cyan);margin:1.2rem 0 .6rem;font-weight:bold}
+.instruction-card ul{list-style:none;padding:0}
+.instruction-card li{font-size:.95rem;line-height:1.8;padding-left:1.2rem;position:relative;margin-bottom:.4rem}
+.instruction-card li::before{content:'▸';position:absolute;left:0;color:var(--red)}
+.highlight{color:var(--green);font-weight:bold}
+.warn{color:var(--red);font-weight:bold}
+.rule-row{display:flex;justify-content:space-between;gap:.5rem;padding:.5rem 0;border-bottom:1px dashed var(--border);font-size:.9rem;line-height:1.7}
+.rule-row:last-child{border-bottom:none}
+.rule-row .k{color:var(--cyan);flex-shrink:0;font-weight:bold}
+.rule-row .v{text-align:right}
+#loadingStartBtn{display:block;width:100%;margin-top:1rem}
+#resultScreen{min-height:100vh;padding-bottom:3rem}
+.result-top{max-width:1000px;margin:0 auto;padding:1rem}
+.result-score-card{text-align:center;padding:1.5rem 1rem;background:var(--card);border:1px solid var(--border);border-radius:10px;margin-bottom:1rem;position:relative}
+.score-big{font-size:clamp(3rem,10vw,5rem);margin:.5rem 0;line-height:1;font-weight:bold}
+.score-big.pass{color:var(--green)}.score-big.mid{color:var(--yellow)}.score-big.fail{color:var(--red)}
+.score-label{font-size:.9rem;color:var(--cyan);letter-spacing:.1em;margin-bottom:.4rem;font-weight:bold}
+.result-status{font-size:1rem;line-height:1.7;margin:1rem 0 0}
+.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem;margin-top:1.2rem}
+.stat-item{background:var(--card-alt);border:1px solid var(--border);border-radius:8px;padding:.8rem;text-align:center}
+.stat-item .label{font-size:.75rem;color:var(--cyan);margin-bottom:.4rem;font-weight:bold}
+.stat-item .value{font-size:1.4rem;color:#1a1a1a;font-weight:bold}
+.time-taken-row{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-top:.8rem;padding:.8rem 1rem;background:rgba(59,124,191,.06);border:2px solid var(--cyan);border-radius:8px}
+.time-taken-row .label{font-size:.85rem;color:var(--cyan);font-weight:bold}
+.time-taken-row .value{font-size:1.4rem;color:var(--cyan);font-weight:bold}
+.section-breakdown{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1rem;margin-bottom:1rem;font-size:.95rem;line-height:2}
+.section-breakdown strong{color:var(--cyan);font-size:1rem}
+.elig-block{background:var(--card);border:2px solid var(--purple);border-radius:10px;padding:1rem;margin-bottom:1rem}
+.elig-head{font-size:1.05rem;color:var(--purple);font-weight:bold;margin-bottom:.5rem}
+.elig-note{font-size:.85rem;color:var(--text);line-height:1.6;margin-bottom:.8rem;padding:.6rem .8rem;background:rgba(106,76,147,.06);border-radius:6px;border-left:3px solid var(--purple)}
+.elig-grid{display:grid;grid-template-columns:1fr;gap:.4rem}
+@media(min-width:640px){.elig-grid{grid-template-columns:1fr 1fr}}
+.elig-item{font-size:.9rem;padding:.5rem .7rem;border-radius:6px;line-height:1.4;border:1px solid var(--border);background:var(--card-alt)}
+.elig-item.eligible{border-color:var(--green);background:rgba(46,125,50,.06);color:var(--green);font-weight:bold}
+.elig-item.not-eligible{border-color:var(--border);color:#555}
+.elig-item.written-only{border-color:var(--cyan);background:rgba(59,124,191,.06);color:var(--cyan);font-style:italic}
+.elig-fail{display:block;font-size:.75rem;color:var(--red);margin-top:.15rem;font-weight:normal;font-style:normal}
+.review-wrap{max-width:1000px;margin:0 auto;padding:0 1rem}
+.review-title{font-size:1.1rem;color:var(--yellow);text-align:center;margin:1.5rem 0 1rem;font-weight:bold}
+.review-filters{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-bottom:1rem}
+.filter-pill{padding:.5rem 1rem;border:1px solid var(--border);border-radius:20px;font-size:.85rem;cursor:pointer;background:var(--card);font-weight:bold;transition:all .2s}
+.filter-pill.active{border-color:var(--cyan);background:rgba(59,124,191,.1);color:var(--cyan)}
+.filter-pill.active[data-filter="correct"]{border-color:var(--green);color:var(--green);background:rgba(46,125,50,.1)}
+.filter-pill.active[data-filter="wrong"]{border-color:var(--red);color:var(--red);background:rgba(198,40,40,.1)}
+.filter-pill.active[data-filter="skipped"]{border-color:var(--yellow);color:var(--yellow);background:rgba(239,108,0,.1)}
+.review-block{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--border);border-radius:10px;padding:1rem;margin-bottom:.8rem}
+.review-block.correct{border-left-color:var(--green)}
+.review-block.wrong{border-left-color:var(--red)}
+.review-block.skipped{border-left-color:var(--yellow);opacity:.9}
+.review-block.hide{display:none}
+.review-head{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.6rem;flex-wrap:wrap}
+.review-status{font-size:.8rem;padding:.3rem .6rem;border-radius:4px;font-weight:bold}
+.review-status.correct{color:var(--green);border:1px solid var(--green);background:rgba(46,125,50,.08)}
+.review-status.wrong{color:var(--red);border:1px solid var(--red);background:rgba(198,40,40,.08)}
+.review-status.skipped{color:var(--yellow);border:1px solid var(--yellow);background:rgba(239,108,0,.08)}
+.review-q{font-size:1.05rem;line-height:1.65;color:#1a1a1a;margin-bottom:.8rem;word-break:break-word}
+.review-opt{display:flex;align-items:flex-start;gap:.8rem;padding:.6rem .8rem;margin-bottom:.4rem;border:1px solid var(--border);border-radius:8px;font-size:.95rem;line-height:1.55;background:var(--card-alt)}
+.review-opt .option-letter{font-size:1rem;min-width:1.5rem;color:var(--cyan);font-weight:bold}
+.review-opt .option-text{flex:1;word-break:break-word}
+.review-opt.correct-opt{border-color:var(--green);background:rgba(46,125,50,.06)}
+.review-opt.correct-opt .option-letter{color:var(--green)}
+.review-opt.user-wrong{border-color:var(--red);background:rgba(198,40,40,.06)}
+.review-opt.user-wrong .option-letter{color:var(--red)}
+.review-opt.user-correct{border-color:var(--green);background:rgba(46,125,50,.12)}
+.review-ans-summary{margin-top:.6rem;font-size:.85rem;color:var(--cyan);padding-top:.5rem;border-top:1px dashed var(--border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:.4rem}
+.review-ans-summary b{color:#1a1a1a}
+.written-wrap{max-width:1000px;margin:0 auto;padding:0 1rem 1rem}
+.written-card{background:var(--card);border:2px solid var(--purple);border-radius:10px;padding:1.25rem;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.written-head{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap;margin-bottom:.75rem;padding-bottom:.6rem;border-bottom:1px dashed var(--border)}
+.written-title{font-size:1.05rem;font-weight:bold;color:var(--purple);letter-spacing:.05em}
+.written-meta{font-size:.8rem;font-weight:bold;color:var(--yellow);border:1px solid var(--yellow);border-radius:4px;padding:.2rem .5rem;background:rgba(239,108,0,.06)}
+.written-note{font-size:.9rem;line-height:1.7;margin-bottom:1rem}
+.written-note b{color:var(--cyan)}
+.written-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:.8rem}
+.written-actions .btn{flex:1 1 180px;display:inline-block;text-align:center;text-decoration:none;font-size:.9rem;padding:.8rem 1rem}
+.written-q{border-color:var(--green);color:var(--green)}
+.written-q:hover{background:var(--green);color:#fff}
+.written-a{border-color:var(--cyan);color:var(--cyan)}
+.written-a:hover{background:var(--cyan);color:#fff}
+.written-start{width:100%;display:block;margin-bottom:1rem;border-color:var(--purple);color:var(--purple)}
+.written-start:hover:not(:disabled){background:var(--purple);color:#fff}
+.written-timer-box{display:flex;flex-direction:column;align-items:center;gap:.3rem;padding:.9rem;border:2px solid var(--border);border-radius:8px;background:var(--card-alt);text-align:center}
+.written-timer-label{font-size:.75rem;font-weight:bold;color:var(--cyan);letter-spacing:.1em}
+.written-timer{font-size:2.2rem;font-weight:bold;color:var(--yellow);line-height:1.1;font-variant-numeric:tabular-nums}
+.written-timer.warning{color:var(--red);animation:pulse .8s infinite}
+.written-timer.done{color:var(--red)}
+.written-timer-msg{font-size:.85rem;color:var(--text);line-height:1.6}
+.written-timer-msg.done{color:var(--red);font-weight:bold}
+.hidden{display:none!important}
+.text-center{text-align:center}
+.logo{display:block;max-width:80px;margin:0 auto .5rem}
+@media(min-width:768px){
+  .question-text,.review-q{font-size:1.15rem}
+  .option-text,.review-opt{font-size:1.05rem}
+  .timer{font-size:2rem}
+  .written-timer{font-size:2.6rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ========== START ========== -->
+<div id="startScreen" class="container">
+  <img src="C.png" class="logo" alt="Plan C" onerror="this.style.display='none'">
+  <h1 class="neon-title">DU B Unit EM Mock</h1>
+  <p class="text-center" style="font-size:1rem;color:var(--cyan);margin-bottom:1.5rem;font-weight:bold;">PLAN C · WEEKLY EXAM</p>
+
+  <div class="card">
+    <p style="font-size:1rem;line-height:1.8;margin-bottom:1rem;color:var(--yellow);font-weight:bold;">⚠ QUICK INFO:</p>
+    <ul style="font-size:.95rem;line-height:2;padding-left:1.2rem;">
+      <li>60 Minutes | 60 Marks MCQ</li>
+      <li>+1 correct | −0.25 wrong | 0 skipped</li>
+      <li>General English (15) · Advanced English (15) · General Knowledge (30)</li>
+      <li>Written segment (40 marks) opens after submission</li>
+      <li>Department eligibility is predicted live from your MCQ score</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="form-group"><label>Full Name</label><input type="text" id="name" placeholder="Enter your name" autocomplete="name"></div>
+    <div class="form-group"><label>College</label><input type="text" id="college" placeholder="Enter college name"></div>
+    <div class="form-group"><label>Email</label><input type="email" id="email" placeholder="Enter email" autocomplete="email"></div>
+    <div class="form-group"><label>Contact Number</label><input type="tel" id="phone" placeholder="Enter phone" autocomplete="tel"></div>
+    <button class="btn btn-primary" id="startBtn">▶ START EXAM</button>
+  </div>
+</div>
+
+<!-- ========== LOADING ========== -->
+<div id="loadingScreen" class="hidden">
+  <div class="loading-container">
+    <img src="C.png" class="logo" alt="Plan C" onerror="this.style.display='none'">
+    <h1 class="neon-title">DU B Unit EM Mock</h1>
+    <div class="loading-status" id="loadingStatus">
+      <span class="spinner" id="loadingSpinner"></span>
+      <span id="loadingText">LOADING QUESTIONS…</span>
+    </div>
+    <div class="instruction-card">
+      <h2>◤ EXAM INSTRUCTIONS ◢</h2>
+      <h3>▸ EXAM OVERVIEW</h3>
+      <div class="rule-row"><span class="k">EXAM</span><span class="v">DU B UNIT ENGLISH MEDIUM MOCK</span></div>
+      <div class="rule-row"><span class="k">DURATION</span><span class="v">60 Minutes</span></div>
+      <div class="rule-row"><span class="k">TOTAL MARKS</span><span class="v">60 MCQ + 40 Written</span></div>
+      <div class="rule-row"><span class="k">QUESTIONS</span><span class="v">60 MCQ</span></div>
+      <h3>▸ MARKING SCHEME</h3>
+      <ul>
+        <li><span class="highlight">+1</span> per correct answer</li>
+        <li><span class="warn">−0.25</span> per wrong answer</li>
+        <li><span style="color:var(--yellow);font-weight:bold;">0</span> per skipped answer</li>
+      </ul>
+      <h3>▸ SECTIONS</h3>
+      <div class="rule-row"><span class="k">GENERAL ENGLISH</span><span class="v">15 questions / 15 marks</span></div>
+      <div class="rule-row"><span class="k">ADVANCED ENGLISH</span><span class="v">15 questions / 15 marks</span></div>
+      <div class="rule-row"><span class="k">GENERAL KNOWLEDGE</span><span class="v">30 questions / 30 marks</span></div>
+      <h3>▸ PASSING RULES</h3>
+      <ul>
+        <li>General English: <span class="highlight">≥5/15</span></li>
+        <li>Advanced English: <span class="highlight">≥5/15</span></li>
+        <li>General Knowledge: <span class="highlight">≥10/30</span></li>
+        <li>Overall MCQ: <span class="highlight">≥24/60</span></li>
+        <li>Written English: <span class="warn">≥5</span> · Written Adv English: <span class="warn">≥5</span></li>
+      </ul>
+      <h3>▸ WRITTEN SEGMENT</h3>
+      <ul>
+        <li>40 marks, opens after MCQ submission</li>
+        <li>Download the question paper, write offline, submit to instructor</li>
+      </ul>
+    </div>
+    <button class="btn btn-primary hidden" id="loadingStartBtn">▶ BEGIN EXAM</button>
+  </div>
+</div>
+
+<!-- ========== EXAM ========== -->
+<div id="examScreen" class="hidden">
+  <div class="exam-sticky">
+    <div class="exam-header">
+      <div class="timer-box">
+        <div class="timer-label">TIME LEFT</div>
+        <div class="timer" id="examTimer">60:00</div>
+      </div>
+      <button class="btn btn-danger submit-btn-header" id="submitBtn">■ SUBMIT</button>
+    </div>
+    <div class="exam-info">
+      <div class="info-row">
+        <div class="tab-counter">⚠ TAB SWITCHES: <span id="tabCount">0</span></div>
+        <div class="q-counter">ANSWERED: <span id="answeredCount">0</span> / <span id="totalCount">60</span></div>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+      <div class="section-pills" id="sectionPills"></div>
+    </div>
+  </div>
+  <div class="exam-content" id="examContent"></div>
+</div>
+
+<!-- ========== RESULT ========== -->
+<div id="resultScreen" class="hidden">
+  <div class="result-top" id="resultTop"></div>
+  <div class="review-wrap" id="reviewWrap"></div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* =====================================================
+ * CONFIG
+ * ===================================================== */
+var CONFIG = {
+  APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbxdFrBE5BVadurz2evIS4wQjdq8-qtz4KjghUcuqI35xB2fa20Z-fgTsxvGxObYum1-/exec',
+  EXAM_DURATION_SEC: 60 * 60,
+  MIN_LOADING_SEC: 3,
+  SUBJECT_ORDER: ['General English', 'Advanced English', 'General Knowledge'],
+  NEGATIVE_MARK: 0.25,
+  MCQ_TOTAL: 60,
+  MCQ_PASS: 24,
+  GE_PASS: 5, GE_TOTAL: 15,
+  AE_PASS: 5, AE_TOTAL: 15,
+  GK_PASS: 10, GK_TOTAL: 30,
+  WRITTEN_Q_ID: '11PA4wPM8kICCzyRCNvzUqB-JKCPt5oMT',
+  WRITTEN_A_ID: '1PmOkS4dSXUGVoeki_eSX3noweUbeceS8',
+  WRITTEN_DURATION_SEC: 45 * 60,
+  WRITTEN_MARKS: 40,
+  TAB_SWITCH_LIMIT: 20
+};
+
+/* =====================================================
+ * ELIGIBILITY TABLE
+ * English/Bangla columns get -5 applied (written contributes 5 min).
+ * english  = the "English" column in the table (MCQ portion after -5)
+ * bangla   = the "Bangla (or Adv. English)" column — for English Medium, this = Adv English
+ * advEngOverride = different Adv English threshold (IML, etc.)
+ * gk       = General Knowledge threshold (no -5)
+ * ===================================================== */
+var ELIGIBILITY_TABLE = [
+  { dept:'Bangla', bangla:15, english:12, gk:null },
+  { dept:'English', writtenOnly:true, note:'Written only — min 10/18 (written total 18)' },
+  { dept:'Information Science & Library Management', bangla:10, english:10, gk:null },
+  { dept:'World Religions & Culture', bangla:null, english:10, gk:null },
+  { dept:'Economics', bangla:null, english:15, gk:null },
+  { dept:'International Relations', bangla:null, english:20, gk:null },
+  { dept:'Sociology', bangla:12, english:14, gk:null },
+  { dept:'Mass Communication & Journalism', bangla:11, english:11, gk:null },
+  { dept:'Public Administration', bangla:null, english:14, gk:null },
+  { dept:'Anthropology', bangla:null, english:12, gk:null },
+  { dept:'Peace & Conflict Studies', bangla:12, english:12, gk:null },
+  { dept:'Development Studies', bangla:null, english:15, gk:null },
+  { dept:'Television, Film & Photography', bangla:10, english:12, gk:null },
+  { dept:'Criminology', bangla:null, english:15, gk:null },
+  { dept:'Communication Disorders', bangla:10, english:12, gk:null },
+  { dept:'Law', bangla:10, english:16, gk:10 },
+  { dept:'Institute of Disaster Mgmt & Vulnerability Studies', bangla:null, english:10, gk:null },
+  { dept:'IER: Language Education', bangla:12, english:12, gk:null },
+  { dept:'IER: Social Science Education', bangla:10, english:10, gk:null },
+  { dept:'IER: Special Education', bangla:10, english:10, gk:null },
+  { dept:'IML: ESOL', bangla:10, advEngOverride:14, english:14, gk:null },
+  { dept:'IML: French (FLC)', bangla:10, advEngOverride:13, english:13, gk:null },
+  { dept:'IML: Chinese (CLC)', bangla:10, advEngOverride:13, english:13, gk:null },
+  { dept:'IML: Japanese (JLC)', bangla:10, advEngOverride:13, english:13, gk:null }
+];
+
+/* =====================================================
+ * STATE
+ * ===================================================== */
+var State = {
+  student: {},
+  allQuestions: [],
+  visibleQuestions: [],
+  answers: {},
+  timeLeft: CONFIG.EXAM_DURATION_SEC,
+  timerHandle: null,
+  tabSwitches: 0,
+  activeFilter: 'All',
+  submitted: false,
+  result: null,
+  answerKey: {}
+};
+
+/* =====================================================
+ * UTILS
+ * ===================================================== */
+function $(s,r){return (r||document).querySelector(s);}
+function $id(i){return document.getElementById(i);}
+function show(e){if(e)e.classList.remove('hidden');}
+function hide(e){if(e)e.classList.add('hidden');}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+function pad2(n){return (n<10?'0':'')+n;}
+function fmtTime(s){if(s<0)s=0;return pad2(Math.floor(s/60))+':'+pad2(s%60);}
+function apiGet(p){
+  var u=CONFIG.APPS_SCRIPT_URL;
+  var q=Object.keys(p||{}).map(function(k){return encodeURIComponent(k)+'='+encodeURIComponent(p[k]);}).join('&');
+  if(q)u+=(u.indexOf('?')===-1?'?':'&')+q;
+  return fetch(u,{method:'GET'}).then(function(r){return r.json();});
+}
+function apiPost(body){
+  return fetch(CONFIG.APPS_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(function(r){return r.json();});
+}
+
+/* =====================================================
+ * START SCREEN
+ * ===================================================== */
+$id('startBtn').addEventListener('click', onStart);
+['name','college','email','phone'].forEach(function(id){
+  $id(id).addEventListener('keydown',function(e){if(e.key==='Enter')onStart();});
+});
+
+function onStart(){
+  var name=$id('name').value.trim();
+  var email=$id('email').value.trim();
+  var phone=$id('phone').value.trim();
+  var college=$id('college').value.trim();
+  if(!name){alert('Please enter your full name.');$id('name').focus();return;}
+  if(!email){alert('Please enter your email.');$id('email').focus();return;}
+  if(!phone){alert('Please enter your contact number.');$id('phone').focus();return;}
+  State.student={name:name,email:email,phone:phone,college:college};
+  hide($id('startScreen'));show($id('loadingScreen'));
+  beginLoading();
+}
+
+/* =====================================================
+ * LOADING
+ * ===================================================== */
+function beginLoading(){
+  var minP=new Promise(function(r){setTimeout(r,CONFIG.MIN_LOADING_SEC*1000);});
+  var fetchP=apiGet({action:'getQuestions'}).then(function(res){
+    if(!res||!res.success)throw new Error((res&&res.message)||'Failed to fetch');
+    return res.questions||[];
+  });
+  Promise.all([fetchP,minP]).then(function(arr){
+    State.allQuestions=arr[0];
+    if(!State.allQuestions.length)throw new Error('No questions received');
+    State.visibleQuestions=State.allQuestions.slice();
+    $id('loadingStatus').classList.add('ready');
+    $id('loadingSpinner').style.display='none';
+    $id('loadingText').innerHTML='✓ READY — '+State.visibleQuestions.length+' questions loaded';
+    var b=$id('loadingStartBtn');
+    b.classList.remove('hidden');
+    b.addEventListener('click',startExam,{once:true});
+  }).catch(function(err){
+    console.error(err);
+    $id('loadingStatus').classList.add('error');
+    $id('loadingSpinner').style.display='none';
+    $id('loadingText').textContent='✗ '+(err.message||'Failed to load');
+    var btn=document.createElement('button');
+    btn.className='btn btn-primary';btn.style.marginTop='1rem';btn.textContent='↻ RETRY';
+    btn.onclick=function(){location.reload();};
+    $('.loading-container').appendChild(btn);
+  });
+}
+
+/* =====================================================
+ * EXAM SESSION
+ * ===================================================== */
+function startExam(){
+  hide($id('loadingScreen'));show($id('examScreen'));
+  State.timeLeft=CONFIG.EXAM_DURATION_SEC;
+  State.answers={};
+  State.submitted=false;
+  State.tabSwitches=0;
+  $id('tabCount').textContent='0';
+  buildPills();
+  renderQuestions();
+  updateProgress();
+  startTimer();
+  bindTabSwitchCounter();
+  adjustHeader();
+  window.addEventListener('resize',adjustHeader);
+}
+function adjustHeader(){
+  var s=$('.exam-sticky');if(s)document.documentElement.style.setProperty('--hh',s.offsetHeight+'px');
+}
+function buildPills(){
+  var subs=['All'].concat(CONFIG.SUBJECT_ORDER);
+  var box=$id('sectionPills');box.innerHTML='';
+  subs.forEach(function(sub){
+    var n=sub==='All'?State.visibleQuestions.length:State.visibleQuestions.filter(function(q){return q.subject===sub;}).length;
+    if(n===0)return;
+    var el=document.createElement('div');
+    el.className='pill'+(sub==='All'?' active':'');
+    el.dataset.subject=sub;
+    el.textContent=(sub==='All'?'All':sub)+' ('+n+')';
+    el.addEventListener('click',function(){
+      State.activeFilter=sub;
+      document.querySelectorAll('.pill').forEach(function(p){p.classList.remove('active');});
+      el.classList.add('active');
+      document.querySelectorAll('.question-block').forEach(function(b){
+        b.classList.toggle('filtered-out',sub!=='All'&&b.dataset.subject!==sub);
+      });
+    });
+    box.appendChild(el);
+  });
+}
+function renderQuestions(){
+  var c=$id('examContent');c.innerHTML='';
+  State.visibleQuestions.forEach(function(q,i){
+    var blk=document.createElement('div');
+    blk.className='question-block';
+    blk.dataset.qid=q.id;blk.dataset.subject=q.subject;
+    blk.innerHTML=
+      '<div class="q-head"><div class="q-badge">Q'+(i+1)+'</div><div class="q-subject">'+esc(q.subject)+'</div></div>'+
+      '<div class="question-text">'+esc(q.question)+'</div>'+
+      q.options.map(function(o,idx){
+        return '<div class="option" data-idx="'+idx+'"><div class="option-letter">'+String.fromCharCode(65+idx)+'</div><div class="option-text">'+esc(o)+'</div></div>';
+      }).join('');
+    blk.querySelectorAll('.option').forEach(function(el){
+      el.addEventListener('click',function(){onAnswer(q.id,parseInt(el.dataset.idx,10));});
+    });
+    c.appendChild(blk);
+  });
+  $id('totalCount').textContent=State.visibleQuestions.length;
+}
+function onAnswer(qid,idx){
+  State.answers[qid]=idx;
+  var b=document.querySelector('.question-block[data-qid="'+qid+'"]');
+  if(!b)return;
+  b.querySelectorAll('.option').forEach(function(el){el.classList.toggle('selected',parseInt(el.dataset.idx,10)===idx);});
+  b.classList.add('answered');
+  updateProgress();
+}
+function updateProgress(){
+  var a=Object.keys(State.answers).length,t=State.visibleQuestions.length;
+  $id('answeredCount').textContent=a;
+  $id('progressFill').style.width=(t?a/t*100:0)+'%';
+}
+
+/* =====================================================
+ * TIMER
+ * ===================================================== */
+function startTimer(){
+  updateTimer();
+  State.timerHandle=setInterval(function(){
+    State.timeLeft--;
+    if(State.timeLeft<=0){State.timeLeft=0;updateTimer();clearInterval(State.timerHandle);State.timerHandle=null;submitExam(true);return;}
+    updateTimer();
+  },1000);
+}
+function updateTimer(){
+  var el=$id('examTimer');if(!el)return;
+  el.textContent=fmtTime(State.timeLeft);
+  el.classList.toggle('warning',State.timeLeft<=300);
+}
+
+/* =====================================================
+ * TAB SWITCHES
+ * ===================================================== */
+function bindTabSwitchCounter(){
+  function bump(){
+    if(State.submitted)return;
+    State.tabSwitches++;
+    $id('tabCount').textContent=State.tabSwitches;
+    if(State.tabSwitches===CONFIG.TAB_SWITCH_LIMIT){
+      alert('⚠ You have switched tabs '+CONFIG.TAB_SWITCH_LIMIT+' times. This is being reported.');
+    }
+  }
+  document.addEventListener('visibilitychange',function(){if(document.hidden)bump();});
+  window.addEventListener('blur',bump);
+}
+
+/* =====================================================
+ * SUBMIT
+ * ===================================================== */
+$id('submitBtn').addEventListener('click',function(){
+  var a=Object.keys(State.answers).length,t=State.visibleQuestions.length;
+  var msg='Submit exam now?';
+  if(t-a>0)msg+='\n\n⚠ You have '+(t-a)+' unanswered question(s).';
+  if(confirm(msg))submitExam(false);
+});
+
+function submitExam(auto){
+  if(State.submitted)return;
+  State.submitted=true;
+  if(State.timerHandle){clearInterval(State.timerHandle);State.timerHandle=null;}
+  var btn=$id('submitBtn');
+  btn.disabled=true;btn.textContent='⏳ SUBMITTING…';
+  var payload={
+    action:'submitResult',
+    student:State.student,
+    answers:State.answers,
+    timeTakenSeconds:CONFIG.EXAM_DURATION_SEC-State.timeLeft,
+    tabSwitches:State.tabSwitches
+  };
+  apiPost(payload).then(function(res){
+    if(!res||!res.success)throw new Error((res&&res.message)||'Submit failed');
+    State.result=res.result;
+    State.answerKey=res.result.answerKey||{};
+    renderResult(res.result);
+  }).catch(function(err){
+    console.error(err);
+    alert('Submission error: '+err.message+'\n\nPlease screenshot this and contact your instructor.');
+    btn.disabled=false;btn.textContent='■ RETRY SUBMIT';
+    State.submitted=false;
+  });
+}
+
+/* =====================================================
+ * ELIGIBILITY COMPUTATION
+ * ===================================================== */
+function computeEligibility(ge,ae,gk){
+  return ELIGIBILITY_TABLE.map(function(d){
+    if(d.writtenOnly){
+      return {dept:d.dept,status:'written-only',note:d.note};
+    }
+    var fails=[];
+    if(d.english!=null){
+      var reqGE=d.english-5;
+      if(ge<reqGE)fails.push('Gen. Eng '+ge+'/15 — need '+reqGE+' MCQ (+5 written = '+d.english+')');
+    }
+    if(d.bangla!=null){
+      var advT=(d.advEngOverride!=null?d.advEngOverride:d.bangla)-5;
+      if(ae<advT)fails.push('Adv. Eng '+ae+'/15 — need '+advT+' MCQ (+5 written = '+(advT+5)+')');
+    }
+    if(d.gk!=null&&gk<d.gk)fails.push('GK '+gk+'/30 — need '+d.gk);
+    return {dept:d.dept,status:fails.length===0?'eligible':'not-eligible',fails:fails};
+  });
+}
+
+/* =====================================================
+ * RESULT SCREEN
+ * ===================================================== */
+function renderResult(r){
+  hide($id('examScreen'));show($id('resultScreen'));
+  var total=r.totalMarks;
+  var scoreClass=r.mcqPass?'pass':'fail';
+  var timeSec=r.timeTakenSeconds||0;
+  var timeStr=pad2(Math.floor(timeSec/60))+':'+pad2(timeSec%60);
+
+  var b=r.buckets||{};
+  var ge=b['General English']||{correct:0,wrong:0,marks:0};
+  var ae=b['Advanced English']||{correct:0,wrong:0,marks:0};
+  var gk=b['General Knowledge']||{correct:0,wrong:0,marks:0};
+
+  function subjectRow(label,subj){
+    var s=b[subj]||{correct:0,wrong:0,marks:0};
+    return '<div class="rule-row"><span class="k">'+esc(label)+'</span><span class="v">'+s.correct+' ✓ / '+s.wrong+' ✗ → <b>'+s.marks+'</b> marks</span></div>';
+  }
+
+  var html=
+    '<div class="result-score-card">'+
+      '<div class="score-label">YOUR MCQ SCORE</div>'+
+      '<div class="score-big '+scoreClass+'">'+total+' <span style="font-size:.4em;color:var(--text);">/ 60</span></div>'+
+      '<div class="result-status"><b>'+(r.mcqPass?'✅ PASS':'❌ FAIL')+'</b> · '+
+        'Overall: '+(r.overallPass?'PASS':'FAIL')+
+      '</div>'+
+      '<div class="stat-grid">'+
+        '<div class="stat-item"><div class="label">CORRECT</div><div class="value" style="color:var(--green);">'+(r.totalCorrect||0)+'</div></div>'+
+        '<div class="stat-item"><div class="label">WRONG</div><div class="value" style="color:var(--red);">'+(r.totalWrong||0)+'</div></div>'+
+      '</div>'+
+      '<div class="time-taken-row"><span class="label">TIME TAKEN</span><span class="value">'+timeStr+'</span></div>'+
+    '</div>'+
+    '<div class="section-breakdown">'+
+      '<strong>▸ SUBJECT BREAKDOWN</strong>'+
+      subjectRow('General English (/15)', 'General English')+
+      subjectRow('Advanced English (/15)', 'Advanced English')+
+      subjectRow('General Knowledge (/30)', 'General Knowledge')+
+      '<div style="margin-top:.5rem;font-size:.85rem;color:var(--cyan);">'+
+        'Subject passes: '+
+        (ge.marks>=CONFIG.GE_PASS?'✓':'✗')+' Gen.Eng ≥5 · '+
+        (ae.marks>=CONFIG.AE_PASS?'✓':'✗')+' Adv.Eng ≥5 · '+
+        (gk.marks>=CONFIG.GK_PASS?'✓':'✗')+' GK ≥10'+
+      '</div>'+
+    '</div>';
+
+  // Eligibility block
+  var elig=computeEligibility(ge.correct,ae.correct,gk.correct);
+  var eligHtml=
+    '<div class="elig-block">'+
+      '<div class="elig-head">▸ DEPARTMENT ELIGIBILITY (PREDICTED)</div>'+
+      '<div class="elig-note">Computed from your <b>MCQ score + an assumed minimum of 5 written marks</b> in each of Written English and Written Adv. English. '+
+        'Final eligibility depends on your actual written results — you <b>must</b> score ≥5 in Written English and ≥5 in Written Adv. English to qualify for any department.</div>'+
+      '<div class="elig-grid">'+
+        elig.map(function(e){
+          if(e.status==='written-only'){
+            return '<div class="elig-item written-only">ⓘ <b>'+esc(e.dept)+'</b><span class="elig-fail" style="color:var(--cyan);">'+esc(e.note)+'</span></div>';
+          }
+          if(e.status==='eligible'){
+            return '<div class="elig-item eligible">✓ '+esc(e.dept)+'</div>';
+          }
+          return '<div class="elig-item not-eligible">✗ '+esc(e.dept)+
+            '<span class="elig-fail">'+e.fails.map(esc).join(' · ')+'</span></div>';
+        }).join('')+
+      '</div>'+
+    '</div>';
+
+  $id('resultTop').innerHTML=html+eligHtml;
+
+  renderWrittenSection();
+  renderReview();
+}
+
+/* =====================================================
+ * WRITTEN SECTION
+ * ===================================================== */
+function renderWrittenSection(){
+  var resultScreen=$id('resultScreen');
+  if(!resultScreen||document.getElementById('writtenSectionWrap'))return;
+
+  var Q_URL='https://drive.google.com/file/d/'+CONFIG.WRITTEN_Q_ID+'/view';
+  var Q_DL='https://drive.google.com/uc?export=download&id='+CONFIG.WRITTEN_Q_ID;
+  var A_URL='https://drive.google.com/file/d/'+CONFIG.WRITTEN_A_ID+'/view';
+  var A_DL='https://drive.google.com/uc?export=download&id='+CONFIG.WRITTEN_A_ID;
+
+  var remaining=CONFIG.WRITTEN_DURATION_SEC;
+  var started=false;
+
+  var wrap=document.createElement('div');
+  wrap.id='writtenSectionWrap';
+  wrap.className='written-wrap';
+  wrap.innerHTML=
+    '<div class="written-card">'+
+      '<div class="written-head">'+
+        '<div class="written-title">✍ WRITTEN SEGMENT</div>'+
+        '<div class="written-meta">'+Math.floor(CONFIG.WRITTEN_DURATION_SEC/60)+' MIN · '+CONFIG.WRITTEN_MARKS+' MARKS</div>'+
+      '</div>'+
+      '<p class="written-note">'+
+        'Your MCQ result above is <b>final and already saved</b>. '+
+        'The written part is <b>offline</b>: download the question paper, write your answers on your own paper, '+
+        'and hand the script to your instructor. Use the answer key afterwards to check yourself.'+
+      '</p>'+
+      '<div class="written-actions">'+
+        '<a class="btn written-q" href="'+Q_DL+'" target="_blank" rel="noopener">⬇ DOWNLOAD QUESTION PAPER</a>'+
+        '<a class="btn written-a" href="'+A_URL+'" target="_blank" rel="noopener">👁 OPEN ANSWER KEY</a>'+
+      '</div>'+
+      '<button class="btn written-start" type="button" id="writtenStartBtn">▶ START WRITTEN TIMER</button>'+
+      '<div class="written-timer-box">'+
+        '<div class="written-timer-label">WRITTEN TIME LEFT</div>'+
+        '<div class="written-timer" id="writtenTimer">'+fmtTime(remaining)+'</div>'+
+        '<div class="written-timer-msg" id="writtenTimerMsg">Press start when you begin writing.</div>'+
+      '</div>'+
+    '</div>';
+
+  var top=resultScreen.querySelector('.result-top');
+  if(top&&top.parentNode)top.insertAdjacentElement('afterend',wrap);
+  else resultScreen.appendChild(wrap);
+
+  $id('writtenStartBtn').addEventListener('click',function(){
+    if(started)return;started=true;
+    var btn=$id('writtenStartBtn'),timerEl=$id('writtenTimer'),msgEl=$id('writtenTimerMsg');
+    btn.disabled=true;btn.textContent='⏳ WRITTEN TIMER RUNNING…';
+    msgEl.textContent='Write your answers now. The timer runs for '+Math.floor(CONFIG.WRITTEN_DURATION_SEC/60)+' minutes.';
+    var h=setInterval(function(){
+      remaining--;
+      timerEl.textContent=fmtTime(remaining);
+      if(remaining<=300)timerEl.classList.add('warning');
+      if(remaining<=0){
+        clearInterval(h);
+        timerEl.textContent='00:00';timerEl.classList.remove('warning');timerEl.classList.add('done');
+        msgEl.textContent="⏰ Time's up! Stop writing and submit your answer script to your instructor.";
+        msgEl.classList.add('done');
+      }
+    },1000);
+  });
+}
+
+/* =====================================================
+ * REVIEW
+ * ===================================================== */
+function renderReview(){
+  var wrap=$id('reviewWrap');if(!wrap)return;
+  var html=
+    '<div class="review-title">◤ ANSWER REVIEW ◢</div>'+
+    '<div class="review-filters">'+
+      '<div class="filter-pill active" data-filter="all">All</div>'+
+      '<div class="filter-pill" data-filter="correct">✓ Correct</div>'+
+      '<div class="filter-pill" data-filter="wrong">✗ Wrong</div>'+
+      '<div class="filter-pill" data-filter="skipped">— Skipped</div>'+
+    '</div>';
+  var blocks='';
+  State.visibleQuestions.forEach(function(q,i){
+    var userIdx=State.answers[q.id];
+    var correctIdx=State.answerKey[q.id];
+    var status=(userIdx===undefined||userIdx===null)?'skipped'
+      :(correctIdx!==undefined&&userIdx===parseInt(correctIdx,10))?'correct':'wrong';
+    var opts=q.options.map(function(o,idx){
+      var cls='';
+      if(correctIdx!==undefined&&parseInt(correctIdx,10)===idx)cls+=' correct-opt';
+      if(userIdx===idx&&status==='wrong')cls+=' user-wrong';
+      if(userIdx===idx&&status==='correct')cls+=' user-correct';
+      return '<div class="review-opt'+cls+'"><div class="option-letter">'+String.fromCharCode(65+idx)+'</div><div class="option-text">'+esc(o)+'</div></div>';
+    }).join('');
+    var label=status==='correct'?'✓ Correct':status==='wrong'?'✗ Wrong':'— Skipped';
+    var uL=(userIdx===undefined||userIdx===null)?'Skipped':String.fromCharCode(65+userIdx);
+    var cL=(correctIdx===undefined||correctIdx===null)?'—':String.fromCharCode(65+parseInt(correctIdx,10));
+    blocks+=
+      '<div class="review-block '+status+'" data-status="'+status+'">'+
+        '<div class="review-head"><div class="q-badge">Q'+(i+1)+' · '+esc(q.subject)+'</div><div class="review-status '+status+'">'+label+'</div></div>'+
+        '<div class="review-q">'+esc(q.question)+'</div>'+opts+
+        '<div class="review-ans-summary"><span>Your answer: <b>'+uL+'</b></span><span>Correct: <b>'+cL+'</b></span></div>'+
+      '</div>';
+  });
+  wrap.innerHTML=html+blocks;
+  wrap.querySelectorAll('.filter-pill').forEach(function(p){
+    p.addEventListener('click',function(){
+      wrap.querySelectorAll('.filter-pill').forEach(function(x){x.classList.remove('active');});
+      p.classList.add('active');
+      var f=p.dataset.filter;
+      wrap.querySelectorAll('.review-block').forEach(function(b){
+        b.classList.toggle('hide',f!=='all'&&b.dataset.status!==f);
+      });
+    });
+  });
+}
+
+})();
+</script>
+</body>
+</html>
