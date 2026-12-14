@@ -142,10 +142,10 @@ html,body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);mi
 .written-note b{color:var(--cyan)}
 .written-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:.8rem}
 .written-actions .btn{flex:1 1 180px;display:inline-block;text-align:center;text-decoration:none;font-size:.9rem;padding:.8rem 1rem}
-.written-q{border-color:var(--green);color:var(--green)}
-.written-q:hover{background:var(--green);color:#fff}
-.written-a{border-color:var(--cyan);color:var(--cyan)}
-.written-a:hover{background:var(--cyan);color:#fff}
+.written-dl{border-color:var(--green);color:var(--green)}
+.written-dl:hover{background:var(--green);color:#fff}
+.written-view{border-color:var(--cyan);color:var(--cyan)}
+.written-view:hover{background:var(--cyan);color:#fff}
 .written-start{width:100%;display:block;margin-bottom:1rem;border-color:var(--purple);color:var(--purple)}
 .written-start:hover:not(:disabled){background:var(--purple);color:#fff}
 .written-timer-box{display:flex;flex-direction:column;align-items:center;gap:.3rem;padding:.9rem;border:2px solid var(--border);border-radius:8px;background:var(--card-alt);text-align:center}
@@ -172,7 +172,7 @@ html,body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);mi
 <div id="startScreen" class="container">
   <img src="C.png" class="logo" alt="Plan C" onerror="this.style.display='none'">
   <h1 class="neon-title">DU B Unit EM Mock</h1>
-  <p class="text-center" style="font-size:1rem;color:var(--cyan);margin-bottom:1.5rem;font-weight:bold;">PLAN C · WEEKLY EXAM</p>
+  <p class="text-center" style="font-size:1rem;color:var(--cyan);margin-bottom:1.5rem;font-weight:bold;">PLAN C · </p>
 
   <div class="card">
     <p style="font-size:1rem;line-height:1.8;margin-bottom:1rem;color:var(--yellow);font-weight:bold;">⚠ QUICK INFO:</p>
@@ -292,9 +292,6 @@ var CONFIG = {
 
 /* =====================================================
  * ELIGIBILITY TABLE
- * The DU B Unit written requirement = ≥5 in Written English and ≥5 in Written Adv.English.
- * Eligibility prediction assumes those minimum 5 marks in each (hence the -5 offset on
- * the English/Bangla columns). GK has no written component.
  * ===================================================== */
 var ELIGIBILITY_TABLE = [
   { dept:'Bangla', bangla:15, english:12, gk:null },
@@ -658,9 +655,9 @@ function renderWrittenSection(){
   var resultScreen=$id('resultScreen');
   if(!resultScreen||document.getElementById('writtenSectionWrap'))return;
 
-  var Q_URL='https://drive.google.com/file/d/'+CONFIG.WRITTEN_Q_ID+'/view';
+  var Q_VIEW='https://drive.google.com/file/d/'+CONFIG.WRITTEN_Q_ID+'/view';
   var Q_DL='https://drive.google.com/uc?export=download&id='+CONFIG.WRITTEN_Q_ID;
-  var A_URL='https://drive.google.com/file/d/'+CONFIG.WRITTEN_A_ID+'/view';
+  var A_VIEW='https://drive.google.com/file/d/'+CONFIG.WRITTEN_A_ID+'/view';
   var A_DL='https://drive.google.com/uc?export=download&id='+CONFIG.WRITTEN_A_ID;
 
   var remaining=CONFIG.WRITTEN_DURATION_SEC;
@@ -678,12 +675,16 @@ function renderWrittenSection(){
       '<p class="written-note">'+
         'Your MCQ result above is <b>final and saved</b>. '+
         'This written paper is <b>for practice only</b> — download the question paper and the answer key, '+
-        'write your answers at home at your own pace, then check yourself with the answer key. '+
+        'write your answers at home at your own pace, then check yourself. '+
         'It is <b>not graded</b> and does not affect your MCQ score.'+
       '</p>'+
       '<div class="written-actions">'+
-        '<a class="btn written-q" href="'+Q_URL+'" target="_blank" rel="noopener">📄 QUESTION PAPER</a>'+
-        '<a class="btn written-a" href="'+A_URL+'" target="_blank" rel="noopener">✅ ANSWER KEY</a>'+
+        '<a class="btn written-dl" href="'+Q_DL+'" target="_blank" rel="noopener">⬇ DOWNLOAD QUESTION</a>'+
+        '<a class="btn written-dl" href="'+A_DL+'" target="_blank" rel="noopener">⬇ DOWNLOAD ANSWER KEY</a>'+
+      '</div>'+
+      '<div class="written-actions">'+
+        '<a class="btn written-view" href="'+Q_VIEW+'" target="_blank" rel="noopener">👁 VIEW QUESTION IN DRIVE</a>'+
+        '<a class="btn written-view" href="'+A_VIEW+'" target="_blank" rel="noopener">👁 VIEW KEY IN DRIVE</a>'+
       '</div>'+
       '<button class="btn written-start" type="button" id="writtenStartBtn">▶ START PRACTICE TIMER (OPTIONAL)</button>'+
       '<div class="written-timer-box">'+
