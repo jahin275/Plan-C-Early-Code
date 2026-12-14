@@ -251,10 +251,10 @@ table.lb tr:nth-child(even){background:#f9fafc}
 /* ══════════════════════════════════════════════════════════════════
    PAGE CONFIG — auto-detects which leaderboard page
    ──────────────────────────────────────────────────────────────────
-   index.html              → Page 1 (Combined1)
-   leaderboard2.html       → Page 2 (Combined2)
-   leaderboard3.html       → Page 3 (Combined3)
-   anything.html?page=1|2|3 → force page
+   index.html                 → Page 1 (Combined1)
+   plancleaderboard2.html     → Page 2 (Combined2)
+   plancleaderboard3.html     → Page 3 (Combined3)
+   anything.html?page=1|2|3   → force page
    ══════════════════════════════════════════════════════════════════ */
 const PAGE = (() => {
   const p = parseInt(new URLSearchParams(location.search).get('page'));
@@ -281,7 +281,7 @@ const PAGES = {
     title: 'Plan C Mock Test Leaderboard - 3',
     subtitle: 'Mock Result 3 · Combined Rank List & Detailed Answer Review',
     sheetTab: 'Combined3',
-    exams: ['Exam 3', 'Full MCQ 3']
+    exams: ['Exam 3', 'Full Model Test 2']
   }
 };
 const PAGE_CONFIG = PAGES[PAGE];
@@ -289,6 +289,9 @@ const PAGE_CONFIG = PAGES[PAGE];
 const EXEC_URL = 'https://script.google.com/macros/s/AKfycbwn6nyREVzcWt6EWKN9CyOjyykSF1d9jUaDbfBV0GJjjCc-wyoNe905HKOgifgGXkZ6YA/exec';
 const API_URL = EXEC_URL + '?tab=' + encodeURIComponent(PAGE_CONFIG.sheetTab);
 
+/* Master exam registry — every exam on every page.
+   Includes aliases so any legacy label in the sheet still resolves to the
+   same question bank + written-sheet link. */
 const EXAM_CONFIG = {
   'Exam 1': {
     bankFile: 'tca26e1.js',
@@ -316,20 +319,26 @@ const EXAM_CONFIG = {
   },
   'Exam 3': {
     bankFile: 'tca26e3.js',
-    sheetLink: '',
+    sheetLink: 'https://drive.google.com/file/d/1aDD6jHM5XoBZaUhnawrqt201baNoZ_X_/view?usp=sharing',
     mandatory: ['English', 'AdvEnglish'],
     shortName: 'E3'
   },
-  'Full MCQ 3': {
+  'Full Model Test 2': {
     bankFile: 'tca26f4.js',
-    sheetLink: '',
+    sheetLink: 'https://drive.google.com/file/d/1ei4JqWyLFS6vGByNnZjiaKl15CyZ-cXt/view?usp=drive_link',
     mandatory: ['Bangla', 'English', 'ICT'],
     shortName: 'F4'
   },
-  /* Aliases — case-insensitive fallback if sheet uses a different label */
+  /* Aliases — same bank + same link, cover legacy sheet labels */
+  'Full MCQ 3': {
+    bankFile: 'tca26f4.js',
+    sheetLink: 'https://drive.google.com/file/d/1ei4JqWyLFS6vGByNnZjiaKl15CyZ-cXt/view?usp=drive_link',
+    mandatory: ['Bangla', 'English', 'ICT'],
+    shortName: 'F4'
+  },
   'Full Model Test 3': {
     bankFile: 'tca26f4.js',
-    sheetLink: '',
+    sheetLink: 'https://drive.google.com/file/d/1ei4JqWyLFS6vGByNnZjiaKl15CyZ-cXt/view?usp=drive_link',
     mandatory: ['Bangla', 'English', 'ICT'],
     shortName: 'F4'
   }
@@ -821,7 +830,6 @@ function buildTestDetailsHTML(student){
 function renderDetail(student, answers, questions, container, examCfg){
   const isPass = computeOverallPass(student);
 
-  /* Info grid boxes — GPA Marks + Written Pass appear conditionally */
   const infoBoxes = [
     { lbl: 'Total Score', val: fmtNum(student.totalScore) },
     { lbl: 'Written',     val: fmtNum(student.writtenScore) },
