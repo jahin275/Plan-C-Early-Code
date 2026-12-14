@@ -80,7 +80,7 @@ html,body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);mi
 #loadingStartBtn{display:block;width:100%;margin-top:1rem}
 #resultScreen{min-height:100vh;padding-bottom:3rem}
 .result-top{max-width:1000px;margin:0 auto;padding:1rem}
-.result-score-card{text-align:center;padding:1.5rem 1rem;background:var(--card);border:1px solid var(--border);border-radius:10px;margin-bottom:1rem;position:relative}
+.result-score-card{text-align:center;padding:1.5rem 1rem;background:var(--card);border:1px solid var(--border);border-radius:10px;margin-bottom:1rem}
 .score-big{font-size:clamp(3rem,10vw,5rem);margin:.5rem 0;line-height:1;font-weight:bold}
 .score-big.pass{color:var(--green)}.score-big.mid{color:var(--yellow)}.score-big.fail{color:var(--red)}
 .score-label{font-size:.9rem;color:var(--cyan);letter-spacing:.1em;margin-bottom:.4rem;font-weight:bold}
@@ -180,7 +180,7 @@ html,body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);mi
       <li>60 Minutes | 60 Marks MCQ</li>
       <li>+1 correct | −0.25 wrong | 0 skipped</li>
       <li>General English (15) · Advanced English (15) · General Knowledge (30)</li>
-      <li>Written segment (40 marks) opens after submission</li>
+      <li>Written practice paper (40 marks) opens after submission — self-graded</li>
       <li>Department eligibility is predicted live from your MCQ score</li>
     </ul>
   </div>
@@ -208,13 +208,13 @@ html,body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);mi
       <h3>▸ EXAM OVERVIEW</h3>
       <div class="rule-row"><span class="k">EXAM</span><span class="v">DU B UNIT ENGLISH MEDIUM MOCK</span></div>
       <div class="rule-row"><span class="k">DURATION</span><span class="v">60 Minutes</span></div>
-      <div class="rule-row"><span class="k">TOTAL MARKS</span><span class="v">60 MCQ + 40 Written</span></div>
+      <div class="rule-row"><span class="k">TOTAL MARKS</span><span class="v">60 MCQ</span></div>
       <div class="rule-row"><span class="k">QUESTIONS</span><span class="v">60 MCQ</span></div>
       <h3>▸ MARKING SCHEME</h3>
       <ul>
         <li><span class="highlight">+1</span> per correct answer</li>
         <li><span class="warn">−0.25</span> per wrong answer</li>
-        <li><span style="color:var(--yellow);font-weight:bold;">0</span> per skipped answer</li>
+        <li>0 per skipped answer</li>
       </ul>
       <h3>▸ SECTIONS</h3>
       <div class="rule-row"><span class="k">GENERAL ENGLISH</span><span class="v">15 questions / 15 marks</span></div>
@@ -226,12 +226,12 @@ html,body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);mi
         <li>Advanced English: <span class="highlight">≥5/15</span></li>
         <li>General Knowledge: <span class="highlight">≥10/30</span></li>
         <li>Overall MCQ: <span class="highlight">≥24/60</span></li>
-        <li>Written English: <span class="warn">≥5</span> · Written Adv English: <span class="warn">≥5</span></li>
       </ul>
-      <h3>▸ WRITTEN SEGMENT</h3>
+      <h3>▸ WRITTEN PRACTICE (OPTIONAL)</h3>
       <ul>
-        <li>40 marks, opens after MCQ submission</li>
-        <li>Download the question paper, write offline, submit to instructor</li>
+        <li>Self-practice paper opens after MCQ submission</li>
+        <li>Download question paper + answer key, write at home, check yourself</li>
+        <li>Not graded, does not affect your score</li>
       </ul>
     </div>
     <button class="btn btn-primary hidden" id="loadingStartBtn">▶ BEGIN EXAM</button>
@@ -287,21 +287,18 @@ var CONFIG = {
   WRITTEN_Q_ID: '11PA4wPM8kICCzyRCNvzUqB-JKCPt5oMT',
   WRITTEN_A_ID: '1PmOkS4dSXUGVoeki_eSX3noweUbeceS8',
   WRITTEN_DURATION_SEC: 45 * 60,
-  WRITTEN_MARKS: 40,
   TAB_SWITCH_LIMIT: 20
 };
 
 /* =====================================================
  * ELIGIBILITY TABLE
- * English/Bangla columns get -5 applied (written contributes 5 min).
- * english  = the "English" column in the table (MCQ portion after -5)
- * bangla   = the "Bangla (or Adv. English)" column — for English Medium, this = Adv English
- * advEngOverride = different Adv English threshold (IML, etc.)
- * gk       = General Knowledge threshold (no -5)
+ * The DU B Unit written requirement = ≥5 in Written English and ≥5 in Written Adv.English.
+ * Eligibility prediction assumes those minimum 5 marks in each (hence the -5 offset on
+ * the English/Bangla columns). GK has no written component.
  * ===================================================== */
 var ELIGIBILITY_TABLE = [
   { dept:'Bangla', bangla:15, english:12, gk:null },
-  { dept:'English', writtenOnly:true, note:'Written only — min 10/18 (written total 18)' },
+  { dept:'English', writtenOnly:true, note:'Written only — min 10/18 in the real written paper' },
   { dept:'Information Science & Library Management', bangla:10, english:10, gk:null },
   { dept:'World Religions & Culture', bangla:null, english:10, gk:null },
   { dept:'Economics', bangla:null, english:15, gk:null },
@@ -632,8 +629,8 @@ function renderResult(r){
   var eligHtml=
     '<div class="elig-block">'+
       '<div class="elig-head">▸ DEPARTMENT ELIGIBILITY (PREDICTED)</div>'+
-      '<div class="elig-note">Computed from your <b>MCQ score + an assumed minimum of 5 written marks</b> in each of Written English and Written Adv. English. '+
-        'Final eligibility depends on your actual written results — you <b>must</b> score ≥5 in Written English and ≥5 in Written Adv. English to qualify for any department.</div>'+
+      '<div class="elig-note">Predicted from your <b>MCQ score only</b>, assuming the minimum <b>5 written marks</b> in each of Written English and Written Adv. English (the DU B Unit written requirement). '+
+        'The written part in this mock is <b>practice only</b> — it is not graded and does not affect your score.</div>'+
       '<div class="elig-grid">'+
         elig.map(function(e){
           if(e.status==='written-only'){
@@ -655,7 +652,7 @@ function renderResult(r){
 }
 
 /* =====================================================
- * WRITTEN SECTION
+ * WRITTEN PRACTICE SECTION
  * ===================================================== */
 function renderWrittenSection(){
   var resultScreen=$id('resultScreen');
@@ -675,23 +672,24 @@ function renderWrittenSection(){
   wrap.innerHTML=
     '<div class="written-card">'+
       '<div class="written-head">'+
-        '<div class="written-title">✍ WRITTEN SEGMENT</div>'+
-        '<div class="written-meta">'+Math.floor(CONFIG.WRITTEN_DURATION_SEC/60)+' MIN · '+CONFIG.WRITTEN_MARKS+' MARKS</div>'+
+        '<div class="written-title">📝 WRITTEN PRACTICE (SELF-GRADED)</div>'+
+        '<div class="written-meta">45 MIN · 40 MARKS</div>'+
       '</div>'+
       '<p class="written-note">'+
-        'Your MCQ result above is <b>final and already saved</b>. '+
-        'The written part is <b>offline</b>: download the question paper, write your answers on your own paper, '+
-        'and hand the script to your instructor. Use the answer key afterwards to check yourself.'+
+        'Your MCQ result above is <b>final and saved</b>. '+
+        'This written paper is <b>for practice only</b> — download the question paper and the answer key, '+
+        'write your answers at home at your own pace, then check yourself with the answer key. '+
+        'It is <b>not graded</b> and does not affect your MCQ score.'+
       '</p>'+
       '<div class="written-actions">'+
-        '<a class="btn written-q" href="'+Q_DL+'" target="_blank" rel="noopener">⬇ DOWNLOAD QUESTION PAPER</a>'+
-        '<a class="btn written-a" href="'+A_URL+'" target="_blank" rel="noopener">👁 OPEN ANSWER KEY</a>'+
+        '<a class="btn written-q" href="'+Q_URL+'" target="_blank" rel="noopener">📄 QUESTION PAPER</a>'+
+        '<a class="btn written-a" href="'+A_URL+'" target="_blank" rel="noopener">✅ ANSWER KEY</a>'+
       '</div>'+
-      '<button class="btn written-start" type="button" id="writtenStartBtn">▶ START WRITTEN TIMER</button>'+
+      '<button class="btn written-start" type="button" id="writtenStartBtn">▶ START PRACTICE TIMER (OPTIONAL)</button>'+
       '<div class="written-timer-box">'+
-        '<div class="written-timer-label">WRITTEN TIME LEFT</div>'+
+        '<div class="written-timer-label">PRACTICE TIME LEFT</div>'+
         '<div class="written-timer" id="writtenTimer">'+fmtTime(remaining)+'</div>'+
-        '<div class="written-timer-msg" id="writtenTimerMsg">Press start when you begin writing.</div>'+
+        '<div class="written-timer-msg" id="writtenTimerMsg">Press start if you want to simulate the real 45-minute written test.</div>'+
       '</div>'+
     '</div>';
 
@@ -702,7 +700,7 @@ function renderWrittenSection(){
   $id('writtenStartBtn').addEventListener('click',function(){
     if(started)return;started=true;
     var btn=$id('writtenStartBtn'),timerEl=$id('writtenTimer'),msgEl=$id('writtenTimerMsg');
-    btn.disabled=true;btn.textContent='⏳ WRITTEN TIMER RUNNING…';
+    btn.disabled=true;btn.textContent='⏳ PRACTICE TIMER RUNNING…';
     msgEl.textContent='Write your answers now. The timer runs for '+Math.floor(CONFIG.WRITTEN_DURATION_SEC/60)+' minutes.';
     var h=setInterval(function(){
       remaining--;
@@ -711,7 +709,7 @@ function renderWrittenSection(){
       if(remaining<=0){
         clearInterval(h);
         timerEl.textContent='00:00';timerEl.classList.remove('warning');timerEl.classList.add('done');
-        msgEl.textContent="⏰ Time's up! Stop writing and submit your answer script to your instructor.";
+        msgEl.textContent="⏰ Time's up! Check your answers with the answer key.";
         msgEl.classList.add('done');
       }
     },1000);
