@@ -128,7 +128,7 @@ window.EXAM_QUESTIONS = [
   A: 'আইরিশ স্ক্যান (Iris Scan)', B: 'ভার্চুয়াল রিয়েলিটি (Virtual Reality)',
   C: 'রোবটিক্স (Robotics)', D: 'জেনেটিক্স (Genetics)', ansKey: 'A' },
 { index: 27, subject: 'ICT', question: 'ডেটাবেজ রিলেশন কত প্রকার?\nHow many types of database relations are there?',
-  A: '২ (2)', B: '৩ (3)', C: '৪ (4)', D: '৫ (5)', ansKey: 'C' },
+  A: '২ (2)', B: '৩ (3)', C: '৪ (4)', D: '৫ (5)', ansKey: 'B' },
 { index: 28, subject: 'ICT', question: 'HTML এ ছবি যুক্ত করার ট্যাগ কোনটি?\nWhich tag is used to insert an image?',
   A: '&lt;pic&gt;', B: '&lt;img&gt;', C: '&lt;image&gt;', D: '&lt;src&gt;', ansKey: 'B' },
 { index: 29, subject: 'ICT', question: 'কোন টপোলজিতে ডেটা রিং আকারে ঘোরে?\nIn which topology does data travel in a ring?',
