@@ -22,6 +22,12 @@ html,body{font-family:var(--main-font),Arial,sans-serif;background:var(--bg-dark
 .form-group label{display:block;font-size:.9rem;color:var(--neon-cyan);margin-bottom:.4rem;font-weight:bold}
 .form-group input,.form-group select{width:100%;padding:.8rem;background:var(--bg-card-alt);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:1rem;outline:none}
 .form-group input:focus,.form-group select:focus{border-color:var(--neon-cyan);box-shadow:0 0 0 2px rgba(59,124,191,.15)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+@media(max-width:480px){.form-row{grid-template-columns:1fr}}
+.gpa-preview{margin:0 0 1rem;padding:.8rem 1rem;background:rgba(46,125,50,.06);border:2px solid var(--neon-green);border-radius:8px;display:flex;justify-content:space-between;align-items:center;gap:.6rem;font-weight:bold;font-size:.9rem;color:var(--neon-green)}
+.gpa-preview .value{font-size:1.3rem;color:var(--neon-green);font-weight:bold}
+.gpa-preview.empty{border-color:var(--border);background:var(--bg-card-alt);color:var(--neon-cyan)}
+.gpa-preview.empty .value{color:var(--neon-cyan)}
 .btn{font-family:inherit;font-size:1rem;padding:.9rem 1.5rem;border:2px solid var(--neon-cyan);background:transparent;color:var(--neon-cyan);border-radius:6px;cursor:pointer;letter-spacing:.05em;transition:all .2s;font-weight:bold}
 .btn:hover,.btn:active{background:var(--neon-cyan);color:#fff}
 .btn-primary{border-color:var(--neon-green);color:var(--neon-green);width:100%}
@@ -109,6 +115,9 @@ html,body{font-family:var(--main-font),Arial,sans-serif;background:var(--bg-dark
 .time-taken-row{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-top:.8rem;padding:.8rem 1rem;background:rgba(59,124,191,.06);border:2px solid var(--neon-cyan);border-radius:8px}
 .time-taken-row .label{font-size:.85rem;color:var(--neon-cyan);font-weight:bold}
 .time-taken-row .value{font-size:1.4rem;color:var(--neon-cyan);font-weight:bold}
+.gpa-score-row{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-top:.8rem;padding:.8rem 1rem;background:rgba(46,125,50,.06);border:2px solid var(--neon-green);border-radius:8px}
+.gpa-score-row .label{font-size:.85rem;color:var(--neon-green);font-weight:bold}
+.gpa-score-row .value{font-size:1.4rem;color:var(--neon-green);font-weight:bold}
 .disq-warning{border:2px solid var(--neon-red);background:rgba(198,40,40,.08);padding:1rem;border-radius:8px;margin:1rem 0;font-size:.95rem;color:var(--neon-red);line-height:1.6;font-weight:bold}
 .section-breakdown{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:1rem;margin-bottom:1rem;font-size:.95rem;line-height:2}
 .review-wrap{max-width:1000px;margin:0 auto;padding:0 1rem}
@@ -222,6 +231,10 @@ window.MathJax = {
         <span class="label">⏱ TIME TAKEN</span>
         <span class="value" id="rTimeTaken">00:00</span>
       </div>
+      <div class="gpa-score-row" id="gpaScoreRow">
+        <span class="label">🎓 GPA SCORE</span>
+        <span class="value" id="rGpaScore">0.00</span>
+      </div>
     </div>
     <div class="section-breakdown" id="sectionBreakdown"></div>
   </div>
@@ -318,6 +331,13 @@ window.addEventListener('blur', () => {
   }, 120);
 });
 
+/* ── roll inputs: digits only (delegated, survives re-render) ── */
+document.addEventListener('input', (e) => {
+  const t = e.target;
+  if (!t || (t.id !== 'olevelRoll' && t.id !== 'alevelRoll')) return;
+  t.value = t.value.replace(/\D/g, '').slice(0, 6);
+});
+
 /* ═══════════════════════════════════════════════════════════════════
    API
    ═══════════════════════════════════════════════════════════════════ */
@@ -366,6 +386,7 @@ function renderStartForm() {
         <li>Mandatory: English (1–16), Adv. English (17–28)</li>
         <li>Optional: Business Studies (29–44), Economics (45–60), Higher Math (61–76), Accounting (77–92)</li>
         <li><span class="highlight">Adv. English: need 5/12 correct to pass</span></li>
+        <li><span class="highlight">GPA Score = (O Level Grade + A Level Grade) × 2</span></li>
         <li>Tab switches are counted and reported</li>
       </ul>
     </div>
@@ -374,6 +395,22 @@ function renderStartForm() {
       <div class="form-group"><label for="college">College</label><input id="college" placeholder="Enter college name"></div>
       <div class="form-group"><label for="email">Email</label><input id="email" type="email" placeholder="Enter email" autocomplete="email"></div>
       <div class="form-group"><label for="phone">Contact Number</label><input id="phone" type="tel" placeholder="Enter contact number" autocomplete="tel"></div>
+
+      <div class="form-row">
+        <div class="form-group"><label for="olevelRoll">O Level Equivalent Roll (6 digits)</label><input id="olevelRoll" inputmode="numeric" maxlength="6" placeholder="e.g. 123456"></div>
+        <div class="form-group"><label for="alevelRoll">A Level Equivalent Roll (6 digits)</label><input id="alevelRoll" inputmode="numeric" maxlength="6" placeholder="e.g. 654321"></div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group"><label for="olevelGrade">O Level Equivalent Grade (0 – 5)</label><input id="olevelGrade" type="number" step="0.01" min="0" max="5" placeholder="e.g. 5.00" oninput="updateGpaPreview()"></div>
+        <div class="form-group"><label for="alevelGrade">A Level Equivalent Grade (0 – 5)</label><input id="alevelGrade" type="number" step="0.01" min="0" max="5" placeholder="e.g. 4.83" oninput="updateGpaPreview()"></div>
+      </div>
+
+      <div class="gpa-preview empty" id="gpaPreview">
+        <span>GPA SCORE = (O Level + A Level) × 2</span>
+        <span class="value" id="gpaValue">—</span>
+      </div>
+
       <div class="form-group"><label for="fontSelect">Font Style</label>
         <select id="fontSelect">
           <option value="Arial, sans-serif">Arial</option>
@@ -383,6 +420,23 @@ function renderStartForm() {
       </div>
       <button class="btn btn-primary" id="startBtn" onclick="startExam()">▶ START EXAM</button>
     </div>`;
+}
+
+function updateGpaPreview() {
+  const box = document.getElementById('gpaPreview');
+  const val = document.getElementById('gpaValue');
+  if (!box || !val) return;
+  const o = parseFloat(document.getElementById('olevelGrade').value);
+  const a = parseFloat(document.getElementById('alevelGrade').value);
+  const okO = isFinite(o) && o >= 0 && o <= 5;
+  const okA = isFinite(a) && a >= 0 && a <= 5;
+  if (okO && okA) {
+    box.classList.remove('empty');
+    val.textContent = ((o + a) * 2).toFixed(2);
+  } else {
+    box.classList.add('empty');
+    val.textContent = '—';
+  }
 }
 
 function parseDateValue(v) {
@@ -424,7 +478,7 @@ async function showExamPicker() {
   } catch (err) {
     box.innerHTML = `<div class="card">
       <p style="color:var(--neon-red);font-weight:bold;margin-bottom:.8rem;">Failed to load exams: ${escapeHtml(err.message)}</p>
-      <p style="font-size:.85rem;color:var(--neon-cyan);">Tip: open <code>${escapeHtml(API_URL)}?action=ping</code> in your browser. It should return <code>{"success":true,"version":"v6-emt",...}</code>.</p>
+      <p style="font-size:.85rem;color:var(--neon-cyan);">Tip: open <code>${escapeHtml(API_URL)}?action=ping</code> in your browser. It should return <code>{"success":true,"version":"v7-emt",...}</code>.</p>
     </div>`;
   }
 }
@@ -445,16 +499,42 @@ function loadQuestionScript(src) {
 
 async function startExam() {
   if (!/^\d+$/.test(EXAM_ID)) { alert('Invalid exam link.'); return; }
+
   const name    = document.getElementById('name').value.trim();
   const college = document.getElementById('college').value.trim();
   const email   = document.getElementById('email').value.trim();
   const phone   = document.getElementById('phone').value.trim();
+  const oRoll   = document.getElementById('olevelRoll').value.trim();
+  const aRoll   = document.getElementById('alevelRoll').value.trim();
+  const oGradeRaw = document.getElementById('olevelGrade').value.trim();
+  const aGradeRaw = document.getElementById('alevelGrade').value.trim();
   const font    = document.getElementById('fontSelect').value;
+
   if (!name || !college || !email || !phone) { alert('Please fill in all fields.'); return; }
   if (!/^\S+@\S+\.\S+$/.test(email))          { alert('Please enter a valid email.'); return; }
+  if (!/^\d{6}$/.test(oRoll))                 { alert('O Level Equivalent Roll must be exactly 6 digits.'); return; }
+  if (!/^\d{6}$/.test(aRoll))                 { alert('A Level Equivalent Roll must be exactly 6 digits.'); return; }
+
+  const oGrade = parseFloat(oGradeRaw);
+  const aGrade = parseFloat(aGradeRaw);
+  if (oGradeRaw === '' || !isFinite(oGrade) || oGrade < 0 || oGrade > 5) {
+    alert('O Level Equivalent Grade must be a number between 0 and 5.'); return;
+  }
+  if (aGradeRaw === '' || !isFinite(aGrade) || aGrade < 0 || aGrade > 5) {
+    alert('A Level Equivalent Grade must be a number between 0 and 5.'); return;
+  }
+
+  const gpaScore = Number(((oGrade + aGrade) * 2).toFixed(2));
 
   document.documentElement.style.setProperty('--main-font', font);
-  studentInfo = { name, college, email, phone };
+  studentInfo = {
+    name, college, email, phone,
+    olevelRoll: oRoll, alevelRoll: aRoll,
+    olevelGrade: Number(oGrade.toFixed(2)),
+    alevelGrade: Number(aGrade.toFixed(2)),
+    gpaScore
+  };
+
   document.getElementById('startScreen').classList.add('hidden');
   document.getElementById('loadingScreen').classList.remove('hidden');
   window.scrollTo({ top: 0, behavior: 'instant' });
@@ -647,7 +727,8 @@ function computeLocalResult() {
   return {
     totalScore: Number(totalScore.toFixed(2)), correct, wrong, skipped,
     tabSwitches, timeTakenSeconds, status,
-    advEnglishPass: advPass
+    advEnglishPass: advPass,
+    gpaScore: studentInfo.gpaScore != null ? studentInfo.gpaScore : 0
   };
 }
 function confirmSubmit() {
@@ -678,6 +759,13 @@ async function doSubmit(auto) {
     exam: EXAM_ID, examName: EXAM_NAME,
     name: studentInfo.name, college: studentInfo.college,
     email: studentInfo.email, contact: studentInfo.phone,
+    /* ── new identity fields ── */
+    olevelRoll:  studentInfo.olevelRoll,
+    alevelRoll:  studentInfo.alevelRoll,
+    olevelGrade: studentInfo.olevelGrade,
+    alevelGrade: studentInfo.alevelGrade,
+    gpaScore:    studentInfo.gpaScore,
+    /* ── exam data ── */
     answers: answersMap, answerKey: answerKeyMap,
     tabSwitches, timeTaken: timeTakenSeconds,
     timeTakenText: formatDuration(timeTakenSeconds),
@@ -687,6 +775,7 @@ async function doSubmit(auto) {
     const data = await apiSubmit(payload);
     const result = data.result || local;
     if (result.timeTakenSeconds == null) result.timeTakenSeconds = timeTakenSeconds;
+    if (result.gpaScore == null) result.gpaScore = studentInfo.gpaScore;
     showResult(result);
     document.getElementById('syncBadge').className = 'sync-badge synced';
     document.getElementById('syncText').textContent = 'SYNCED ✓ ' + EXAM_NAME;
@@ -712,6 +801,8 @@ function showResult(result) {
   document.getElementById('rTabs').textContent    = result.tabSwitches;
   const tSec = result.timeTakenSeconds != null ? result.timeTakenSeconds : timeTakenSeconds;
   document.getElementById('rTimeTaken').textContent = formatDuration(tSec);
+  const gpa = result.gpaScore != null ? Number(result.gpaScore) : (studentInfo.gpaScore || 0);
+  document.getElementById('rGpaScore').textContent = Number(gpa).toFixed(2);
 
   const sectionMarks = {};
   [...MANDATORY, ...OPTIONAL].forEach(s => sectionMarks[s] = { c:0, w:0 });
