@@ -132,7 +132,7 @@ window.EXAM_QUESTIONS = [
 /* ═══════════════ ICT (25–36) — ⏳ PLACEHOLDER — awaiting content ═══════════════ */
 /* ═══════════════ ICT (25–36) — Set 06 ═══════════════ */
 { index: 25, subject: 'ICT', question: 'ওয়েবসাইটে লিঙ্ক তৈরি করার ট্যাগ কোনটি?\nWhich tag is used to create a link?',
-  A: '&lt;link&gt;', B: '&lt;a&gt;', C: '&lt;href&gt;', D: '&lt;ul&gt;', ansKey: 'B' },
+  A: '<link>', B: '<a>', C: '<href>', D: '<ul>', ansKey: 'B' },
 { index: 26, subject: 'ICT', question: 'দুটি টেবিলের মধ্যে সম্পর্ক স্থাপনে কোন কী ব্যবহৃত হয়?\nWhich key is used to establish a relationship between two tables?',
   A: 'Primary Key', B: 'Foreign Key', C: 'Candidate Key', D: 'Alternate Key', ansKey: 'B' },
 { index: 27, subject: 'ICT', question: 'ডেটা সিকিউরিটি কেন প্রয়োজন?\nWhy is data security necessary?',
