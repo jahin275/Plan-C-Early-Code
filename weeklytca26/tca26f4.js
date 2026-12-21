@@ -130,7 +130,7 @@ window.EXAM_QUESTIONS = [
 { index: 27, subject: 'ICT', question: 'ডেটাবেজ রিলেশন কত প্রকার?\nHow many types of database relations are there?',
   A: '২ (2)', B: '৩ (3)', C: '৪ (4)', D: '৫ (5)', ansKey: 'B' },
 { index: 28, subject: 'ICT', question: 'HTML এ ছবি যুক্ত করার ট্যাগ কোনটি?\nWhich tag is used to insert an image?',
-  A: '&lt;pic&gt;', B: '&lt;img&gt;', C: '&lt;image&gt;', D: '&lt;src&gt;', ansKey: 'B' },
+  A: '<pic>', B: '<img>', C: '<image>', D: '<src>', ansKey: 'B' },
 { index: 29, subject: 'ICT', question: 'কোন টপোলজিতে ডেটা রিং আকারে ঘোরে?\nIn which topology does data travel in a ring?',
   A: 'বাস (Bus)', B: 'স্টার (Star)', C: 'রিং (Ring)', D: 'মেশ (Mesh)', ansKey: 'C' },
 { index: 30, subject: 'ICT', question: 'NOT গেইট এর ইনপুট ১ হলে আউটপুট কত?\nIf the input of NOT gate is 1, what is the output?',
