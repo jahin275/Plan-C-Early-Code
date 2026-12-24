@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Grammar Daily Test – Plan C Academy</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI','Noto Sans Bengali',Tahoma,Geneva,Verdana,sans-serif}
+    body{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);min-height:100vh;display:flex;justify-content:center;align-items:flex-start;padding:20px}
+    .container{background:#fff;border-radius:20px;box-shadow:0 20px 40px rgba(0,0,0,.15);width:100%;max-width:760px;margin:auto;animation:fadeIn .45s ease-out;position:relative}
+    @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+    .bn, .q-text, .option-text, .review-q, .review-line, .review-exp, .rules{
+        font-family:'Segoe UI','Noto Sans Bengali',Tahoma,sans-serif;
+        line-height:1.8;
+    }
+
+    .header{background:linear-gradient(135deg,#0ea5e9 0%,#6a11cb 100%);padding:28px 20px;text-align:center;color:#fff;border-radius:20px 20px 0 0}
+    .logos{display:flex;justify-content:center;gap:18px;margin-bottom:16px}
+    .logo{width:58px;height:58px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 15px rgba(0,0,0,.2);font-size:1.5rem;color:#0ea5e9}
+    .logo.alt{color:#6a11cb}
+    .title{font-size:1.75rem;font-weight:700;margin-bottom:6px;text-shadow:1px 1px 3px rgba(0,0,0,.2)}
+    .subtitle{font-size:.95rem;opacity:.92}
+
+    .content{padding:28px}
+    .search-btn{background:linear-gradient(135deg,#0ea5e9 0%,#6a11cb 100%);color:#fff;border:none;padding:15px 30px;font-size:1.05rem;font-weight:600;border-radius:10px;cursor:pointer;width:100%;transition:.3s;display:flex;align-items:center;justify-content:center;gap:10px;letter-spacing:.4px}
+    .search-btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(14,165,233,.35)}
+    .search-btn:active{transform:translateY(0)}
+    .search-btn:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
+
+    .rules{background:#f8f9fa;border-left:4px solid #0ea5e9;border-radius:10px;padding:16px 18px;margin-bottom:22px;font-size:.92rem;color:#444;line-height:1.85}
+    .rules b{color:#0ea5e9}
+    .footer{text-align:center;padding:18px;color:#666;font-size:.85rem;background:#f8f9fa;border-top:1px solid #eee;border-radius:0 0 20px 20px}
+
+    .sticky-bar{position:sticky;top:0;z-index:100;background:linear-gradient(135deg,#0ea5e9 0%,#6a11cb 100%);color:#fff;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-radius:20px 20px 0 0;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+    .bar-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .bar-title{font-weight:700;font-size:.95rem;display:flex;align-items:center;gap:6px}
+    .bar-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+    .timer{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:8px 14px;border-radius:30px;font-weight:700;font-size:1rem;display:flex;align-items:center;gap:7px;font-variant-numeric:tabular-nums}
+    .timer.warn{background:rgba(234,67,53,.9);border-color:#ea4335;animation:pulse 1s infinite}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+
+    .tab-pill{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:6px 12px;border-radius:30px;font-size:.78rem;font-weight:700;display:flex;align-items:center;gap:6px}
+    .tab-pill.alert{background:rgba(234,67,53,.9);border-color:#ea4335}
+
+    .top-submit{background:#fff;color:#0ea5e9;border:none;padding:9px 16px;border-radius:30px;font-weight:700;font-size:.85rem;cursor:pointer;display:flex;align-items:center;gap:6px;transition:.2s}
+    .top-submit:hover{background:#f0f9ff;transform:translateY(-1px);box-shadow:0 6px 14px rgba(0,0,0,.18)}
+
+    .progress-bar{height:5px;background:#e9ecf5;width:100%}
+    .progress-fill{height:100%;width:0;background:linear-gradient(90deg,#0ea5e9,#6a11cb);transition:width .3s}
+
+    .tab-toast{position:fixed;top:80px;left:50%;transform:translateX(-50%);background:#fef3c7;color:#92400e;padding:10px 18px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.18);font-size:.88rem;font-weight:700;z-index:300;display:none;border-left:4px solid #f59e0b}
+    .tab-toast.show{display:block;animation:slideDown .3s ease-out}
+    @keyframes slideDown{from{opacity:0;transform:translate(-50%,-10px)}to{opacity:1;transform:translate(-50%,0)}}
+
+    .exam-body{padding:22px 22px 10px}
+    .q-card{background:#fcfdff;border:1px solid #eef0f6;border-left:4px solid #0ea5e9;border-radius:12px;padding:18px 18px 8px;margin-bottom:18px;scroll-margin-top:90px;transition:.2s}
+    .q-card.answered{border-left-color:#16a34a}
+    .q-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px;flex-wrap:wrap}
+    .q-num{font-weight:700;color:#0ea5e9;font-size:.92rem}
+    .q-status{font-size:.74rem;padding:3px 11px;border-radius:20px;background:#eef0f6;color:#777;font-weight:600}
+    .q-status.answered{background:#e6f4ea;color:#137333}
+    .q-text{font-size:1.02rem;line-height:1.8;color:#1f2430;margin-bottom:14px;font-weight:500}
+
+    .option{display:flex;align-items:center;gap:12px;padding:12px 14px;border:2px solid #e5e7eb;border-radius:10px;margin-bottom:8px;cursor:pointer;transition:.18s;background:#fff}
+    .option:hover{border-color:#7dd3fc;background:#f0f9ff;transform:translateX(3px)}
+    .option.selected{border-color:#0ea5e9;background:#e0f2fe;box-shadow:0 0 0 3px rgba(14,165,233,.12)}
+    .option-letter{width:30px;height:30px;border-radius:50%;background:#f1f3f9;display:flex;align-items:center;justify-content:center;font-weight:700;color:#0ea5e9;flex-shrink:0;transition:.18s}
+    .option.selected .option-letter{background:#0ea5e9;color:#fff}
+    .option-text{font-size:.96rem;color:#2b3140;word-break:break-word;line-height:1.75}
+
+    .end-submit-wrap{padding:10px 22px 26px}
+    .back-top{position:fixed;bottom:24px;right:24px;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#0ea5e9,#6a11cb);color:#fff;border:none;cursor:pointer;display:none;align-items:center;justify-content:center;font-size:1.1rem;box-shadow:0 6px 18px rgba(14,165,233,.4);z-index:150}
+    .back-top.show{display:flex}
+    .back-top:hover{transform:translateY(-2px)}
+
+    .score-ring{width:170px;height:170px;border-radius:50%;background:conic-gradient(#0ea5e9 var(--p,0%),#e9ecf5 0);display:flex;align-items:center;justify-content:center;margin:0 auto 22px;transition:background .6s}
+    .score-inner{width:138px;height:138px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:inset 0 2px 10px rgba(0,0,0,.07)}
+    .score-big{font-size:1.9rem;font-weight:800;color:#2b3140;line-height:1}
+    .score-pct{font-size:.9rem;color:#7a8194;margin-top:5px;font-weight:600}
+    .verdict{text-align:center;font-size:1.15rem;font-weight:700;margin-bottom:22px;color:#0ea5e9}
+    .verdict small{display:block;font-weight:500;font-size:.85rem;color:#7a8194;margin-top:5px}
+
+    .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:10px;margin-bottom:22px}
+    .stat{background:#f8f9fa;border-radius:12px;padding:14px 8px;text-align:center;border:1px solid #eef0f6}
+    .stat .v{font-size:1.35rem;font-weight:800;line-height:1}
+    .stat .l{font-size:.72rem;color:#7a8194;margin-top:6px;font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+    .stat.g .v{color:#16a34a}.stat.r .v{color:#ea4335}.stat.y .v{color:#f59e0b}.stat.b .v{color:#0ea5e9}.stat.p .v{color:#6a11cb}
+
+    .section-title{font-size:1.02rem;font-weight:700;color:#2b3140;margin:24px 0 12px;display:flex;align-items:center;gap:9px}
+    .section-title i{color:#0ea5e9}
+
+    .review-item{border:1px solid #eef0f6;border-left:5px solid #cbd2e0;border-radius:10px;padding:14px 16px;margin-bottom:12px;background:#fcfdff}
+    .review-item.ok{border-left-color:#16a34a}
+    .review-item.bad{border-left-color:#ea4335}
+    .review-item.skip{border-left-color:#f59e0b}
+    .review-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;flex-wrap:wrap}
+    .review-num{font-weight:800;color:#0ea5e9;font-size:.85rem}
+    .review-time{font-size:.72rem;color:#8b93a7;font-weight:600}
+    .review-badge{font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.3px}
+    .review-badge.ok{background:#e6f4ea;color:#137333}
+    .review-badge.bad{background:#fce8e6;color:#c5221f}
+    .review-badge.skip{background:#fef3c7;color:#92400e}
+    .review-q{font-size:.95rem;color:#2b3140;margin-bottom:9px;line-height:1.8;font-weight:500}
+    .review-line{font-size:.85rem;color:#5a6274;margin-bottom:4px;line-height:1.7}
+    .review-line b{color:#3a4152}
+    .review-exp{font-size:.83rem;color:#4a5568;background:#f0f9ff;border-radius:8px;padding:9px 11px;margin-top:8px;line-height:1.75}
+    .review-exp i{color:#f59e0b;margin-right:5px}
+
+    .btn-row{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+    .btn-row .search-btn{flex:1;min-width:150px}
+
+    @media(max-width:520px){
+        body{padding:10px}
+        .container{border-radius:14px}
+        .content{padding:20px 16px}
+        .exam-body{padding:16px 14px 10px}
+        .end-submit-wrap{padding:10px 14px 22px}
+        .title{font-size:1.4rem}
+        .sticky-bar{border-radius:14px 14px 0 0;padding:10px 12px}
+        .bar-title{font-size:.82rem}
+        .timer{font-size:.9rem;padding:7px 11px}
+        .top-submit{font-size:.78rem;padding:8px 12px}
+        .option{padding:11px 12px}
+        .option-text{font-size:.9rem;line-height:1.75}
+        .q-text{font-size:.96rem;line-height:1.8}
+    }
+</style>
+</head>
+<body>
+<div class="container">
+
+    <!-- ================= START SCREEN ================= -->
+    <section id="startScreen">
+        <div class="header">
+            <div class="logos">
+                <div class="logo"><i class="fas fa-language"></i></div>
+                <div class="logo alt"><i class="fas fa-book-open"></i></div>
+            </div>
+            <h1 class="title">English Grammar – Daily Test</h1>
+            <p class="subtitle" id="startSubtitle">—</p>
+        </div>
+        <div class="content">
+            <div class="rules">
+                <b><i class="fas fa-circle-info"></i> Instructions</b><br>
+                • Total <b id="ruleTotal">—</b> MCQ questions, each carries <b>1</b> mark.<br>
+                • <b>Negative marking:</b> −0.25 for each wrong answer. Skipped = 0.<br>
+                • Time limit is <b>12 minutes</b> — the exam auto-submits when time is up.<br>
+                • All questions are on one page — just scroll and answer.<br>
+                • ⚠️ <b>Tab switching is monitored</b> and shown in your local result.<br>
+                • <b>No data is saved anywhere</b> — this attempt is local to your browser only.
+            </div>
+
+            <button class="search-btn" onclick="startExam()">
+                <i class="fas fa-play"></i> Start Exam
+            </button>
+        </div>
+        <div class="footer"><p>© 2024 Plan C Academy | English Grammar Daily Test</p></div>
+    </section>
+
+    <!-- ================= EXAM SCREEN ================= -->
+    <section id="examScreen" style="display:none">
+        <div class="sticky-bar" id="stickyBar">
+            <div class="bar-left">
+                <span class="bar-title"><i class="fas fa-file-pen"></i> English Grammar • Daily Test</span>
+                <span class="tab-pill" id="tabPill"><i class="fas fa-eye"></i> Tabs: <span id="tabCount">0</span></span>
+            </div>
+            <div class="bar-right">
+                <div class="timer" id="timer"><i class="fas fa-clock"></i> <span id="timerText">12:00</span></div>
+                <button class="top-submit" onclick="confirmSubmit()"><i class="fas fa-paper-plane"></i> Submit</button>
+            </div>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+        <div class="exam-body" id="examBody"></div>
+
+        <div class="end-submit-wrap">
+            <button class="search-btn" onclick="confirmSubmit()">
+                <i class="fas fa-paper-plane"></i> Submit Exam
+            </button>
+        </div>
+    </section>
+
+    <!-- ================= RESULT SCREEN ================= -->
+    <section id="resultScreen" style="display:none">
+        <div class="header">
+            <h1 class="title" style="font-size:1.45rem">Exam Completed</h1>
+            <p class="subtitle" id="resultUser">No data saved — local result only.</p>
+        </div>
+        <div class="content">
+            <div class="score-ring" id="scoreRing" style="--p:0%">
+                <div class="score-inner">
+                    <div class="score-big" id="scoreBig">0/0</div>
+                    <div class="score-pct" id="scorePct">0%</div>
+                </div>
+            </div>
+            <div class="verdict" id="verdict"></div>
+
+            <div class="stats">
+                <div class="stat g"><div class="v" id="statCorrect">0</div><div class="l">Correct</div></div>
+                <div class="stat r"><div class="v" id="statWrong">0</div><div class="l">Wrong</div></div>
+                <div class="stat y"><div class="v" id="statSkipped">0</div><div class="l">Skipped</div></div>
+                <div class="stat b"><div class="v" id="statTime">0:00</div><div class="l">Time</div></div>
+                <div class="stat p"><div class="v" id="statTabs">0</div><div class="l">Tab Switch</div></div>
+            </div>
+
+            <div class="section-title"><i class="fas fa-list-check"></i> Answer Review</div>
+            <div id="review"></div>
+
+            <div class="btn-row">
+                <button class="search-btn" onclick="location.reload()">
+                    <i class="fas fa-rotate-right"></i> Retake Exam
+                </button>
+            </div>
+        </div>
+        <div class="footer"><p>© 2024 Plan C Academy | English Grammar Daily Test</p></div>
+    </section>
+
+</div>
+
+<div class="tab-toast" id="tabToast">
+    <i class="fas fa-triangle-exclamation"></i> Tab switch detected — this is being recorded locally.
+</div>
+
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <i class="fas fa-arrow-up"></i>
+</button>
+
+<script>
+/* ================= CONFIG ================= */
+const CONFIG = {
+    EXAM_NAME: "English Grammar",
+    EXAM_MINUTES: 12,
+    NEGATIVE_MARK: 0.25
+};
+
+/* ================= QUESTION BANK ================= */
+const QUESTIONS = [
+  {
+    q: `Which of the following is the correct direct form of this sentence? He said with joy that it was a very nice thing.`,
+    opts: [
+      `He said, 'A nice thing it is!'`,
+      `He said, 'What a nice thing it is!'`,
+      `He said, 'What a nice it is!'`,
+      `He said, 'Which a nice thing it is!'`
+    ],
+    ans: 1,
+    exp: `Exclamatory sentence এর গঠন- What + article + Adj. + N + verb। Option B তে "What a nice thing it is" correct direct form of sentence.`
+  },
+  {
+    q: `The dress was designed by ------------------ famous Indian designer.`,
+    opts: [`a`, `the`, `an`, `one`],
+    ans: 0,
+    exp: `Consonant-এর পূর্বে article হিসেবে a বসে।`
+  },
+  {
+    q: `Bangabandhu Sheikh Mujibur Rahman Memorial Museum stands as -------------- symbol not only of the greatest moments in our history but also as evidence of the darkest moment in ------------- history of this land.`,
+    opts: [`the, a`, `a, no article`, `a, the`, `the, no article`],
+    ans: 2,
+    exp: `Consonant sound এর পূর্বে a বসে। তাই a symbol. আবার, ‘Noun + preposition + Noun' গঠনের পূর্বে the বসে। যেমন: The history of Bangladesh.`
+  },
+  {
+    q: `This is where I live. Identify the underlined clause:`,
+    opts: [`Adverb clause`, `Noun clause`, `Principal clause`, `Adjective clause`],
+    ans: 1,
+    exp: `বাক্যের subject ও object সাধারণত noun এর কাজ করে। এখানে 'where I live' object এর কাজ করছে। সুতরাং এটি noun clause.`
+  },
+  {
+    q: `"This is the book of which I told you". Here the word 'which' is used as-`,
+    opts: [
+      `Distributive pronoun`,
+      `Reflexive pronoun`,
+      `Reciprocal pronoun`,
+      `Demonstrative pronoun`,
+      `Relative pronoun`
+    ],
+    ans: 4,
+    exp: `Relative pronoun সাধারণত দুটি clause কে যুক্ত করে। Which clause; This is the book I told you- যুক্ত করায় এটা relative pronoun.`
+  },
+  {
+    q: `This is the very thing I want. In this sentence the word 'very' is used as-`,
+    opts: [
+      `Adjective of quantity`,
+      `Adjective of quality`,
+      `Emphasizing adjective`,
+      `Compound adjective`,
+      `Exclamatory adjective`
+    ],
+    ans: 2,
+    exp: `অতিমাত্রায় জোর দেয়া বা অধিক গুরুত্বারোপ করতে যে adjective ব্যবহৃত হয় তাকে emphasizing adjective বলে। যেমন- very এবং own হলো emphasizing adjective।`
+  },
+  {
+    q: `Which of the following is a correct example of demonstrative pronoun?`,
+    opts: [
+      `This is my coat`,
+      `These shirts have been ironed properly`,
+      `This dress belongs to me`,
+      `Did you see that crazy driver?`
+    ],
+    ans: 0,
+    exp: `These shirts, this dress, that crazy driver — এই তিন স্থানেই these, this, that শব্দগুলো adjective হিসেবে ব্যবহৃত হয়েছে। Pronoun সাধারণত বাক্যের subject কিংবা object হিসেবে বসে।`
+  },
+  {
+    q: `Choose the sentence without a personal pronoun.`,
+    opts: [
+      `We have to leave, so give our seats to them`,
+      `She told us that we were late for the party`,
+      `I said that she told him to leave us alone`,
+      `There was a river in the distance`
+    ],
+    ans: 3,
+    exp: `ব্যক্তির নামের পরিবর্তে যে সকল pronoun ব্যবহৃত হয় তাদেরকে personal pronoun বলে। যেমন: First person: I, me, we, us. Second person: You, your. Third person: He, she, it, him, her, they, them.`
+  },
+  {
+    q: `The noun of 'bore' is-`,
+    opts: [`boring`, `bores`, `bored`, `boredom`],
+    ans: 3,
+    exp: `Bore অর্থ বিরক্ত করা। এর noun boredom (বিরক্তি)।`
+  },
+  {
+    q: `The noun of 'predict' is-`,
+    opts: [`predictable`, `prediction`, `predicting`, `predicted`],
+    ans: 1,
+    exp: `Predict শব্দটি verb, এবং এর noun হচ্ছে prediction।`
+  },
+  {
+    q: `The word 'Reminisce' is-`,
+    opts: [`verb`, `an adjective`, `a noun`, `an adverb`],
+    ans: 0,
+    exp: `Reminisce শব্দটি verb, এবং এর noun হচ্ছে reminiscence (স্মৃতিচারণ)।`
+  },
+  {
+    q: `"Well" is usually an adverb and so describes ----, but when it refers to health it can be an adjective and describe ------.`,
+    opts: [`noun, verb`, `verb, adverb`, `adjective, noun`, `verb, noun`],
+    ans: 3,
+    exp: `Well যদি verb কে নির্দেশ করে তবে তা adverb, যদি noun কে নির্দেশ করে তবে তা adjective.`
+  },
+  {
+    q: `Which sentence contains a noun clause?`,
+    opts: [
+      `We eat so that we may live.`,
+      `There is a rumor that he has left the country.`,
+      `I brought a car whose colour was grey.`,
+      `There is noun but wishes to be happy.`,
+      `The birds flying in the sky are black.`
+    ],
+    ans: 1,
+    exp: `এখানে "that he has left the country" বাক্যটি একটি বিশেষ্য খন্ডবাক্য। এটি "rumor" বিশেষ্যটিকে ব্যাখ্যা করছে। যেমন, কীসের গুজব? – সে দেশ ছেড়েছে।`
+  },
+  {
+    q: `The promise sounds hollow. The underlined word is-`,
+    opts: [`a complement`, `an intransitive verb`, `a transitive verb`, `a linking verb`],
+    ans: 3,
+    exp: `বাক্যটিতে sounds, linking verb যার পরে adjective (hollow) ব্যবহৃত হয়েছে। সাধারণত be verb এবং seem, sound, taste, look, smell ইত্যাদি linking verb হিসেবে ব্যবহৃত হয়।`
+  },
+  {
+    q: `The girl looks happy. Here 'look' is-`,
+    opts: [`a transitive verb`, `an intransitive verb`, `an auxiliary verb`, `a linking verb`],
+    ans: 3,
+    exp: `Seem, Look, appear, feel, be verb (am, is, are, was, were etc) ইত্যাদি verb-গুলো linking verb হিসেবে ব্যবহৃত হয় যাদের পরে adverb নয়, adjective বসে।`
+  },
+  {
+    q: `The flight is leaving shortly. Here 'shortly' is-`,
+    opts: [`a subject`, `an Adverbial`, `a complement`, `an adjective`],
+    ans: 1,
+    exp: `Adverbial বলতে কোনো word, phrase অথবা clause কে বোঝায় যা বাক্যে adverb এর কাজ করে। যেমন: The flight is leaving shortly.`
+  },
+  {
+    q: `He is the best friend এর সঠিক negative sentence কোনটি?`,
+    opts: [
+      `No one is better friend than he`,
+      `No one is best friend as him`,
+      `No friend is better friend than him`,
+      `No friend is better than he`
+    ],
+    ans: 3,
+    exp: `No এর সাথে friend হবে। Superlative এ the বসে। than এর পরে pronoun এর subjective form বসে।`
+  },
+  {
+    q: `The rising numbers of icebergs are in turn "increasing the tsunami hazards" occur when they break away from a glacier and trigger a tidal wave.`,
+    opts: [`whom`, `whose`, `which`, `who's`],
+    ans: 2,
+    exp: `Hazards এর relative pronoun হিসেবে which ব্যবহৃত হয়েছে।`
+  },
+  {
+    q: `The chairperson —. Complete the sentence.`,
+    opts: [
+      `gave a good speech`,
+      `uttered a good speech`,
+      `pronounced a good speech`,
+      `made a good speech`
+    ],
+    ans: 0,
+    exp: `“gave a speech” শুদ্ধ ইংরেজি বাক্য; বাকিগুলো ভুল বা awkward।`
+  },
+  {
+    q: `Identify the erroneous part in the following lines: "The charm of lofting's book lies in the humorous reversal of roles ______ the animals guide, assist and generally they take care of the helpless humans".`,
+    opts: [`they take`, `lies in`, `of`, `reversal of`, `assist`],
+    ans: 0,
+    exp: `"they take" অংশটিই ভুল। সঠিক গঠন হতে পারে: "... the animals guide, assist and generally take care of the helpless humans."`
+  },
+  {
+    q: `The apostrophe (') is placed correctly in -`,
+    opts: [
+      `My parent's home is in one of the town's posh area.`,
+      `My parents' home is in one of the town's posh areas.`,
+      `My parent's home is in one of the towns' posh areas.`,
+      `My parents home is in one of the town's posh areas.`
+    ],
+    ans: 1,
+    exp: `S যুক্ত plural noun কে possessive করতে শুধু apostrophe (') যুক্ত করতে হয়। যেমন: boys'/girls' school.`
+  },
+  {
+    q: `The noun form of 'grand' is-`,
+    opts: [`grandless`, `grandsome`, `grandeur`, `grand`],
+    ans: 2,
+    exp: `Grand এর noun form হলো grandeur.`
+  },
+  {
+    q: `Choose the correct sentence-`,
+    opts: [
+      `I am very better today`,
+      `The goods are of inferior qualities`,
+      `He gave me some advice`,
+      `He requested of my help`
+    ],
+    ans: 2,
+    exp: `Advice শব্দটি uncountable noun, অর্থাৎ এটি plural (advices) হওয়া সম্ভব নয়।`
+  },
+  {
+    q: `Choose the correct sentence:`,
+    opts: [
+      `I do need some furnitures`,
+      `I need a few furniture`,
+      `I need a few furnitures`,
+      `I do not need furniture`
+    ],
+    ans: 3,
+    exp: `Furniture uncountable noun হওয়ায় এর plural form হয় না। Uncountable noun এর পূর্বে little, a little, much বসে।`
+  }
+];
+
+/* ================= STATE & HELPERS ================= */
+const TOTAL = QUESTIONS.length;
+const LETTERS = ['A','B','C','D','E'];
+let state = {};
+
+function esc(s){
+    return String(s).replace(/[&<>"']/g, c => ({
+        '&':'&amp;',
+        '<':'&lt;',
+        '>':'&gt;',
+        '"':'&quot;',
+        "'":'&#39;'
+    }[c]));
+}
+
+function showScreen(id){
+    ['startScreen','examScreen','resultScreen'].forEach(s => {
+        document.getElementById(s).style.display = (s === id) ? 'block' : 'none';
+    });
+    window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function fmtTime(sec){
+    const m = Math.floor(Math.max(sec, 0) / 60);
+    const s = Math.max(sec, 0) % 60;
+    return m + ':' + String(s).padStart(2, '0');
+}
+
+/* ================= EXAM FLOW ================= */
+function startExam(){
+    state = {
+        answers: new Array(TOTAL).fill(null),
+        answerTimes: new Array(TOTAL).fill(null),
+        current: 0,
+        timeLeft: CONFIG.EXAM_MINUTES * 60,
+        startTime: Date.now(),
+        timerId: null,
+        tabSwitches: 0,
+        submitted: false
+    };
+
+    document.getElementById('tabCount').textContent = '0';
+    document.getElementById('tabPill').classList.remove('alert');
+    showScreen('examScreen');
+    renderAllQuestions();
+    updateProgress();
+    startTimer();
+}
+
+function startTimer(){
+    clearInterval(state.timerId);
+    updateTimerDisplay();
+    state.timerId = setInterval(() => {
+        state.timeLeft--;
+        updateTimerDisplay();
+        if (state.timeLeft <= 0){
+            clearInterval(state.timerId);
+            submitExam(true);
+        }
+    }, 1000);
+}
+
+function updateTimerDisplay(){
+    document.getElementById('timerText').textContent = fmtTime(state.timeLeft);
+    document.getElementById('timer').classList.toggle('warn', state.timeLeft <= 60);
+}
+
+function renderAllQuestions(){
+    const body = document.getElementById('examBody');
+    body.innerHTML = QUESTIONS.map((q, qi) => `
+        <div class="q-card" id="q${qi}" data-qi="${qi}">
+            <div class="q-header">
+                <span class="q-num">Question ${qi + 1} of ${TOTAL}</span>
+                <span class="q-status" id="qStatus${qi}">Not answered</span>
+            </div>
+            <div class="q-text">${esc(q.q)}</div>
+            <div class="options" id="opts${qi}">
+                ${q.opts.map((opt, oi) => `
+                    <div class="option" data-qi="${qi}" data-oi="${oi}" onclick="selectOption(${qi}, ${oi})">
+                        <span class="option-letter">${LETTERS[oi]}</span>
+                        <span class="option-text">${esc(opt)}</span>
+                    </div>
+                `).join('')}
+            </div>
+        </div>
+    `).join('');
+}
+
+function selectOption(qi, oi){
+    if (state.submitted) return;
+    const q = QUESTIONS[qi];
+    if (!q || oi < 0 || oi >= q.opts.length) return;
+
+    if (state.answerTimes[qi] === null){
+        state.answerTimes[qi] = Math.round((Date.now() - state.startTime) / 1000);
+    }
+    state.answers[qi] = oi;
+
+    document.querySelectorAll(`#opts${qi} .option`).forEach((el, idx) => {
+        el.classList.toggle('selected', idx === oi);
+    });
+
+    const st = document.getElementById(`qStatus${qi}`);
+    st.textContent = 'Answered';
+    st.className = 'q-status answered';
+    document.getElementById(`q${qi}`).classList.add('answered');
+    updateProgress();
+}
+
+function updateProgress(){
+    const done = state.answers.filter(a => a !== null).length;
+    document.getElementById('progressFill').style.width = (done / TOTAL * 100) + '%';
+}
+
+function confirmSubmit(){
+    const done = state.answers.filter(a => a !== null).length;
+    const left = TOTAL - done;
+    let msg = left === 0
+        ? 'Are you sure you want to submit your exam?'
+        : `You have ${left} unanswered question(s). Submit anyway?`;
+    if (state.tabSwitches > 0) msg += `\n\n⚠️ Tab switches recorded: ${state.tabSwitches}`;
+    if (confirm(msg)) submitExam(false);
+}
+
+/* ================= SCROLL SPY ================= */
+function updateScrollSpy(){
+    const cards = document.querySelectorAll('.q-card');
+    if (!cards.length) return;
+    const barH = document.getElementById('stickyBar').offsetHeight;
+    let closest = 0, minDist = Infinity;
+    cards.forEach((el, i) => {
+        const rect = el.getBoundingClientRect();
+        const dist = Math.abs(rect.top - barH - 8);
+        if (dist < minDist){
+            minDist = dist;
+            closest = i;
+        }
+    });
+    state.current = closest;
+}
+
+window.addEventListener('scroll', () => {
+    if (state.answers) updateScrollSpy();
+}, {passive:true});
+
+window.addEventListener('scroll', () => {
+    const btn = document.getElementById('backTop');
+    if (btn) btn.classList.toggle('show', window.scrollY > 600);
+}, {passive:true});
+
+/* ================= TAB SWITCH ================= */
+document.addEventListener('visibilitychange', function(){
+    if (!state || !state.answers || state.submitted) return;
+    if (document.getElementById('examScreen').style.display === 'none') return;
+
+    if (document.hidden){
+        state.tabSwitches++;
+        document.getElementById('tabCount').textContent = state.tabSwitches;
+        document.getElementById('tabPill').classList.add('alert');
+    } else {
+        const t = document.getElementById('tabToast');
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 4000);
+    }
+});
+
+/* ================= SUBMIT ================= */
+function submitExam(auto){
+    if (state.submitted) return;
+    state.submitted = true;
+    clearInterval(state.timerId);
+
+    let correct = 0, wrong = 0, skipped = 0;
+    state.answers.forEach((a, i) => {
+        if (a === null) skipped++;
+        else if (a === QUESTIONS[i].ans) correct++;
+        else wrong++;
+    });
+
+    const rawScore = correct - (CONFIG.NEGATIVE_MARK * wrong);
+    const score = Math.round(rawScore * 100) / 100;
+    const timeTaken = auto
+        ? CONFIG.EXAM_MINUTES * 60
+        : Math.min(CONFIG.EXAM_MINUTES * 60, Math.round((Date.now() - state.startTime) / 1000));
+
+    renderResult(correct, wrong, skipped, timeTaken, auto, score);
+    showScreen('resultScreen');
+}
+
+function renderResult(correct, wrong, skipped, timeTaken, auto, score){
+    const pct = Math.round((score / TOTAL) * 100);
+
+    document.getElementById('resultUser').textContent = 'No data saved — local result only.';
+    document.getElementById('scoreRing').style.setProperty('--p', Math.max(0, pct) + '%');
+    document.getElementById('scoreBig').textContent = score + '/' + TOTAL;
+    document.getElementById('scorePct').textContent = pct + '%';
+
+    let verdict, sub;
+    if (pct >= 80){
+        verdict = '🏆 Outstanding!';
+        sub = 'Excellent command over the English Grammar syllabus.';
+    } else if (pct >= 60){
+        verdict = '🎯 Very Good!';
+        sub = 'Strong performance — keep it up.';
+    } else if (pct >= 40){
+        verdict = '📈 Good Effort';
+        sub = 'Review the weak areas and try again.';
+    } else {
+        verdict = '📚 Needs Practice';
+        sub = 'Go through the explanations below carefully.';
+    }
+
+    if (auto) sub += ' (Time expired — auto submitted.)';
+    if (state.tabSwitches > 0) sub += ` Tab switches: ${state.tabSwitches}.`;
+
+    document.getElementById('verdict').innerHTML = verdict + '<small>' + esc(sub) + '</small>';
+
+    document.getElementById('statCorrect').textContent = correct;
+    document.getElementById('statWrong').textContent = wrong;
+    document.getElementById('statSkipped').textContent = skipped;
+    document.getElementById('statTime').textContent = fmtTime(timeTaken);
+    document.getElementById('statTabs').textContent = state.tabSwitches;
+
+    document.getElementById('review').innerHTML = buildReview();
+}
+
+function buildReview(){
+    return QUESTIONS.map((q, i) => {
+        const ua = state.answers[i];
+        const isCorrect = ua === q.ans;
+        const cls = ua === null ? 'skip' : (isCorrect ? 'ok' : 'bad');
+        const label = ua === null ? 'Skipped' : (isCorrect ? 'Correct' : 'Wrong');
+        const t = state.answerTimes[i];
+        const spent = t === null ? '—' : 'answered at ' + fmtTime(t);
+
+        return `
+            <div class="review-item ${cls}">
+                <div class="review-head">
+                    <span class="review-num">Q${i + 1}</span>
+                    <span class="review-time"><i class="fas fa-stopwatch"></i> ${spent}</span>
+                    <span class="review-badge ${cls}">${label}</span>
+                </div>
+                <div class="review-q">${esc(q.q)}</div>
+                <div class="review-line"><b>Your answer:</b> ${ua === null ? '—' : LETTERS[ua] + '. ' + esc(q.opts[ua])}</div>
+                <div class="review-line"><b>Correct answer:</b> ${LETTERS[q.ans]}. ${esc(q.opts[q.ans])}</div>
+                <div class="review-exp"><i class="fas fa-lightbulb"></i>${esc(q.exp)}</div>
+            </div>`;
+    }).join('');
+}
+
+/* ================= KEYBOARD HELPERS ================= */
+document.addEventListener('keydown', function(e){
+    if (!state || !state.answers) return;
+    if (document.getElementById('examScreen').style.display === 'none') return;
+
+    if (['1','2','3','4','5'].includes(e.key)){
+        const oi = parseInt(e.key, 10) - 1;
+        const q = QUESTIONS[state.current];
+        if (q && oi >= 0 && oi < q.opts.length){
+            selectOption(state.current, oi);
+            const card = document.getElementById('q' + state.current);
+            if (card) card.scrollIntoView({behavior:'smooth', block:'center'});
+        }
+    }
+});
+
+window.addEventListener('beforeunload', function(e){
+    if (state && !state.submitted && document.getElementById('examScreen').style.display !== 'none'){
+        e.preventDefault();
+        e.returnValue = '';
+    }
+});
+
+/* ================= DYNAMIC LABELS ================= */
+document.getElementById('startSubtitle').textContent =
+    `Daily Test • ${TOTAL} Questions • ${CONFIG.EXAM_MINUTES} Minutes`;
+document.getElementById('ruleTotal').textContent = TOTAL;
+document.getElementById('timerText').textContent = fmtTime(CONFIG.EXAM_MINUTES * 60);
+</script>
+</body>
+</html>
