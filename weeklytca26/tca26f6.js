@@ -70,7 +70,7 @@ window.EXAM_QUESTIONS = [
   A: 'কর্মকারক', B: 'করণকারক', C: 'সম্প্রদান কারক', D: 'অপাদান কারক', ansKey: 'C' },
 
 { index: 8,  subject: 'Bangla', question: 'নিচের কোন বানানটি শুদ্ধ?',
-  A: 'অপরাহ্ন', B: 'অপরাহ্ণ', C: 'অপরান্হ', D: 'অপরাহণ', ansKey: 'A' },
+  A: 'অপরাহ্ন', B: 'অপরাহ্ণ', C: 'অপরান্হ', D: 'অপরাহণ', ansKey: 'B' },
 
 { index: 9,  subject: 'Bangla', question: "'অপরিচিতা' গল্পের কথক কে?",
   A: 'কল্যাণী', B: 'অনুপম', C: 'শম্ভুনাথ সেন', D: 'হরিশ', ansKey: 'B' },
@@ -149,7 +149,7 @@ window.EXAM_QUESTIONS = [
   A: 'ডেটা মুছে ফেলা (Delete data)', B: 'দুর্বল সিগন্যালকে শক্তিশালী করা (Amplify weak signals)',
   C: 'নেটওয়ার্ক সংযুক্ত করা (Connect networks)', D: 'ডেটা স্টোর করা (Store data)', ansKey: 'B' },
 { index: 32, subject: 'ICT', question: 'ডেটাবেজের ভিত্তি কোনটি?\nWhich is the foundation of a database?',
-  A: 'ফিল্ড (Field)', B: 'টেবিল (Table)', C: 'ডেটা (Data)', D: 'রেকর্ড (Record)', ansKey: 'C' },
+  A: 'ফিল্ড (Field)', B: 'টেবিল (Table)', C: 'ডেটা (Data)', D: 'রেকর্ড (Record)', ansKey: 'A' },
 { index: 33, subject: 'ICT', question: 'ওয়াই-ফাই কোন স্ট্যান্ডার্ডে কাজ করে?\nWhich standard does Wi-Fi use?',
   A: '802.11', B: '802.15', C: '802.16', D: '802.3', ansKey: 'A' },
 { index: 34, subject: 'ICT', question: 'ইনডেক্সিং এর প্রধান সুবিধা কী?\nWhat is the main advantage of indexing?',
