@@ -360,12 +360,11 @@ const EXAM_CONFIG = {
     shortName: 'E5'
   },
   'Full Model Test 4': {
-    bankFile: 'tca26f4.js',
+    bankFile: 'tca26f6.js',
     sheetLink: 'https://drive.google.com/file/d/18C_xkZBoSVGb2NuUTAtpxy0JTJU8PE5O/view?usp=drive_link',
     mandatory: ['Bangla', 'English', 'ICT'],
     shortName: 'F6'
   },
-  /* Legacy alias kept only for Page 3 safety */
   'Full MCQ 3': {
     bankFile: 'tca26f4.js',
     sheetLink: 'https://drive.google.com/file/d/1ei4JqWyLFS6vGByNnZjiaKl15CyZ-cXt/view?usp=drive_link',
@@ -390,7 +389,6 @@ function getExamConfig(examName){
   return null;
 }
 
-/* Overall PASS rule — Written Pass enforced when page has that column */
 function computeOverallPass(s){
   if (!s) return false;
   if (s.mcqPass !== 'YES') return false;
@@ -399,18 +397,12 @@ function computeOverallPass(s){
   return true;
 }
 
-/* Tier hierarchy:
-   1 = Overall PASS
-   2 = Non-English Fail (AdvEnglish YES, but MCQ / Written failed)
-   3 = English Fail (AdvEnglish NO — over by default) */
 function getStudentTier(s){
   if (computeOverallPass(s)) return 1;
   if (s.advEnglishPass !== 'YES') return 3;
   return 2;
 }
 
-/* Sort by tier, then Total Score desc (tie-break MCQ, Written, Name).
-   Recalculates s.rank so leaderboard + detail view stay in sync. */
 function sortAndRankStudents(list){
   list.sort((a, b) => {
     const ta = getStudentTier(a);
@@ -442,7 +434,6 @@ const state = {
   filter: 'all'
 };
 
-/* ─── UTILITIES ─── */
 const $ = id => document.getElementById(id);
 const escHtml = s => String(s ?? '')
   .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
@@ -461,7 +452,6 @@ async function typeset(container){
   }catch(e){ console.warn('MathJax error:', e); }
 }
 
-/* ─── SNAKE GAME ─── */
 const SnakeGame = (() => {
   const GRID = 16, TICK_MS = 140;
   const C = { bg:'#0b1220', grid:'rgba(74,111,165,0.08)', food:'#ffb300', head:'#7ee2a5', body:'#4ade80', bodyTail:'#22c55e', dead:'#F44336' };
@@ -602,7 +592,6 @@ const SnakeGame = (() => {
   return { init };
 })();
 
-/* ─── PROGRESS UI ─── */
 function renderProgressList(){
   const items = PAGE_CONFIG.exams.map(exam => {
     const cfg = EXAM_CONFIG[exam];
@@ -623,7 +612,6 @@ function setProgress(id, stateName, label){
   if (label) el.querySelector('.label').textContent = label;
 }
 
-/* ─── NORMALIZE ROW ─── */
 function normalizeRow(r){
   const get = (...names) => {
     for (const name of names){
@@ -670,7 +658,6 @@ function normalizeRow(r){
   };
 }
 
-/* ─── DATA FETCHERS ─── */
 async function fetchLiveData(){
   const res = await fetch(API_URL, { method: 'GET', mode: 'cors', cache: 'no-store' });
   if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -704,7 +691,6 @@ function loadBank(src){
   });
 }
 
-/* ─── LOADING HELPERS ─── */
 function hideLoading(){
   const ov = $('loadingOverlay'); if (!ov) return;
   ov.classList.add('hidden');
@@ -723,7 +709,6 @@ async function retryLoad(){
   await bootstrap();
 }
 
-/* ─── BOOTSTRAP ─── */
 async function bootstrap(){
   renderProgressList();
   setProgress('progSheet', 'loading', 'Fetching ' + PAGE_CONFIG.sheetTab + '…');
@@ -761,7 +746,6 @@ async function bootstrap(){
   setTimeout(hideLoading, 400);
 }
 
-/* ─── LEADERBOARD ─── */
 function renderLeaderboard(){
   const sorted = state.students;
   const rows = sorted.map(s => {
@@ -785,7 +769,6 @@ function renderLeaderboard(){
   </div>`;
 }
 
-/* ─── SEARCH ─── */
 function searchStudent(){
   const q = $('emailInput').value.trim().toLowerCase();
   if (!q){ $('emailInput').focus(); return; }
@@ -807,7 +790,6 @@ function searchStudent(){
   renderDetail(student, answers, bank, rc, examCfg);
 }
 
-/* ─── SUBJECT BREAKDOWN + TEST DETAILS ─── */
 function buildSubjectBreakdownHTML(student, bank, answers){
   const totals = {};
   bank.forEach(q => { totals[q.subject] = (totals[q.subject] || 0) + 1; });
@@ -894,7 +876,6 @@ function buildTestDetailsHTML(student){
     </div>`;
 }
 
-/* ─── DETAIL RENDER ─── */
 function renderDetail(student, answers, questions, container, examCfg){
   const isPass = computeOverallPass(student);
 
@@ -1094,7 +1075,6 @@ function backToLeaderboard(){
   state.filter = 'all';
 }
 
-/* ─── INIT ─── */
 window.addEventListener('DOMContentLoaded', () => {
   document.title = PAGE_CONFIG.title;
   $('loadTitle').textContent = PAGE_CONFIG.title;
