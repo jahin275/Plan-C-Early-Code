@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a0014">
+<meta name="description" content="Plan C — JU IBA & BUP Mock Merit List, Question Answers and Personal Analysis">
+<title>Plan C — Merit List · Question Answers · Analysis</title>
+<link rel="icon" href="C.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0014;--panel:#1a0033;--cyan:#00f5ff;--magenta:#ff00aa;--yellow:#ffdd00;--green:#39ff14;--dim:#6a5a8a;--text:#e8e0ff;--pixel:'Press Start 2P',monospace;--mono:'VT323',monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{min-height:100%}
+body{background:var(--bg);color:var(--text);font-family:var(--mono);overflow-x:hidden;position:relative;min-height:100vh}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse at top,rgba(0,245,255,.12),transparent 50%),radial-gradient(ellipse at bottom,rgba(255,0,170,.12),transparent 50%),linear-gradient(transparent,rgba(0,0,0,.45))}
+body::after{content:'';position:fixed;bottom:0;left:0;right:0;height:42vh;pointer-events:none;z-index:0;background-image:linear-gradient(rgba(0,245,255,.15) 1px,transparent 1px),linear-gradient(90deg,rgba(0,245,255,.15) 1px,transparent 1px);background-size:40px 40px;transform:perspective(400px) rotateX(60deg);transform-origin:bottom;opacity:.3}
+.scanlines{position:fixed;inset:0;z-index:9999;pointer-events:none;mix-blend-mode:overlay;background:repeating-linear-gradient(0deg,rgba(0,0,0,.15) 0,rgba(0,0,0,.15) 1px,transparent 1px,transparent 3px)}
+.vignette{position:fixed;inset:0;z-index:9998;pointer-events:none;background:radial-gradient(ellipse at center,transparent 40%,rgba(0,0,0,.72) 100%)}
+.shell{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:26px 16px 60px}
+.topbar{display:flex;align-items:center;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.logo{width:72px;height:72px;object-fit:contain;filter:drop-shadow(0 0 12px var(--cyan))}
+.brand{font-family:var(--pixel);font-size:12px;color:var(--yellow);letter-spacing:3px;text-shadow:0 0 10px var(--yellow)}
+.brand small{display:block;font-family:var(--mono);font-size:16px;color:var(--dim);letter-spacing:2px;margin-top:8px;text-shadow:none}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px;padding-bottom:16px;border-bottom:1px dashed rgba(0,245,255,.25)}
+.nav a{font-family:var(--pixel);font-size:7px;letter-spacing:1px;color:var(--cyan);text-decoration:none;border:1px solid rgba(0,245,255,.5);border-radius:4px;padding:8px 10px;background:rgba(0,0,0,.25);transition:background .15s,color .15s,box-shadow .15s}
+.nav a:hover{background:var(--cyan);color:#001018;box-shadow:0 0 14px var(--cyan)}
+.nav a.bup{border-color:var(--magenta);color:var(--magenta)}
+.nav a.bup:hover{background:var(--magenta);color:#180010;box-shadow:0 0 14px var(--magenta)}
+h1{font-family:var(--pixel);font-size:clamp(18px,3.4vw,30px);line-height:1.4;color:var(--cyan);letter-spacing:1px;text-shadow:0 0 12px var(--cyan),0 0 32px rgba(0,245,255,.6);margin-bottom:10px}
+h1 .accent{color:var(--magenta);text-shadow:0 0 12px var(--magenta)}
+.subtitle{font-family:var(--mono);font-size:18px;color:var(--dim);letter-spacing:2px;text-transform:uppercase}
+.subtitle::before,.subtitle::after{content:'▪';color:var(--yellow);margin:0 10px}
+.grid{display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:760px){.grid.two{grid-template-columns:repeat(2,1fr)}}
+.card{position:relative;display:flex;flex-direction:column;background:linear-gradient(145deg,var(--panel),#0d0020);border:2px solid var(--cyan);border-radius:8px;padding:20px;transition:transform .2s,box-shadow .2s;contain:layout}
+.card:hover{transform:translateY(-3px);box-shadow:0 0 0 2px var(--cyan),0 0 22px var(--cyan)}
+.card.bup{border-color:var(--magenta)}
+.card.bup:hover{box-shadow:0 0 0 2px var(--magenta),0 0 22px var(--magenta)}
+.card-number{font-family:var(--pixel);font-size:9px;color:var(--yellow);letter-spacing:2px;margin-bottom:12px}
+.card-title{font-family:var(--pixel);font-size:13px;line-height:1.5;color:var(--cyan);margin-bottom:8px;text-shadow:0 0 8px rgba(0,245,255,.7)}
+.card.bup .card-title{color:var(--magenta);text-shadow:0 0 8px rgba(255,0,170,.7)}
+.card-sub{font-family:var(--mono);font-size:15px;color:var(--dim);line-height:1.35}
+.card-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.card-stats .s{background:rgba(0,0,0,.28);border:1px solid rgba(0,245,255,.25);border-radius:5px;padding:8px;text-align:center}
+.card.bup .card-stats .s{border-color:rgba(255,0,170,.3)}
+.card-stats .k{font-family:var(--pixel);font-size:6px;color:var(--dim);letter-spacing:1px;margin-bottom:6px}
+.card-stats .v{font-family:var(--mono);font-size:22px;color:var(--cyan);text-shadow:0 0 8px var(--cyan)}
+.card.bup .card-stats .v{color:var(--magenta);text-shadow:0 0 8px var(--magenta)}
+.card-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:14px;border-top:1px dashed rgba(0,245,255,.25)}
+.card.bup .card-actions{border-top-color:rgba(255,0,170,.25)}
+.btn{font-family:var(--pixel);font-size:8px;letter-spacing:1px;color:var(--green);background:rgba(0,0,0,.25);border:1px solid var(--green);border-radius:4px;padding:10px 12px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;text-shadow:0 0 8px var(--green);transition:background .18s,color .18s,box-shadow .18s;font-weight:normal}
+.btn:hover{background:var(--green);color:#001a00;text-shadow:none;box-shadow:0 0 18px var(--green)}
+.btn.cyan{color:var(--cyan);border-color:var(--cyan);text-shadow:0 0 8px var(--cyan)}
+.btn.cyan:hover{background:var(--cyan);color:#001018;box-shadow:0 0 18px var(--cyan)}
+.btn.yellow{color:var(--yellow);border-color:var(--yellow);text-shadow:0 0 8px var(--yellow)}
+.btn.yellow:hover{background:var(--yellow);color:#1a1600;box-shadow:0 0 18px var(--yellow)}
+.btn.magenta{color:var(--magenta);border-color:var(--magenta);text-shadow:0 0 8px var(--magenta)}
+.btn.magenta:hover{background:var(--magenta);color:#180010;box-shadow:0 0 18px var(--magenta)}
+.btn.sm{font-size:6px;padding:7px 9px}
+.panel{background:linear-gradient(145deg,var(--panel),#0d0020);border:2px solid var(--cyan);border-radius:8px;padding:18px;margin-bottom:18px;box-shadow:0 0 24px rgba(0,245,255,.1);contain:layout}
+.panel h2{font-family:var(--pixel);font-size:11px;color:var(--yellow);letter-spacing:2px;margin-bottom:14px;text-shadow:0 0 8px var(--yellow)}
+.panel h3{font-family:var(--pixel);font-size:9px;color:var(--cyan);letter-spacing:2px;margin:16px 0 10px}
+.q-panel{content-visibility:auto;contain-intrinsic-size:auto 600px}
+.muted{color:var(--dim)}
+.small{font-size:14px}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.stat{background:rgba(0,0,0,.28);border:1px solid rgba(0,245,255,.25);border-radius:6px;padding:12px;text-align:center}
+.stat .k{font-family:var(--pixel);font-size:7px;color:var(--dim);letter-spacing:1px;margin-bottom:8px}
+.stat .v{font-family:var(--mono);font-size:28px;color:var(--cyan);text-shadow:0 0 8px var(--cyan)}
+.table-wrap{overflow:auto;border:1px solid rgba(0,245,255,.25);border-radius:6px;max-height:560px}
+table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:15px;min-width:760px}
+th{position:sticky;top:0;background:#1b0736;color:var(--yellow);font-family:var(--pixel);font-size:6px;letter-spacing:1px;text-align:left;padding:10px 8px;border-bottom:1px solid rgba(0,245,255,.35);white-space:nowrap;z-index:2}
+td{padding:8px;border-bottom:1px dashed rgba(0,245,255,.14);color:var(--text);vertical-align:top}
+td.num{text-align:right;white-space:nowrap}
+tr:hover td{background:rgba(0,245,255,.05)}
+tr.row-hl td{background:rgba(255,0,170,.12)}
+tr.row-hl td:first-child{box-shadow:inset 3px 0 0 var(--magenta)}
+.pill{display:inline-block;padding:3px 8px;border-radius:999px;border:1px solid var(--cyan);color:var(--cyan);font-size:13px}
+.pill.green{border-color:var(--green);color:var(--green)}
+.pill.yellow{border-color:var(--yellow);color:var(--yellow)}
+.pill.magenta{border-color:var(--magenta);color:var(--magenta)}
+.personal{border:2px solid var(--magenta);box-shadow:0 0 26px rgba(255,0,170,.2)}
+.personal h2{color:var(--magenta);text-shadow:0 0 8px var(--magenta)}
+.personal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:700px){.personal-grid{grid-template-columns:repeat(4,1fr)}}
+.big-score{font-family:var(--mono);font-size:46px;color:var(--green);text-shadow:0 0 12px var(--green);line-height:1}
+.input-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input[type=email],input[type=text],select{background:#100020;color:var(--text);border:1px solid var(--cyan);border-radius:4px;padding:10px 12px;font-family:var(--mono);font-size:18px;min-width:220px;outline:none}
+input:focus,select:focus{box-shadow:0 0 14px var(--cyan)}
+option{background:#100020;color:var(--text)}
+.bar-track{height:10px;background:rgba(0,0,0,.4);border:1px solid rgba(0,245,255,.25);border-radius:999px;overflow:hidden;min-width:90px}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--cyan),var(--green));box-shadow:0 0 10px var(--cyan)}
+.bar-fill.low{background:linear-gradient(90deg,var(--magenta),var(--yellow))}
+.bar-fill.mid{background:linear-gradient(90deg,var(--yellow),var(--cyan))}
+.crumb{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.answer-correct{color:var(--green);font-family:var(--pixel);font-size:8px;padding:3px 7px;border:1px solid var(--green);border-radius:4px;text-shadow:0 0 8px var(--green)}
+.note{border-left:3px solid var(--yellow);padding:10px 12px;background:rgba(255,221,0,.06);border-radius:0 6px 6px 0;font-size:15px;margin:10px 0}
+.footer{text-align:center;margin-top:44px;font-family:var(--pixel);font-size:8px;color:var(--dim);letter-spacing:2px}
+.footer .coin{color:var(--yellow);animation:coinBlink 1s step-end infinite}
+@keyframes coinBlink{0%,50%{opacity:1}51%,100%{opacity:.2}}
+@media(max-width:480px){.shell{padding:18px 10px 40px}.stat-row{grid-template-columns:1fr}.logo{width:56px;height:56px}.brand{font-size:10px}.subtitle{font-size:15px}.card-stats .v{font-size:18px}}
+@media print{body{background:#fff;color:#000}.scanlines,.vignette,.nav,.footer,.card-actions,.crumb,.card-stats,.note{display:none!important}.panel{border-color:#999;box-shadow:none;background:#fff}th{background:#eee;color:#000}td,th{border-color:#ccc;color:#000}.big-score{color:#000;text-shadow:none}.answer-correct{border-color:#000;color:#000;text-shadow:none}}
+</style>
+</head>
+<body>
+<div class="scanlines"></div>
+<div class="vignette"></div>
+<div class="shell">
+  <header class="topbar">
+    <img class="logo" src="C.png" alt="Plan C">
+    <div class="brand">◆ PLAN C ◆<small>Merit List · Question Answers · Analysis</small></div>
+  </header>
+  <nav class="nav" id="nav"></nav>
+  <main id="app"></main>
+  <div class="footer">
+    <div><span class="coin">◉ INSERT COIN ◉</span></div>
+    <div style="margin-top:8px">© Plan C · The C Unit Arc · Mock Series</div>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+/* ============ HELPERS ============ */
+const app = document.getElementById('app');
+const nav = document.getElementById('nav');
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = n => typeof n === 'number' ? (Number.isInteger(n) ? String(n) : n.toFixed(2).replace(/\.?0+$/,'')) : String(n);
+const fmtPct = x => (x*100).toFixed(1) + '%';
+const $ = id => document.getElementById(id);
+
+function goTo(mock, view, email){
+  const p = new URLSearchParams();
+  if(mock) p.set('mock', mock);
+  if(view) p.set('view', view);
+  if(email) p.set('email', email);
+  const q = p.toString();
+  location.search = q ? '?' + q : '';
+}
+function absLink(params){
+  const u = new URL(location.href);
+  u.search = '';
+  Object.entries(params).forEach(([k,v]) => u.searchParams.set(k,v));
+  return u.toString();
+}
+
+/* ============ DATA ============ */
+const JU = {
+  key:'ju', title:'JU IBA Mock', short:'JU IBA', total:90, penalty:0.2,
+  stats:{participants:29, avg:42.65, high:78.98},
+  sections:['Bangla','IQ','Math','English','GK'],
+  peopleRaw: [
+    [1,"Raaida Mahrukh","roksana2050@gmail.com",71,4,5,"94.7%",70.20,78.98,[[4,1,3.8,"80.0%"],[4,1,3.8,"80.0%"],[23,1,22.8,"95.8%"],[26,1,25.8,"96.3%"],[14,0,14,"100.0%"]]],
+    [2,"Tasin Mahtab ajif","ajifndc@gmail.com",70,10,0,"87.5%",68,76.5,[[4,1,3.8,"80.0%"],[3,2,2.6,"60.0%"],[20,5,19,"80.0%"],[29,1,28.8,"96.7%"],[14,1,13.8,"93.3%"]]],
+    [3,"Alif Mustafa","alifmustafa101@gmail.com",63,9,8,"87.5%",61.2,68.85,[[1,1,0.8,"50.0%"],[3,1,2.8,"75.0%"],[18,3,17.4,"85.7%"],[26,4,25.2,"86.7%"],[15,0,15,"100.0%"]]],
+    [4,"Mohammod Yasin","mdyasinm09876@gmail.com",58,9,13,"86.6%",56.2,63.23,[[1,3,0.4,"25.0%"],[4,0,4,"100.0%"],[21,1,20.8,"95.5%"],[19,5,18,"79.2%"],[13,0,13,"100.0%"]]],
+    [4,"Nazifa","tahiarnazifa@gmail.com",57,4,19,"93.4%",56.2,63.23,[[3,0,3,"100.0%"],[4,1,3.8,"80.0%"],[15,0,15,"100.0%"],[21,3,20.4,"87.5%"],[14,0,14,"100.0%"]]],
+    [6,"Sachcha Insaniat","u2939588@gmail.com",60,20,0,"75.0%",56,63,[[3,2,2.6,"60.0%"],[3,2,2.6,"60.0%"],[18,7,16.6,"72.0%"],[25,5,24,"83.3%"],[11,4,10.2,"73.3%"]]],
+    [7,"Tahmid Islam","tahmidislam919@gmail.com",58,14,8,"80.6%",55.2,62.1,[[0,3,-0.6,"0.0%"],[3,2,2.6,"60.0%"],[18,4,17.2,"81.8%"],[24,4,23.2,"85.7%"],[13,1,12.8,"92.9%"]]],
+    [8,"Shadman Shahir","shadmankhan616@gmail.com",56,22,2,"71.8%",51.6,58.05,[[0,5,-1,"0.0%"],[4,1,3.8,"80.0%"],[20,3,19.4,"87.0%"],[21,9,19.2,"70.0%"],[11,4,10.2,"73.3%"]]],
+    [9,"Nabil Hassan","nabilkhanstudent351@gmail.com",54,18,8,"75.0%",50.4,56.7,[[3,2,2.6,"60.0%"],[3,1,2.8,"75.0%"],[18,6,16.8,"75.0%"],[19,6,17.8,"76.0%"],[11,3,10.4,"78.6%"]]],
+    [10,"Tahsin Rahman","thnrhn2234@gmail.com",53,18,9,"74.6%",49.4,55.58,[[1,1,0.8,"50.0%"],[4,1,3.8,"80.0%"],[18,6,16.8,"75.0%"],[21,8,19.4,"72.4%"],[9,2,8.6,"81.8%"]]],
+    [11,"Naif","arnnaif@gmail.com",48,14,18,"77.4%",45.2,50.85,[[0,1,-0.2,"0.0%"],[3,1,2.8,"75.0%"],[15,4,14.2,"78.9%"],[21,6,19.8,"77.8%"],[9,2,8.6,"81.8%"]]],
+    [12,"S.M. Zarif Hossain","smzarifhossain30@gmail.com",46,6,28,"88.5%",44.8,50.4,[[2,0,2,"100.0%"],[2,2,1.6,"50.0%"],[11,1,10.8,"91.7%"],[18,3,17.4,"85.7%"],[13,0,13,"100.0%"]]],
+    [13,"Saima Hossain","saimahssain123@gmail.com",46,17,17,"73.0%",42.6,47.93,[[3,2,2.6,"60.0%"],[3,2,2.6,"60.0%"],[18,2,17.6,"90.0%"],[19,7,17.6,"73.1%"],[3,4,2.2,"42.9%"]]],
+    [14,"Rabiya Tabassum","rabiyatabassum.roshni@gmail.com",46,25,9,"64.8%",41,46.13,[[0,3,-0.6,"0.0%"],[4,1,3.8,"80.0%"],[16,2,15.6,"88.9%"],[21,9,19.2,"70.0%"],[5,10,3,"33.3%"]]],
+    [15,"Ehza","ehza2402@gmail.com",42,15,23,"73.7%",39,43.88,[[2,3,1.4,"40.0%"],[3,2,2.6,"60.0%"],[7,1,6.8,"87.5%"],[22,5,21,"81.5%"],[8,4,7.2,"66.7%"]]],
+    [16,"nihal nihal","zamiurnihal123@gmail.com",42,17,21,"71.2%",38.6,43.43,[[0,1,-0.2,"0.0%"],[4,1,3.8,"80.0%"],[10,7,8.6,"58.8%"],[17,7,15.6,"70.8%"],[11,1,10.8,"91.7%"]]],
+    [17,"Ronit Karmakar","ronitkarmakar96@gmail.com",42,19,19,"68.9%",38.2,42.98,[[1,2,0.6,"33.3%"],[3,2,2.6,"60.0%"],[16,4,15.2,"80.0%"],[13,9,11.2,"59.1%"],[9,2,8.6,"81.8%"]]],
+    [18,"Shahriar","pantheral685@gmail.com",37,13,30,"74.0%",34.4,38.7,[[2,3,1.4,"40.0%"],[0,0,0,"-"],[6,1,5.8,"85.7%"],[17,6,15.8,"73.9%"],[12,3,11.4,"80.0%"]]],
+    [19,"Shen Yan","errty@gmail.com",34,29,17,"54.0%",28.2,31.73,[[2,2,1.6,"50.0%"],[4,0,4,"100.0%"],[5,20,1,"20.0%"],[11,5,10,"68.8%"],[12,2,11.6,"85.7%"]]],
+    [20,"Jani","jakiasultanak09@gmail.com",26,8,46,"76.5%",24.4,27.45,[[0,0,0,"-"],[0,1,-0.2,"0.0%"],[9,2,8.6,"81.8%"],[17,5,16,"77.3%"],[0,0,0,"-"]]],
+    [21,"Syed Mahdi Hassan","syedmahdihassan06@gmail.com",25,11,44,"69.4%",22.8,25.65,[[1,1,0.8,"50.0%"],[2,1,1.8,"66.7%"],[7,2,6.6,"77.8%"],[11,6,9.8,"64.7%"],[4,1,3.8,"80.0%"]]],
+    [22,"FATEMA","fatemarahmanchowa@gmail.com",25,16,39,"61.0%",21.8,24.53,[[2,0,2,"100.0%"],[2,0,2,"100.0%"],[5,2,4.6,"71.4%"],[11,10,9,"52.4%"],[5,4,4.2,"55.6%"]]],
+    [23,"shuvodip ghosh","shuvodipghosh8@gmail.com",25,20,35,"55.6%",21,23.63,[[0,2,-0.4,"0.0%"],[2,2,1.6,"50.0%"],[11,4,10.2,"73.3%"],[7,8,5.4,"46.7%"],[5,4,4.2,"55.6%"]]],
+    [24,"Tahmid Hossain","akmtahmidh441@gmail.com",21,3,56,"87.5%",20.4,22.95,[[4,0,4,"100.0%"],[1,2,0.6,"33.3%"],[0,0,0,"-"],[6,0,6,"100.0%"],[10,1,9.8,"90.9%"]]],
+    [25,"Iggy","cdianime@gmail.com",21,7,52,"75.0%",19.6,22.05,[[0,0,0,"-"],[0,0,0,"-"],[0,0,0,"-"],[21,7,19.6,"75.0%"],[0,0,0,"-"]]],
+    [26,"...","ummmhaee@gmail.com",22,14,44,"61.1%",19.2,21.6,[[0,1,-0.2,"0.0%"],[2,2,1.6,"50.0%"],[2,3,1.4,"40.0%"],[15,6,13.8,"71.4%"],[3,2,2.6,"60.0%"]]],
+    [27,"Faria jannat","ishatasnin@gmail.com",20,11,49,"64.5%",17.8,20.03,[[1,0,1,"100.0%"],[1,0,1,"100.0%"],[2,1,1.8,"66.7%"],[9,8,7.4,"52.9%"],[7,2,6.6,"77.8%"]]],
+    [28,"sayela","sayelabinteazadesha@gmail.com",9,15,56,"37.5%",6,6.75,[[0,5,-1,"0.0%"],[4,1,3.8,"80.0%"],[2,4,1.2,"33.3%"],[3,5,2,"37.5%"],[0,0,0,"-"]]],
+    [29,"Tanisha Tahsin","tanishat0903@gmail.com",0,0,80,"0.0%",0,0,[[0,0,0,"-"],[0,0,0,"-"],[0,0,0,"-"],[0,0,0,"-"],[0,0,0,"-"]]]
+  ],
+  questions: [
+    [1,"Bangla",'"কাঁটা" কোন ধরনের শব্দ?',"B",29,8,8,13,"50.0%"],
+    [2,"Bangla",'"টিকিয়া থাকাই চরম সার্থকতা নয়" উৎস?',"C",29,12,10,7,"54.5%"],
+    [3,"Bangla","আয়কর' কোন সমাস?","A",29,5,10,14,"33.3%"],
+    [4,"Bangla","মনগড়া' কোন সমাস?","B",29,6,5,18,"54.5%"],
+    [5,"Bangla","ব্যাঙের আধুলি' বাগধারাটির অর্থ কী?","A",29,9,12,8,"42.9%"],
+    [6,"IQ","A family consists of six members A, B, C, D, E and F. C is the sister of F. B is the brother of E's husband. D is the father of A and grandfather of F. There are two fathers, three brothers and a mother in the group. Who is E's husband?","A",29,13,3,13,"81.3%"],
+    [7,"IQ","Five people are standing in a coffee line. Raihan is directly behind Joey. Rima is second in line. Sifat is behind Raihan. Monica is somewhere in the line. Who is first in line?","D",29,21,1,7,"95.5%"],
+    [8,"IQ","Who is the tallest among boys P, T, N, D, Q, and R? I. P is taller than D and N, but not as tall as T and Q. II. R is taller than Q but not as tall as T. III. T is taller than R and Q.","D",29,8,12,9,"40.0%"],
+    [9,"IQ","Is integer x divisible by 6? I. x is divisible by 2. II. x is divisible by 9.","C",29,10,15,4,"40.0%"],
+    [10,"IQ","Five books (A, B, C, D, E) are stacked. C is above D. B is below E. D is above A. E is below A. Which book is at the bottom?","D",29,23,1,5,"95.8%"],
+    [11,"Math","Output is up 70%, working hours are down 20%. What is the % increase in output per hour?","A",29,7,6,16,"53.8%"],
+    [12,"Math","Price is $x for P persons. If D persons cancel, what is the additional share for the remaining persons?","D",29,7,7,15,"50.0%"],
+    [13,"Math","Dipu takes 20 days. Ashik is 25% more efficient. Days for Ashik?","B",29,12,8,9,"60.0%"],
+    [14,"Math","What is the value of (2^(15) - 2^(14)) / 2?","C",29,15,7,7,"68.2%"],
+    [15,"Math","If t:u = 7:4, then what is the value of (7t + 4u) : (7t - 4u)?","A",29,15,1,13,"93.8%"],
+    [16,"Math","Compound interest doubles in 4 years. How many years to become 8 times?","A",29,14,4,11,"77.8%"],
+    [17,"Math","Probabilities of X, Y, Z solving a problem are 1/5, 1/4, 1/3. Probability of success by at least two?","A",29,7,3,19,"70.0%"],
+    [18,"Math","Rice price up 25%, family spends 10% more. Before consumption 40kg, what is new consumption?","A",29,9,5,15,"64.3%"],
+    [19,"Math","MP is 30% higher than cost. Sell at Tk 150 less than MP to gain 20%. Discount %?","B",29,6,7,16,"46.2%"],
+    [20,"Math","How many divisors does the number 540 have?","C",29,13,7,9,"65.0%"],
+    [21,"Math","Cheri is n+3. Raina is 6 yrs younger. Jisan is 2 yrs younger than Raina. Sum of ages?","A",29,18,2,9,"90.0%"],
+    [22,"Math","Funding increased from $1.75B to $2.5B. % increase?","A",29,12,5,12,"70.6%"],
+    [23,"Math","Numbers divisible by 7 between 1 and 100?","C",29,20,1,8,"95.2%"],
+    [24,"Math","a(a+2)=24, b(b+2)=24, a ≠ b. Find (a+b).","D",29,10,5,14,"66.7%"],
+    [25,"Math","Single discount equivalent to 40% and 20% series?","D",29,10,3,16,"76.9%"],
+    [26,"Math","If 8x+5x+2x+4x=114, then 5x+3 = ?","C",29,21,0,8,"100.0%"],
+    [27,"Math","Steven needs to earn $210 interest from $3,000 at 7% simple. How many years?","A",29,17,2,10,"89.5%"],
+    [28,"Math","What is 35% of a number if 12 is 15% of that number?","C",29,17,4,8,"81.0%"],
+    [29,"Math","6 yrs ago Anita was P times Ben. Anita is now 17. Ben's age now in terms of P?","A",29,16,4,9,"80.0%"],
+    [30,"Math","1+2+3+4+...+100 = ?","A",29,20,2,7,"90.9%"],
+    [31,"Math","If (a/b)^(x-2) = (b/a)^(x-7), find x.","D",29,11,3,15,"78.6%"],
+    [32,"Math","Carl worked 3 more than 2x Cindy. Together max 48. Max hours Cindy worked?","D",29,12,4,13,"75.0%"],
+    [33,"Math","Jack has $b. 30% for muffins (m each). Rest for pies (p each). Pies Jack can make?","D",29,9,3,17,"75.0%"],
+    [34,"Math","240 pens (sets of 6 @ $2.35), 6 staplers (sets of 2 @ $12.95). Total cost?","A",29,12,2,15,"85.7%"],
+    [35,"Math","Sum of 3 consecutive whole numbers is 45. One-third of the middle number?","D",29,21,1,7,"95.5%"],
+    [36,"English","A poem written on the death of someone loved is called a(n):","C",29,19,4,6,"82.6%"],
+    [37,"English",'Choose the best synonym for the word "Quintessential":',"A",29,12,7,10,"63.2%"],
+    [38,"English",'Choose the correct antonym for the word "Esoteric":',"A",29,12,7,10,"63.2%"],
+    [39,"English",'Choose the best synonym for the word "Ameliorate":',"B",29,20,1,8,"95.2%"],
+    [40,"English","Identify the correctly spelt word:","B",29,22,4,3,"84.6%"],
+    [41,"English",'Identify the error: "Had it not been for Shelby\'s help, the family will still has been imprisoned."',"C",29,25,3,1,"89.3%"],
+    [42,"English",'Fill in the blanks: "___ Atacama desert in ___ Chile is ___ driest place in the world."',"C",29,24,3,2,"88.9%"],
+    [43,"English",'Change to Indirect Speech: Mother said to me, "Would you sign the papers?"',"C",29,26,1,2,"96.3%"],
+    [44,"English",'Transform to Complex Sentence: "He was born in the year of liberation."',"C",29,21,6,2,"77.8%"],
+    [45,"English",'Choose the meaning of the idiom: "By fits and starts"',"C",29,11,11,7,"50.0%"],
+    [46,"English",'Fill in the blanks: "They are afraid ___ getting mixed up ___ the tribal conflict."',"C",29,27,0,2,"100.0%"],
+    [47,"English",'Fill in the blanks: "Salespeople must develop good rapport ___ their customers."',"A",29,17,8,4,"68.0%"],
+    [48,"English",'Choose the correct antonym for "Encomium":',"A",29,8,3,18,"72.7%"],
+    [49,"English",'Correct the sentence: "He would surely assist me if I had requested him to."',"B",29,23,1,5,"95.8%"],
+    [50,"English",'Change to Indirect Speech: The teacher said to him, "Please tell me what the old man said today."',"C",29,19,5,5,"79.2%"],
+    [51,"English",'Change to Passive Voice: "Mr. Lion wrote the letter and posted it."',"A",29,24,2,3,"92.3%"],
+    [52,"English",'Choose the meaning of the idiom: "Barking up the wrong tree"',"B",29,25,0,4,"100.0%"],
+    [53,"English",'Identify the error: "She is one of the best teacher in our school."',"B",29,22,4,3,"84.6%"],
+    [54,"English",'Identify the word class: "Whatsoever may happen, I will remain."',"C",29,5,10,14,"33.3%"],
+    [55,"English",'Choose the meaning of the idiom: "Ball and chain"',"A",29,13,7,9,"65.0%"],
+    [56,"English","Analogy: DESPAIRING : HOPE ::","C",29,13,7,9,"65.0%"],
+    [57,"English",'Fill in the blank: "Rajeev failed the interview because his answers were not ___ to the questions."',"C",29,15,9,5,"62.5%"],
+    [58,"English",'Identify the word class: "Carlos runs faster than anyone else."',"D",29,10,8,11,"55.6%"],
+    [59,"English",'Choose the correct antonym for "Reticent":',"D",29,15,2,12,"88.2%"],
+    [60,"English","Identify the correctly spelt word:","D",29,10,12,7,"45.5%"],
+    [61,"English",'Identify the word class: "Well, I don\'t think I\'ll be home."',"C",29,8,3,18,"72.7%"],
+    [62,"English",'Choose the best synonym for the word "Corpulent":',"D",29,7,3,19,"70.0%"],
+    [63,"English",'Change to Passive Voice: "The boy laughed at the beggar."',"C",29,22,2,5,"91.7%"],
+    [64,"English",'Sentence Correction: "Not only did he miss the bus, but also lost his wallet."',"A",29,7,17,5,"29.2%"],
+    [65,"English","Analogy: CENSUS : POPULATION ::","A",29,8,8,13,"50.0%"],
+    [66,"GK","Which country won the FIFA World Cup 2026?","B",26,21,2,3,"91.3%"],
+    [67,"GK","Which country won the ICC Men's T20 World Cup 2026?","A",26,18,2,6,"90.0%"],
+    [68,"GK","Who won the Nobel Peace Prize in 2026?","D",26,16,3,7,"84.2%"],
+    [69,"GK","Who won the Booker Prize 2026?","C",26,7,6,13,"53.8%"],
+    [70,"GK","Who is the current Prime Minister of Bangladesh?","B",26,22,1,3,"95.7%"],
+    [71,"GK","Who was elected President of Bangladesh in August 2026?","C",26,22,1,3,"95.7%"],
+    [72,"GK","Who is the current Speaker of the Jatiya Sangsad?","D",26,20,2,4,"90.9%"],
+    [73,"GK","When was the 13th Jatiya Sangsad election held?","B",26,16,4,6,"80.0%"],
+    [74,"GK","Who is the current Governor of Bangladesh Bank?","A",26,16,3,7,"84.2%"],
+    [75,"GK","Who is the President of the 81st session of the UN General Assembly?","C",26,17,2,7,"89.5%"],
+    [76,"GK","Bangladesh's graduation from LDC status has been deferred to which year?","C",26,14,4,8,"77.8%"],
+    [77,"GK","Who was appointed Caretaker UN Secretary-General in December 2026?","B",26,10,4,12,"71.4%"],
+    [78,"GK","Which country won the SAFF Women's Championship 2026?","C",26,9,9,8,"50.0%"],
+    [79,"GK","Which country hosted the COP31 climate summit in 2026?","D",26,16,0,10,"100.0%"],
+    [80,"GK","Which country hosted the 2026 Winter Olympics?","B",26,8,9,9,"47.1%"]
+  ]
+};
+
+const BUP = {
+  key:'bup', title:'BUP Mock', short:'BUP', total:55, penalty:0.5,
+  stats:{participants:31, avg:22.75, high:48.03},
+  sections:['Math','Analytical','English','English Error Detection','English RC','GK','Statistics','Economics'],
+  peopleRaw: [
+    [1,"Misbahul Abrar","m13abrar@gmail.com",54,7,14,"88.5%",50.5,37.03,"Set 3 (current)",[[22,2,21,"91.7%"],[5,2,4,"71.4%"],[11,2,10,"84.6%"],[6,0,6,"100.0%"],[5,0,5,"100.0%"],[5,1,4.5,"83.3%"],null,null]],
+    [2,"ASMAUL HASAN","mdahn999@gmail.com",55,10,10,"84.6%",50,36.67,"Set 3 (current)",[[25,0,25,"100.0%"],[4,3,2.5,"57.1%"],[11,3,9.5,"78.6%"],[5,1,4.5,"83.3%"],[5,0,5,"100.0%"],[5,3,3.5,"62.5%"],null,null]],
+    [3,"Sachcha Insaniat","u2939588@gmail.com",50,10,15,"83.3%",45,33,"Set 3 (current)",[[15,7,11.5,"68.2%"],[6,1,5.5,"85.7%"],[12,2,11,"85.7%"],[6,0,6,"100.0%"],[5,0,5,"100.0%"],[6,0,6,"100.0%"],null,null]],
+    [4,"Sabikun Nahar Raisa","sabikunsaba15@gmail.com",49,9,17,"84.5%",44.5,32.63,"Set 3 (current)",[[24,1,23.5,"96.0%"],[2,3,0.5,"40.0%"],[8,4,6,"66.7%"],[4,1,3.5,"80.0%"],[5,0,5,"100.0%"],[6,0,6,"100.0%"],null,null]],
+    [5,"NAFIZ HOSSAIN","nafizhossain007.2@gmail.com",47,8,20,"85.5%",43,31.53,"Set 3 (current)",[[22,2,21,"91.7%"],[5,2,4,"71.4%"],[9,1,8.5,"90.0%"],[4,1,3.5,"80.0%"],[4,1,3.5,"80.0%"],[3,1,2.5,"75.0%"],null,null]],
+    [6,"Naif","arnnaif@gmail.com",43,11,21,"79.6%",37.5,27.5,"Set 3 (current)",[[22,4,20,"84.6%"],[1,1,0.5,"50.0%"],[10,3,8.5,"76.9%"],[4,2,3,"66.7%"],[1,0,1,"100.0%"],[5,1,4.5,"83.3%"],null,null]],
+    [7,"Shamsul alam rahim","shamsulrahim.1234@gmail.com",40,7,28,"85.1%",36.5,26.77,"Set 3 (current)",[[20,1,19.5,"95.2%"],[7,0,7,"100.0%"],[3,5,0.5,"37.5%"],[4,1,3.5,"80.0%"],[0,0,0,"-"],[6,0,6,"100.0%"],null,null]],
+    [8,"anisa ekra","anisaekra@gmail.com",39,7,29,"84.8%",35.5,26.03,"Set 3 (current)",[[18,3,16.5,"85.7%"],[5,1,4.5,"83.3%"],[7,2,6,"77.8%"],[6,0,6,"100.0%"],[3,1,2.5,"75.0%"],[0,0,0,"-"],null,null]],
+    [9,"Zaeem Ahmed","ahmedzaeem347@gmail.com",38,9,28,"80.9%",33.5,24.57,"Set 3 (current)",[[23,3,21.5,"88.5%"],[6,1,5.5,"85.7%"],[9,5,6.5,"64.3%"],[0,0,0,"-"],[0,0,0,"-"],[0,0,0,"-"],null,null]],
+    [10,"Meh","meh@gmail.com",33,17,25,"66.0%",24.5,17.97,"Set 3 (current)",[[11,5,8.5,"68.8%"],[5,2,4,"71.4%"],[7,7,3.5,"50.0%"],[5,1,4.5,"83.3%"],[4,1,3.5,"80.0%"],[1,1,0.5,"50.0%"],null,null]],
+    [11,"Shuvo Mojumer","shuvomamun9403@gmail.com",26,9,40,"74.3%",21.5,15.77,"Set 3 (current)",[[18,3,16.5,"85.7%"],[0,0,0,"-"],[1,0,1,"100.0%"],[4,2,3,"66.7%"],[0,0,0,"-"],[3,4,1,"42.9%"],null,null]],
+    [12,"Afnan","imamrezaafnan09n@gmail.com",17,3,55,"85.0%",15.5,11.37,"Set 3 (current)",[[11,2,10,"84.6%"],[2,0,2,"100.0%"],[1,1,0.5,"50.0%"],[0,0,0,"-"],[0,0,0,"-"],[3,0,3,"100.0%"],null,null]],
+    [13,"Moinul Islam","olivetuni@gmail.com",17,7,51,"70.8%",13.5,9.9,"Set 3 (current)",[[9,1,8.5,"90.0%"],[0,0,0,"-"],[4,4,2,"50.0%"],[4,2,3,"66.7%"],[0,0,0,"-"],[0,0,0,"-"],null,null]],
+    [14,"RAIYAN SAJID","raiyan786sajid@gmail.com",15,13,47,"53.6%",8.5,6.23,"Set 3 (current)",[[0,0,0,"-"],[0,0,0,"-"],[8,5,5.5,"61.5%"],[3,3,1.5,"50.0%"],[1,0,1,"100.0%"],[3,5,0.5,"37.5%"],null,null]],
+    [15,"Shoaib Ahmed Shahul","flamedragon12057@gmail.com",7,0,68,"100.0%",7,5.13,"Set 3 (current)",[[7,0,7,"100.0%"],[0,0,0,"-"],[0,0,0,"-"],[0,0,0,"-"],[0,0,0,"-"],[0,0,0,"-"],null,null]],
+    [16,"Hasnat","sharminromi7@gmail.com",23,52,0,"30.7%",-3,-2.2,"Set 3 (current)",[[10,23,-1.5,"30.3%"],[1,6,-2,"14.3%"],[6,8,2,"42.9%"],[1,5,-1.5,"16.7%"],[1,4,-1,"20.0%"],[4,6,1,"40.0%"],null,null]],
+    [1,"Abdullah Ahmad","abdullahahmad9j15@gmail.com",68,5,2,"93.2%",65.5,48.03,"Set 2 (2026)",[[20,2,19,"90.9%"],[7,0,7,"100.0%"],[11,3,9.5,"78.6%"],[6,0,6,"100.0%"],[5,0,5,"100.0%"],[10,0,10,"100.0%"],[5,0,5,"100.0%"],[4,0,4,"100.0%"]]],
+    [2,"Misbah Mahi","misbahmahi836@gmail.com",68,7,0,"90.7%",64.5,47.3,"Set 2 (2026)",[[21,2,20,"91.3%"],[6,1,5.5,"85.7%"],[11,3,9.5,"78.6%"],[6,0,6,"100.0%"],[5,0,5,"100.0%"],[10,0,10,"100.0%"],[4,1,3.5,"80.0%"],[5,0,5,"100.0%"]]],
+    [3,"tohzoh","ltohzoh@gmail.com",56,13,6,"81.2%",49.5,36.3,"Set 2 (2026)",[[18,2,17,"90.0%"],[4,3,2.5,"57.1%"],[10,3,8.5,"76.9%"],[4,2,3,"66.7%"],[5,0,5,"100.0%"],[7,1,6.5,"87.5%"],[4,1,3.5,"80.0%"],[4,1,3.5,"80.0%"]]],
+    [4,"Leo Messi","hasibulhasan5248@gmail.com",40,23,12,"63.5%",28.5,20.9,"Set 2 (2026)",[[14,6,11,"70.0%"],[5,2,4,"71.4%"],[8,6,5,"57.1%"],[6,0,6,"100.0%"],[0,0,0,"-"],[6,4,4,"60.0%"],[0,2,-1,"0.0%"],[1,3,-0.5,"25.0%"]]],
+    [5,"Bahata Nirjharini","mamun.greentrade@gmail.com",36,21,18,"63.2%",25.5,18.7,"Set 2 (2026)",[[6,4,4,"60.0%"],[5,2,4,"71.4%"],[7,6,4,"53.8%"],[4,2,3,"66.7%"],[5,0,5,"100.0%"],[4,4,2,"50.0%"],[1,2,0,"33.3%"],[4,1,3.5,"80.0%"]]],
+    [6,"Maisha Tarannum Mustafa","maishatarannummustafa@gmail.com",25,15,35,"62.5%",17.5,12.83,"Set 2 (2026)",[[10,3,8.5,"76.9%"],[3,4,1,"42.9%"],[6,7,2.5,"46.2%"],[5,1,4.5,"83.3%"],[0,0,0,"-"],[0,0,0,"-"],[0,0,0,"-"],[1,0,1,"100.0%"]]],
+    [7,"shuvodip","shuvodipghosh.work@gmail.com",15,11,49,"57.7%",9.5,6.97,"Set 2 (2026)",[[6,5,3.5,"54.5%"],[0,0,0,"-"],[0,0,0,"-"],[0,0,0,"-"],[0,0,0,"-"],[4,4,2,"50.0%"],[1,1,0.5,"50.0%"],[4,1,3.5,"80.0%"]]],
+    [8,"S T Islam","s.tasdeed99@gmail.com",9,11,55,"45.0%",3.5,2.57,"Set 2 (2026)",[[0,0,0,"-"],[0,0,0,"-"],[3,11,-2.5,"21.4%"],[6,0,6,"100.0%"],[0,0,0,"-"],[0,0,0,"-"],[0,0,0,"-"],[0,0,0,"-"]]],
+    [9,"Musarrat Khan","musarratkhan836@gmail.com",21,36,18,"36.8%",3,2.2,"Set 2 (2026)",[[12,10,7,"54.5%"],[3,3,1.5,"50.0%"],[1,13,-5.5,"7.1%"],[2,4,0,"33.3%"],[0,0,0,"-"],[3,6,0,"33.3%"],[0,0,0,"-"],[0,0,0,"-"]]],
+    [10,"Mahdi Jahin","mahdijahin05@gmail.com",3,4,68,"42.9%",1,0.73,"Set 2 (2026)",[[1,1,0.5,"50.0%"],[0,0,0,"-"],[0,0,0,"-"],[0,0,0,"-"],[0,3,-1.5,"0.0%"],[1,0,1,"100.0%"],[0,0,0,"-"],[1,0,1,"100.0%"]]],
+    [11,"Ashikuzzaman Ashik","ashikmridul555@gmail.com",9,21,45,"30.0%",-1.5,-1.1,"Set 2 (2026)",[[0,0,0,"-"],[1,6,-2,"14.3%"],[3,9,-1.5,"25.0%"],[3,3,1.5,"50.0%"],[0,0,0,"-"],[2,3,0.5,"40.0%"],[0,0,0,"-"],[0,0,0,"-"]]],
+    [1,"SM Prottoy","smprottoy12@gmail.com",67,5,3,"93.1%",64.5,47.3,"Set 1 (Dec 2025)",[[13,2,12,"86.7%"],[5,0,5,"100.0%"],[15,1,14.5,"93.8%"],[4,0,4,"100.0%"],[3,0,3,"100.0%"],[9,1,8.5,"90.0%"],[10,0,10,"100.0%"],[8,1,7.5,"88.9%"]]],
+    [2,"তাইয়িব হাসনাইন","aiyad7400@gmail.com",65,7,3,"90.3%",61.5,45.1,"Set 1 (Dec 2025)",[[11,1,10.5,"91.7%"],[4,1,3.5,"80.0%"],[15,1,14.5,"93.8%"],[3,1,2.5,"75.0%"],[5,0,5,"100.0%"],[9,1,8.5,"90.0%"],[9,1,8.5,"90.0%"],[9,1,8.5,"90.0%"]]],
+    [3,"Sifat Sami","kss1086420@gmail.com",60,10,5,"85.7%",55,40.33,"Set 1 (Dec 2025)",[[10,4,8,"71.4%"],[5,0,5,"100.0%"],[14,2,13,"87.5%"],[4,0,4,"100.0%"],[3,0,3,"100.0%"],[7,3,5.5,"70.0%"],[9,0,9,"100.0%"],[8,1,7.5,"88.9%"]]],
+    [4,"তাইয়িব হাসনাইন","tayibhasnine22@gmail.com",53,5,17,"91.4%",50.5,37.03,"Set 1 (Dec 2025)",[[11,1,10.5,"91.7%"],[3,1,2.5,"75.0%"],[15,1,14.5,"93.8%"],[4,0,4,"100.0%"],[5,0,5,"100.0%"],[9,1,8.5,"90.0%"],[6,1,5.5,"85.7%"],[0,0,0,"-"]]]
+  ],
+  questions: [
+    [1,"Math","cosecθ+cotθ=5/6, What is the value of cosecθ-cotθ?","D",16,11,2,3,"84.6%"],
+    [2,"Math","△ ABC is a right angle ∠ ACB=90°, AC=16, BC=12, CD is perpendicular to AB and AD=12.8. How long is CD?","D",16,4,2,10,"66.7%"],
+    [3,"Math","12 men can complete a work in 18 days. Six days after they started working, 4 men joined them. How many days will all of them take to finish the remaining work?","A",16,8,3,5,"72.7%"],
+    [4,"Math","16 men can complete a work in 6 days. How many men are needed to complete the work in 8 days?","B",16,11,2,3,"84.6%"],
+    [5,"Math","2^b - (8^6 + 8^8) which value of b will be the closest to 0 for the question?","A",16,5,3,8,"62.5%"],
+    [6,"Math","88 cubic centimeters of silver is drawn into a wire 2 mm in diameter. The length of the wire in meters will be:","B",16,4,1,11,"80.0%"],
+    [7,"Math","9, 36, 81, 144, …. What will be the next number of this series?","C",16,11,1,4,"91.7%"],
+    [8,"Math","A 3 digit number 4a3 is added to another 3 digit number 984 to give a 4 digit number 13b7 which is divisible by 11. Then a + b = ?","D",16,9,1,6,"90.0%"],
+    [9,"Math","A and B invest in a business in the ratio 3:2. If 5% of the total profit goes to charity and A's share is Tk. 855, total profit is?","C",16,5,4,7,"55.6%"],
+    [10,"Math","A batter scored 87 in his 17th innings, which increased his career average by 3 runs. What is the average run after 17th innings?","A",16,6,2,8,"75.0%"],
+    [11,"Math","A boat sails m miles upstream at r miles/hr. If the speed of the stream is s mile/hr, how long will it take the boat to return to its starting point?","A",16,3,5,8,"37.5%"],
+    [12,"Math","A box contains 200 marbles, 25% of which are of black colour. Babu took some marbles from the box and found that 30% of them are black. Of remaining marbles, 10% were black. How many marbles did Babu take?","C",16,8,1,7,"88.9%"],
+    [13,"Math","A car goes 33 miles per gallon using gasoline that costs $2.995 per gallon. Approximately what was the cost, in dollars, of the gasoline used in driving the car 350 miles?","B",16,8,1,7,"88.9%"],
+    [14,"Math","A man brought a sharee by 500 taka and sold at 550 taka after 6 months. What is his yearly gain percentage?","C",16,6,4,6,"60.0%"],
+    [15,"Math","A man deposit Tk 600 in a bank at 10% interest compounded annually. What will be the total amount including interest at the end of the second year?","C",16,8,3,5,"72.7%"],
+    [16,"Math","A man sells on article at a gain of 15%. If he had bought it at 10% less and sold it for Tk 4 less, he would have gained 25%. The cost price of the article is:","B",16,5,1,10,"83.3%"],
+    [17,"Math","A man sold his watch at a loss of 5%. If he had sold it for 56.25 more he would have gained 10%, what was the price of the watch?","C",16,6,4,6,"60.0%"],
+    [18,"Math","A man takes twice as long to row a distance against the stream as to row the same distance in favor of the stream. The ratio of the speed of the boat (in still water) and the stream is:","D",16,6,3,7,"66.7%"],
+    [19,"Math","Three printing presses R, S, and T, working together at their respective constant rates, can do a certain printing job in 4 hours. S and T, working together at their respective constant rates, can do the same job in 5 hours. How many hours would it take for R, working alone at its constant rate to do the same job?","D",16,10,0,6,"100.0%"],
+    [20,"Math","Three years back, a father was 24 years older than his son. At present the father is five times as old as the son. How old will the son be three years from now?","D",16,10,1,5,"90.9%"],
+    [21,"Math","Tk. 500 is deposited in a savings account which pays 7% annual interest compounded semi-annually. To the nearest Taka, how much is in the account at the end of the year?","B",16,3,0,13,"100.0%"],
+    [22,"Math","To a sugar solution of 3 liters containing 40% sugar, one liter of water is added. The percentage of sugar in the new solution is:","B",16,9,1,6,"90.0%"],
+    [23,"Math","If a copier makes 3 copies every 4 seconds, then continues at this rate, how many minutes will it take to make 9,000 copies?","C",16,11,2,3,"84.6%"],
+    [24,"Math","If secθ+tanθ=7/3, what is the value of secθ-tanθ?","A",16,12,0,4,"100.0%"],
+    [25,"Math","In △ PQR, ∠ PQR=90°, PQ=9, QR=12 and QS ⊥ PR. How long is QS?","B",16,3,1,12,"75.0%"],
+    [26,"Math","15 men can complete a work in 20 days. After 8 days, 5 more men join them. In how many days will the remaining work be finished?","C",16,12,0,4,"100.0%"],
+    [27,"Math","A and B invest in a business in the ratio 5:3. 10% of the profit goes to charity. If A's share is Tk. 2250, what is the total profit?","D",16,6,3,7,"66.7%"],
+    [28,"Math","Tk. 800 is deposited at 5% interest compounded annually. What is the total amount after 2 years?","B",16,8,2,6,"80.0%"],
+    [29,"Math","A man sold a bicycle at a loss of 8%. If he had sold it for Tk. 90 more, he would have gained 7%. What was the cost price?","C",16,9,1,6,"90.0%"],
+    [30,"Math","Pipes P, Q and R together fill a tank in 6 hours. Q and R together fill it in 10 hours. How many hours will P alone take?","B",16,12,1,3,"92.3%"],
+    [31,"Math","Four years ago, a father was 30 years older than his son. At present, the father is four times as old as the son. How old will the son be 5 years from now?","D",16,9,0,7,"100.0%"],
+    [32,"Math","4, 16, 36, 64, … What is the next number in the series?","C",16,10,1,5,"90.9%"],
+    [33,"Math","A boat goes 30 km downstream in 3 hours and returns in 5 hours. What is the speed of the stream in km/hr?","B",16,9,1,6,"90.0%"],
+    [34,"Analytical","If all economists are analysts and some analysts are statisticians, which of the following must be true?","C",16,6,6,4,"50.0%"],
+    [35,"Analytical","A company found that increasing employee training reduced errors but did not increase productivity. Which conclusion is best supported?","C",16,9,2,5,"81.8%"],
+    [36,"Analytical","If statement X is true, then statement Y is false. Statement Y is true. What can be concluded?","B",16,10,1,5,"90.9%"],
+    [37,"Analytical","All successful candidates practice regularly. Some who practice regularly fail. What follows logically?","C",16,8,2,6,"80.0%"],
+    [38,"Analytical","The price of a product increased, yet sales volume remained unchanged. What is the most reasonable inference?","B",16,6,3,7,"66.7%"],
+    [39,"Analytical","If no A is B and some B are C, which must be true?","C",16,5,5,6,"50.0%"],
+    [40,"Analytical","A study shows that cities with more parks have lower crime rates. Which assumption underlies the argument that parks reduce crime?","C",16,5,3,8,"62.5%"],
+    [41,"English","The committee decided to ____ the proposal until further evidence could be reviewed.","B",16,10,2,4,"83.3%"],
+    [42,"English","Her explanation was so ____ that even experts found it difficult to follow her reasoning.","C",16,14,1,1,"93.3%"],
+    [43,"English","The CEO’s remarks were intended to ____ concerns, but instead they intensified public skepticism.","A",16,7,4,5,"63.6%"],
+    [44,"English","The discovery was initially dismissed as trivial; however, it later proved to be ______ to the advancement of the field.","C",16,10,1,5,"90.9%"],
+    [45,"English","Which of the following is the best antonym of prolific?","D",16,5,6,5,"45.5%"],
+    [46,"English","The historian’s account was criticized for its ______, as it relied heavily on anecdotal rather than verifiable evidence.","C",16,8,3,5,"72.7%"],
+    [47,"English","Although the policy was designed to promote efficiency, it had the ______ effect of increasing bureaucratic delays.","C",16,9,1,6,"90.0%"],
+    [48,"English","The professor was known for his ______ approach, refusing to accept claims that were not supported by empirical data.","B",16,6,6,4,"50.0%"],
+    [49,"English","The contract will remain valid ____ both parties fulfill their obligations.","B",16,9,3,4,"75.0%"],
+    [50,"English","His argument, though eloquent, was fundamentally ______, resting on assumptions that could not be substantiated.","C",16,9,1,6,"90.0%"],
+    [51,"English","The novel’s strength lies in its ______ portrayal of moral ambiguity rather than in a simplistic division between good and evil.","B",16,8,2,6,"80.0%"],
+    [52,"English","ECONOMY : INFLATION ::","B",16,1,11,4,"8.3%"],
+    [53,"English","CANDID : FRANK ::","A",16,7,6,3,"53.8%"],
+    [54,"English","ARCHAEOLOGY : ARTIFACTS ::","C",16,4,5,7,"44.4%"],
+    [55,"English Error Detection","Neither of the reports ____ completed before the deadline.","B",16,9,4,3,"69.2%"],
+    [56,"English Error Detection","The team not only completed the project on time but also ____ exceeding the client’s expectations.","B",16,12,1,3,"92.3%"],
+    [57,"English Error Detection","The proposal, along with several supporting documents, ____ submitted yesterday.","D",16,9,4,3,"69.2%"],
+    [58,"English Error Detection","The manager is (A) responsible for (B) hiring staff, training them, and (C) to supervise (D) daily operations.","C",16,12,0,4,"100.0%"],
+    [59,"English Error Detection","The (A) reason why he failed (B) is (C) because he was (D) lazy.","C",16,4,7,5,"36.4%"],
+    [60,"English Error Detection","(A) If I (B) was you, I (C) would not (D) accept the offer.","B",16,10,3,3,"76.9%"],
+    [61,"English RC","What does the passage mainly discuss?","B",16,8,2,6,"80.0%"],
+    [62,"English RC",'What is meant by "At interpersonal levels, tone may reflect ideas and feelings over and above the words chosen"?',"B",16,7,1,8,"87.5%"],
+    [63,"English RC","An exuberant tone of voice may be an indication of a person's—","B",16,6,1,9,"85.7%"],
+    [64,"English RC","According to the passage, an overconfident front may hide—","C",16,7,1,8,"87.5%"],
+    [65,"English RC","What does a constricted and harsh voice indicate?","D",16,6,2,8,"75.0%"],
+    [66,"GK","Who presented Bangladesh's national budget for FY2026-27?","B",16,9,2,5,"81.8%"],
+    [67,"GK","What is the size of Bangladesh's FY2026-27 national budget?","C",16,10,0,6,"100.0%"],
+    [68,"GK","With which country did Bangladesh sign its first Economic Partnership Agreement (EPA) in 2026?","A",16,4,5,7,"44.4%"],
+    [69,"GK","Where was the 14th WTO Ministerial Conference (MC14) held in 2026?","D",16,1,0,15,"100.0%"],
+    [70,"GK","Who won the 2026 Nobel Prize in Economic Sciences?","B",16,7,1,8,"87.5%"],
+    [71,"GK","Who became Chair of the US Federal Reserve in May 2026?","A",16,0,2,14,"0.0%"],
+    [72,"GK","Which company raised about 75 billion through its Nasdaq IPO in June 2026?","D",16,2,2,12,"50.0%"],
+    [73,"GK","What is the inflation target in Bangladesh's FY2026-27 budget?","C",16,3,5,8,"37.5%"],
+    [74,"GK","Which country hosted the 18th BRICS Summit in 2026?","A",16,9,2,5,"81.8%"],
+    [75,"GK","Which country held the G20 presidency in 2026?","D",16,5,3,8,"62.5%"]
+  ]
+};
+
+const MOCKS = { ju: JU, bup: BUP };
+
+/* ============ BOOT: build people + email index once ============ */
+Object.keys(MOCKS).forEach(k => {
+  const m = MOCKS[k];
+  m.people = m.peopleRaw.map(a => ({
+    rank:a[0], name:a[1], email:a[2], correct:a[3], incorrect:a[4],
+    skipped:a[5], accuracy:a[6], net:a[7], score:a[8],
+    set: k==='bup' ? a[9] : null,
+    sections: k==='bup' ? a[10] : a[9]
+  }));
+  m.emailMap = new Map(m.people.map(p => [p.email.toLowerCase(), p]));
+  delete m.peopleRaw;
+});
+
+/* ============ COMPUTED SECTION SUMMARY (cached) ============ */
+const sectionCache = {};
+function getSectionSummary(mock){
+  if(sectionCache[mock]) return sectionCache[mock];
+  const m = MOCKS[mock], map = new Map();
+  for(const q of m.questions){
+    const s = q[1];
+    let row = map.get(s);
+    if(!row){ row = {section:s, questions:0, correct:0, incorrect:0, skipped:0}; map.set(s, row); }
+    row.questions++; row.correct += q[5]; row.incorrect += q[6]; row.skipped += q[7];
+  }
+  const out = [];
+  for(const r of map.values()){
+    const attempt = r.correct + r.incorrect;
+    const totalAttempt = attempt + r.skipped;
+    out.push({
+      section: r.section, questions: r.questions, correct: r.correct,
+      incorrect: r.incorrect, skipped: r.skipped,
+      accuracy: attempt ? fmtPct(r.correct/attempt) : '-',
+      avgMarks: totalAttempt ? ((r.correct - m.penalty*r.incorrect)/totalAttempt*r.questions).toFixed(2) : '0.00'
+    });
+  }
+  sectionCache[mock] = out;
+  return out;
+}
+
+/* ============ NAV ============ */
+function renderNav(){
+  nav.innerHTML = `
+    <a href="?">HOME</a>
+    <a class="ju" href="?mock=ju&view=leaderboard">JU MERIT LIST</a>
+    <a class="bup" href="?mock=bup&view=leaderboard">BUP MERIT LIST</a>
+    <a class="ju" href="?mock=ju&view=questions">JU Q&amp;A</a>
+    <a class="bup" href="?mock=bup&view=questions">BUP Q&amp;A</a>`;
+}
+
+/* ============ RENDER: HOME ============ */
+function renderHome(){
+  app.innerHTML = `
+    <div style="text-align:center;margin-bottom:34px">
+      <h1>MERIT <span class="accent">LIST</span></h1>
+      <div class="subtitle">Two Mocks · Choose Your Mission</div>
+    </div>
+    <div class="grid two">
+      ${['ju','bup'].map((k,i) => {
+        const m = MOCKS[k];
+        return `
+          <div class="card ${k}">
+            <div class="card-number">Nº 0${i+1} · MERIT LIST</div>
+            <div class="card-title">${esc(m.title)}</div>
+            <div class="card-sub">Merit List · Question Answers · Personal Analysis</div>
+            <div class="card-stats">
+              <div class="s"><div class="k">PARTICIPANTS</div><div class="v">${m.stats.participants}</div></div>
+              <div class="s"><div class="k">AVG / ${m.total}</div><div class="v">${m.stats.avg}</div></div>
+              <div class="s"><div class="k">HIGHEST</div><div class="v">${m.stats.high}</div></div>
+            </div>
+            <div class="card-actions">
+              <button class="btn cyan" data-mock="${k}" data-view="leaderboard">▶ MERIT LIST</button>
+              <button class="btn" data-mock="${k}" data-view="questions">▶ QUESTION ANSWERS</button>
+              <button class="btn magenta" data-mock="${k}" data-view="analysis">▶ MY ANALYSIS</button>
+            </div>
+          </div>`;
+      }).join('')}
+    </div>
+    <div class="panel" style="margin-top:22px">
+      <h2>OPEN YOUR ANALYSIS BY EMAIL</h2>
+      <div class="input-row">
+        <select id="mockSel"><option value="ju">JU IBA Mock</option><option value="bup">BUP Mock</option></select>
+        <input id="emailIn" type="email" placeholder="participant@email.com" autocomplete="email">
+        <button class="btn magenta" data-action="open-email">OPEN ANALYSIS</button>
+      </div>
+      <p class="muted small" style="margin-top:10px">The emailed analysis link uses <code>?mock=ju&amp;view=analysis&amp;email=...</code> and contains every detail — rank, score, accuracy, section breakdown and the full question-wise review.</p>
+    </div>
+    <div class="panel">
+      <h2>QUESTION ANSWERS — OPEN TO EVERYONE</h2>
+      <p class="muted small" style="margin-bottom:12px">Did not attend the mock? No problem. The Question Answers button shows every question with its correct option.</p>
+      <div class="input-row">
+        <button class="btn" data-mock="ju" data-view="questions">▶ JU IBA QUESTION ANSWERS</button>
+        <button class="btn magenta" data-mock="bup" data-view="questions">▶ BUP QUESTION ANSWERS</button>
+      </div>
+    </div>`;
+}
+
+/* ============ RENDER: LEADERBOARD ============ */
+function renderLeaderboard(mock, hlEmail){
+  const m = MOCKS[mock];
+  const hl = (hlEmail || '').toLowerCase();
+  const sections = getSectionSummary(mock);
+
+  app.innerHTML = `
+    <div class="crumb">
+      <a class="btn cyan" href="?">← HOME</a>
+      <button class="btn" data-mock="${mock}" data-view="questions">QUESTION ANSWERS</button>
+      <button class="btn magenta" data-mock="${mock}" data-view="analysis">MY ANALYSIS</button>
+    </div>
+    <div class="panel">
+      <h2>${esc(m.title)} — MERIT LIST</h2>
+      <div class="stat-row">
+        <div class="stat"><div class="k">PARTICIPANTS</div><div class="v">${m.stats.participants}</div></div>
+        <div class="stat"><div class="k">AVG / ${m.total}</div><div class="v">${m.stats.avg}</div></div>
+        <div class="stat"><div class="k">HIGHEST / ${m.total}</div><div class="v">${m.stats.high}</div></div>
+      </div>
+      ${mock === 'bup' ? '<div class="note">BUP ranks are within each question set (Set 1 / Set 2 / Set 3).</div>' : ''}
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>Rank</th><th>Name</th><th>Email</th><th>Correct</th><th>Wrong</th><th>Skipped</th>
+            <th>Accuracy</th><th>Net</th><th>Score / ${m.total}</th>${mock === 'bup' ? '<th>Set</th>' : ''}
+          </tr></thead>
+          <tbody>
+            ${m.people.map(p => `
+              <tr class="${p.email.toLowerCase() === hl ? 'row-hl' : ''}">
+                <td>${p.rank}</td><td>${esc(p.name)}</td><td>${esc(p.email)}</td>
+                <td class="num">${p.correct}</td><td class="num">${p.incorrect}</td><td class="num">${p.skipped}</td>
+                <td>${esc(p.accuracy)}</td><td class="num">${num(p.net)}</td>
+                <td class="num"><span class="pill green">${num(p.score)}</span></td>
+                ${mock === 'bup' ? `<td>${esc(p.set || '')}</td>` : ''}
+              </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>SECTION SUMMARY</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Section</th><th>Questions</th><th>Correct</th><th>Incorrect</th><th>Skipped</th><th>Accuracy</th><th>Avg marks / person</th></tr></thead>
+          <tbody>
+            ${sections.map(s => `
+              <tr><td>${esc(s.section)}</td><td class="num">${s.questions}</td><td class="num">${s.correct}</td>
+              <td class="num">${s.incorrect}</td><td class="num">${s.skipped}</td><td>${s.accuracy}</td>
+              <td class="num">${s.avgMarks}</td></tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+      ${mock === 'bup' ? '<p class="muted small" style="margin-top:10px">Statistics and Economics appeared only in Sets 1–2; question-wise data here is for Set 3.</p>' : ''}
+      <div style="margin-top:14px"><button class="btn" data-mock="${mock}" data-view="questions">▶ VIEW ALL QUESTION ANSWERS</button></div>
+    </div>`;
+}
+
+/* ============ RENDER: QUESTIONS (optimised: body-only update) ============ */
+let _qMock = null, _qRowsCache = null;
+
+function renderQuestions(mock){
+  const m = MOCKS[mock];
+  const sectionSet = new Set(m.questions.map(q => q[1]));
+  _qMock = mock;
+
+  app.innerHTML = `
+    <div class="crumb">
+      <a class="btn cyan" href="?">← HOME</a>
+      <button class="btn cyan" data-mock="${mock}" data-view="leaderboard">MERIT LIST</button>
+      <button class="btn magenta" data-mock="${mock}" data-view="analysis">MY ANALYSIS</button>
+    </div>
+    <div class="panel">
+      <h2>${esc(m.title)} — QUESTION ANSWERS</h2>
+      <div class="note">Open to everyone — no email and no mock attendance required.${mock === 'bup' ? ' BUP question-wise analysis is based on Set 3 (16 participants).' : ''}</div>
+      <div class="input-row" style="margin:12px 0">
+        <select id="secFilter">
+          <option value="">All sections</option>
+          ${[...sectionSet].map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('')}
+        </select>
+        <input id="qSearch" type="text" placeholder="Search question or Q no...">
+        <span class="muted small" id="qCount"></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Q No</th><th>Section</th><th>Question</th><th>Correct</th><th>Participants</th><th>Correct</th><th>Incorrect</th><th>Skipped</th><th>Accuracy</th></tr></thead>
+          <tbody id="qBody"></tbody>
+        </table>
+      </div>
+    </div>`;
+
+  _qRowsCache = new Map();
+  paintQuestions(mock, '', '');
+}
+
+function paintQuestions(mock, section, search){
+  const m = MOCKS[mock];
+  const body = $('qBody'); if(!body) return;
+  const q = search.trim().toLowerCase();
+  const rows = [];
+  for(const item of m.questions){
+    if(section && item[1] !== section) continue;
+    if(q && !item[2].toLowerCase().includes(q) && String(item[0]) !== q) continue;
+    rows.push(item);
+  }
+  $('qCount').textContent = rows.length + ' of ' + m.questions.length + ' questions';
+  if(!rows.length){
+    body.innerHTML = '<tr><td colspan="9" class="muted">No questions match this filter.</td></tr>';
+    return;
+  }
+  const html = rows.map(it => `
+    <tr>
+      <td>${it[0]}</td><td>${esc(it[1])}</td><td>${esc(it[2])}</td>
+      <td><span class="answer-correct">${esc(it[3])}</span></td>
+      <td class="num">${it[4]}</td><td class="num">${it[5]}</td><td class="num">${it[6]}</td>
+      <td class="num">${it[7]}</td><td>${esc(it[8])}</td>
+    </tr>`).join('');
+  body.innerHTML = html;
+}
+
+/* ============ RENDER: ANALYSIS ============ */
+function sectionBreakdownHTML(m, p){
+  const rows = m.sections.map((sec, i) => {
+    const s = p.sections ? p.sections[i] : null;
+    if(!s){
+      return `<tr><td>${esc(sec)}</td><td class="num">-</td><td class="num">-</td><td class="num">-</td><td>-</td><td>—</td></tr>`;
+    }
+    const acc = s[3] === '-' ? null : parseFloat(s[3]);
+    const w = acc === null ? 0 : Math.max(0, Math.min(100, acc));
+    const cls = acc === null ? '' : (acc < 50 ? 'low' : acc < 75 ? 'mid' : '');
+    return `<tr>
+      <td>${esc(sec)}</td>
+      <td class="num">${s[0]}</td><td class="num">${s[1]}</td><td class="num">${num(s[2])}</td>
+      <td>${esc(s[3])}</td>
+      <td><div class="bar-track"><div class="bar-fill ${cls}" style="width:${w}%"></div></div></td>
+    </tr>`;
+  }).join('');
+  return `<div class="table-wrap"><table>
+    <thead><tr><th>Section</th><th>Correct</th><th>Wrong</th><th>Marks</th><th>Accuracy</th><th>Graph</th></tr></thead>
+    <tbody>${rows}</tbody></table></div>`;
+}
+
+function questionReviewHTML(mock){
+  const m = MOCKS[mock];
+  return `<div class="table-wrap"><table>
+    <thead><tr><th>Q No</th><th>Section</th><th>Question</th><th>Correct</th><th>Participants</th><th>Correct</th><th>Incorrect</th><th>Skipped</th><th>Accuracy</th></tr></thead>
+    <tbody>${m.questions.map(q => `
+      <tr>
+        <td>${q[0]}</td><td>${esc(q[1])}</td><td>${esc(q[2])}</td>
+        <td><span class="answer-correct">${esc(q[3])}</span></td>
+        <td class="num">${q[4]}</td><td class="num">${q[5]}</td><td class="num">${q[6]}</td>
+        <td class="num">${q[7]}</td><td>${esc(q[8])}</td>
+      </tr>`).join('')}</tbody></table></div>`;
+}
+
+function renderAnalysis(mock, email){
+  const m = MOCKS[mock];
+
+  if(!email){
+    app.innerHTML = `
+      <div class="crumb">
+        <a class="btn cyan" href="?">← HOME</a>
+        <button class="btn cyan" data-mock="${mock}" data-view="leaderboard">MERIT LIST</button>
+        <button class="btn" data-mock="${mock}" data-view="questions">QUESTION ANSWERS</button>
+      </div>
+      <div class="panel personal">
+        <h2>${esc(m.title)} — OPEN YOUR ANALYSIS</h2>
+        <div class="input-row">
+          <input id="emailIn" type="email" placeholder="participant@email.com" autocomplete="email">
+          <button class="btn magenta" data-action="open-email" data-mock="${mock}">OPEN ANALYSIS</button>
+        </div>
+        <p class="muted small" style="margin-top:10px">Enter the email you used in the mock.</p>
+      </div>`;
+    return;
+  }
+
+  const p = m.emailMap.get(email.trim().toLowerCase());
+  if(!p){
+    app.innerHTML = `
+      <div class="crumb">
+        <a class="btn cyan" href="?">← HOME</a>
+        <button class="btn cyan" data-mock="${mock}" data-view="leaderboard">MERIT LIST</button>
+        <button class="btn" data-mock="${mock}" data-view="questions">QUESTION ANSWERS</button>
+      </div>
+      <div class="panel personal">
+        <h2>ANALYSIS NOT FOUND</h2>
+        <p class="muted">No participant found for <b>${esc(email)}</b> in ${esc(m.title)}.</p>
+        <div class="note">Did not attend the mock? You can still view every question and its correct answer.</div>
+        <div style="margin-top:12px">
+          <button class="btn" data-mock="${mock}" data-view="questions">▶ VIEW ALL QUESTION ANSWERS</button>
+          <button class="btn cyan" data-mock="${mock}" data-view="leaderboard">▶ MERIT LIST</button>
+        </div>
+      </div>`;
+    return;
+  }
+
+  const link = absLink({mock, view:'analysis', email:p.email});
+  const qlink = absLink({mock, view:'questions'});
+  const subject = encodeURIComponent(`Your ${m.title} Analysis — Plan C`);
+  const body = encodeURIComponent(
+    `Hi ${p.name},\n\nYour ${m.title} analysis is ready.\n\nFull analysis: ${link}\nQuestion answers: ${qlink}\n\nRank: ${p.rank} of ${m.stats.participants}\nScore: ${num(p.score)} / ${m.total}\nAccuracy: ${p.accuracy}\nNet score: ${num(p.net)}\nCorrect: ${p.correct} | Wrong: ${p.incorrect} | Skipped: ${p.skipped}\n${p.set ? 'Question set: ' + p.set + '\n' : ''}\nOpen the link above to see the section breakdown and the complete question-wise review.\n\n— Plan C`
+  );
+
+  app.innerHTML = `
+    <div class="crumb">
+      <a class="btn cyan" href="?">← HOME</a>
+      <button class="btn cyan" data-mock="${mock}" data-view="leaderboard">MERIT LIST</button>
+      <button class="btn" data-mock="${mock}" data-view="questions">QUESTION ANSWERS</button>
+      <button class="btn yellow" data-action="print">PRINT / SAVE PDF</button>
+    </div>
+    <div class="panel personal">
+      <h2>${esc(m.title)} — PERSONAL ANALYSIS</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;margin-bottom:16px">
+        <div>
+          <div class="muted small">NAME</div>
+          <div style="font-size:28px;line-height:1.1">${esc(p.name)}</div>
+          <div class="muted small">${esc(p.email)}</div>
+          ${p.set ? `<div style="margin-top:6px"><span class="pill yellow">${esc(p.set)}</span></div>` : ''}
+        </div>
+        <div>
+          <div class="muted small">SCORE / ${m.total}</div>
+          <div class="big-score">${num(p.score)}</div>
+        </div>
+      </div>
+      <div class="personal-grid">
+        <div class="stat"><div class="k">RANK</div><div class="v">${p.rank}</div></div>
+        <div class="stat"><div class="k">ACCURACY</div><div class="v" style="font-size:22px">${esc(p.accuracy)}</div></div>
+        <div class="stat"><div class="k">NET SCORE</div><div class="v" style="font-size:22px">${num(p.net)}</div></div>
+        <div class="stat"><div class="k">C / W / S</div><div class="v" style="font-size:20px">${p.correct} / ${p.incorrect} / ${p.skipped}</div></div>
+      </div>
+      <h3>SECTION BREAKDOWN</h3>
+      ${sectionBreakdownHTML(m, p)}
+      <div class="card-actions" style="margin-top:16px;border-top:1px dashed rgba(255,0,170,.25)">
+        <a class="btn yellow" href="mailto:${encodeURIComponent(p.email)}?subject=${subject}&body=${body}">✉ EMAIL THIS ANALYSIS</a>
+        <button class="btn magenta" data-action="copy-link" data-link="${esc(link)}">COPY ANALYSIS LINK</button>
+        <button class="btn" data-mock="${mock}" data-view="questions">▶ ALL QUESTION ANSWERS</button>
+        <button class="btn cyan" data-mock="${mock}" data-view="leaderboard">▶ MERIT LIST</button>
+      </div>
+      <p class="muted small" style="margin-top:10px">Analysis link: <code style="color:#39ff14;word-break:break-all">${esc(link)}</code></p>
+    </div>
+    <div class="panel q-panel" id="qReview" data-mock="${mock}">
+      <h2>QUESTION-WISE REVIEW — ALL ${m.questions.length} QUESTIONS</h2>
+      <p class="muted small" style="margin-bottom:10px">Every question with its correct option. This section is always available, even if you did not attend the mock.</p>
+      <div class="table-wrap" id="qReviewBody"><tbody></tbody></div>
+    </div>`;
+
+  /* lazy render the question review when it scrolls into view (or immediately if API missing) */
+  const qPanel = $('qReview');
+  if('IntersectionObserver' in window){
+    const io = new IntersectionObserver(entries => {
+      if(entries.some(e => e.isIntersecting)){
+        const html = questionReviewHTML(mock);
+        const slot = $('qReviewBody');
+        if(slot){ slot.outerHTML = html; }
+        io.disconnect();
+      }
+    }, {rootMargin: '200px'});
+    io.observe(qPanel);
+  } else {
+    const html = questionReviewHTML(mock);
+    const slot = $('qReviewBody');
+    if(slot){ slot.outerHTML = html; }
+  }
+}
+
+/* ============ EVENT DELEGATION ============ */
+document.addEventListener('click', e => {
+  const goEl = e.target.closest('[data-mock]');
+  if(goEl && goEl.hasAttribute('data-view')){
+    goTo(goEl.dataset.mock, goEl.dataset.view, goEl.dataset.email || '');
+    return;
+  }
+  const actEl = e.target.closest('[data-action]');
+  if(!actEl) return;
+  const action = actEl.dataset.action;
+  if(action === 'open-email'){
+    const mock = actEl.dataset.mock || ($('mockSel') && $('mockSel').value) || 'ju';
+    const email = $('emailIn') && $('emailIn').value.trim();
+    if(!email){ alert('Please enter an email address.'); return; }
+    goTo(mock, 'analysis', email);
+  } else if(action === 'print'){
+    window.print();
+  } else if(action === 'copy-link'){
+    const link = actEl.dataset.link;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(link).then(
+        () => { actEl.textContent = 'COPIED!'; setTimeout(() => actEl.textContent = 'COPY ANALYSIS LINK', 1200); },
+        () => prompt('Copy this link:', link)
+      );
+    } else {
+      prompt('Copy this link:', link);
+    }
+  }
+});
+
+/* Debounced question search */
+document.addEventListener('input', e => {
+  if(e.target.id === 'qSearch'){
+    clearTimeout(e.target._t);
+    e.target._t = setTimeout(() => {
+      const sec = $('secFilter') && $('secFilter').value || '';
+      paintQuestions(_qMock, sec, e.target.value);
+    }, 150);
+  }
+});
+document.addEventListener('change', e => {
+  if(e.target.id === 'secFilter'){
+    const search = $('qSearch') && $('qSearch').value || '';
+    paintQuestions(_qMock, e.target.value, search);
+  }
+});
+
+/* ============ ROUTER ============ */
+(function route(){
+  const p = new URLSearchParams(location.search);
+  const mock = (p.get('mock') || '').toLowerCase();
+  const view = (p.get('view') || '').toLowerCase();
+  const email = p.get('email') || '';
+
+  renderNav();
+
+  if(!mock || !MOCKS[mock]){ renderHome(); return; }
+  if(view === 'questions'){ renderQuestions(mock); return; }
+  if(view === 'analysis'){ renderAnalysis(mock, email); return; }
+  if(view === 'leaderboard' || view === ''){ renderLeaderboard(mock, email); return; }
+  renderHome();
+})();
+</script>
+</body>
+</html>
