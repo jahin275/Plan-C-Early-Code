@@ -1,7 +1,7 @@
 /* ═══════════════════════════════════════════════════════════════════
    JU IBA 1 — Set One
    Sections: Bangla 5 · English 30 · Math & IQ 30 · GK 15 = 80
-   Math is written in LaTeX ($...$) and rendered by MathJax.
+   Duration: 55 minutes
    ═══════════════════════════════════════════════════════════════════ */
 window.EXAM_REGISTRY = window.EXAM_REGISTRY || {};
 window.EXAM_REGISTRY['juiba1'] = {
@@ -9,7 +9,7 @@ window.EXAM_REGISTRY['juiba1'] = {
     slug: 'juiba1',
     index: 'JU IBA 1',
     type: 'JUIBA',
-    durationMinutes: 45,
+    durationMinutes: 55,
     sections: { 'Bangla': 5, 'English': 30, 'Math & IQ': 30, 'GK': 15 }
   },
   questions: [
