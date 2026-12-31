@@ -286,7 +286,6 @@ mjx-container[jax="CHTML"][display="true"] { display:block; margin:.6em 0; text-
   flex:1;
 }
 
-/* ── PRACTICE CONTROLS ── */
 .practice-search-row {
   display:flex; gap:.75rem; flex-wrap:wrap; align-items:center;
   margin-bottom:.75rem;
@@ -313,7 +312,6 @@ mjx-container[jax="CHTML"][display="true"] { display:block; margin:.6em 0; text-
 }
 .practice-search-row input { flex:1; min-width:160px; }
 
-/* ── SCENARIO + EXPLANATION ── */
 .scenario-box {
   background:rgba(106,76,147,.06);
   border-left:3px solid var(--neon-purple);
@@ -337,6 +335,25 @@ mjx-container[jax="CHTML"][display="true"] { display:block; margin:.6em 0; text-
   word-break:break-word;
 }
 .explanation-box strong { color:var(--neon-cyan); }
+
+/* ── TRACKER PROGRESS BAR ── */
+.tracker-progress {
+  height:10px; background:var(--border); border-radius:5px; overflow:hidden; margin-top:.5rem;
+}
+.tracker-progress-fill {
+  height:100%; background:linear-gradient(90deg, var(--neon-cyan), var(--neon-green));
+  transition:width .3s; border-radius:5px;
+}
+.tracker-status {
+  display:inline-block; font-size:.72rem; padding:.22rem .6rem; border-radius:4px;
+  font-weight:bold; letter-spacing:.03em;
+}
+.tracker-status.done {
+  background:rgba(46,125,50,.1); color:var(--neon-green); border:1px solid var(--neon-green);
+}
+.tracker-status.pending {
+  background:rgba(239,108,0,.08); color:var(--neon-yellow); border:1px solid var(--neon-yellow);
+}
 
 @media (max-width:767px) {
   .layout { flex-direction:column; }
@@ -484,6 +501,7 @@ window.MathJax = {
       <nav>
         <button data-panel="main-exam" class="active">Main Exam</button>
         <button data-panel="practice-exam">Practice Exam</button>
+        <button data-panel="tracker">Tracker</button>
         <button data-panel="result-analysis">Result Analysis</button>
         <button data-panel="subject-wise">Subject-wise</button>
         <button data-panel="practice">Practice Resource</button>
@@ -495,6 +513,7 @@ window.MathJax = {
     <main class="main-content">
       <div id="panel-main-exam" class="panel"><h2>Main Exam</h2><div id="examList"></div></div>
       <div id="panel-practice-exam" class="panel hidden"><h2>Practice Exam</h2><div id="practiceExamContent"></div></div>
+      <div id="panel-tracker" class="panel hidden"><h2>Attempt Tracker</h2><div id="trackerContent"></div></div>
       <div id="panel-result-analysis" class="panel hidden"><h2>Result Analysis</h2><div id="analysisContent"></div></div>
       <div id="panel-subject-wise" class="panel hidden"><h2>Subject-wise Marks Analysis</h2><div id="subjectWiseContent"></div></div>
       <div id="panel-practice" class="panel hidden"><h2>Practice Resource</h2><div id="practiceContent"></div></div>
@@ -749,6 +768,31 @@ async function apiGet(action, params, target) {
   return data;
 }
 
+/* ═══════════════ HELPERS ═══════════════ */
+function escapeHtml(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+
+function formatDuration(seconds) {
+  seconds = Math.max(0, Math.floor(Number(seconds) || 0));
+  const m = Math.floor(seconds / 60);
+  const s = seconds % 60;
+  return String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+}
+
+function parseExamDate(str) {
+  if (!str) return null;
+  const s = String(str).trim();
+  let m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if (m) {
+    const a = Number(m[1]), b = Number(m[2]), y = Number(m[3]);
+    if (a > 12) return new Date(y, b - 1, a);
+    if (b > 12) return new Date(y, a - 1, b);
+    return new Date(y, a - 1, b);
+  }
+  m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if (m) return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  const d = new Date(s); return isNaN(d.getTime()) ? null : d;
+}
+
 /* ═══════════════ LOGIN ═══════════════ */
 async function doLogin() {
   const email = document.getElementById('loginEmail').value.trim().toLowerCase();
@@ -820,24 +864,12 @@ document.querySelectorAll('.sidebar nav button').forEach(btn => {
     document.getElementById('panel-' + panel).classList.remove('hidden');
     if (panel === 'main-exam') startCountdowns(); else stopCountdowns();
     if (panel === 'practice-exam') renderPracticeExam();
+    if (panel === 'tracker') renderTracker();
+    if (panel === 'subject-wise') renderSubjectWise();
+    if (panel === 'result-analysis') renderAnalysis();
+    if (panel === 'profile') renderProfile();
   };
 });
-
-/* ═══════════════ DATE PARSER ═══════════════ */
-function parseExamDate(str) {
-  if (!str) return null;
-  const s = String(str).trim();
-  let m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
-  if (m) {
-    const a = Number(m[1]), b = Number(m[2]), y = Number(m[3]);
-    if (a > 12) return new Date(y, b - 1, a);
-    if (b > 12) return new Date(y, a - 1, b);
-    return new Date(y, a - 1, b);
-  }
-  m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
-  if (m) return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
-  const d = new Date(s); return isNaN(d.getTime()) ? null : d;
-}
 
 /* ═══════════════ EXAM LIST ═══════════════ */
 function renderExamList() {
@@ -921,6 +953,7 @@ function renderPracticeStats() {
   const box = document.getElementById('practiceStatsCard');
   const sum = practiceAttemptsData && practiceAttemptsData.summary;
   if (!sum || sum.totalAttempts <= 0) { box.innerHTML = ''; return; }
+  const accuracy = sum.totalQuestions ? ((sum.totalCorrect / sum.totalQuestions) * 100).toFixed(1) : '0.0';
   box.innerHTML = `<div class="card">
     <strong style="color:var(--neon-cyan);">Your Practice Stats</strong>
     <div class="stat-grid" style="margin-top:.9rem;">
@@ -929,7 +962,7 @@ function renderPracticeStats() {
       <div class="stat-item"><div class="label">CORRECT</div><div class="value" style="color:var(--neon-green);">${sum.totalCorrect}</div></div>
       <div class="stat-item"><div class="label">WRONG</div><div class="value" style="color:var(--neon-red);">${sum.totalWrong}</div></div>
       <div class="stat-item"><div class="label">SKIPPED</div><div class="value">${sum.totalSkipped}</div></div>
-      <div class="stat-item"><div class="label">ACCURACY</div><div class="value">${sum.totalQuestions ? ((sum.totalCorrect / sum.totalQuestions) * 100).toFixed(0) : 0}%</div></div>
+      <div class="stat-item"><div class="label">ACCURACY</div><div class="value" style="color:var(--neon-green);">${accuracy}%</div></div>
     </div>
   </div>`;
 }
@@ -964,10 +997,7 @@ function renderPracticeControls() {
   </div>`;
 }
 
-function onPracticeSortChange(v) {
-  practiceSort = v;
-  renderPracticeExamList();
-}
+function onPracticeSortChange(v) { practiceSort = v; renderPracticeExamList(); }
 function onPracticeSearch(v) {
   practiceSearch = v;
   clearTimeout(practiceSearchTimer);
@@ -1011,7 +1041,6 @@ function renderPracticeExamList() {
     return;
   }
 
-  /* Group Subject → Topic → Exams */
   const bySubject = {};
   filtered.forEach(e => {
     const s = e.subject || 'Other';
@@ -1136,10 +1165,17 @@ async function doSubmitPractice(auto) {
     const data = await apiPost(payload, 'practice');
     hideLoadingOverlay();
     showPracticeResult(data.result, auto);
+    refreshPracticeAttempts();
   } catch (err) {
     hideLoadingOverlay();
     alert('Submit failed: ' + err.message);
   }
+}
+
+async function refreshPracticeAttempts() {
+  try {
+    practiceAttemptsData = await apiPost({ action:'getAttempts', email:session.email, code:session.code }, 'practice');
+  } catch(_) {}
 }
 
 function showPracticeResult(result, auto) {
@@ -1285,7 +1321,6 @@ function updateProgress() {
   document.getElementById('progressFill').style.width = (total ? done / total * 100 : 0) + '%';
   document.getElementById('questionCounter').textContent = done + '/' + total + ' ANSWERED';
 }
-function escapeHtml(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
 function updateHeaderHeight() {
   const h = document.getElementById('examSticky');
   if (h) document.documentElement.style.setProperty('--exam-header-h', h.offsetHeight + 'px');
@@ -1420,6 +1455,266 @@ function backToDashboard() {
   showDashboard();
 }
 
+/* ═══════════════ TRACKER PANEL ═══════════════ */
+function computeMainExamTracker() {
+  const tracker = {};
+  results.forEach(r => {
+    const idx = r.examIndex;
+    if (!tracker[idx]) tracker[idx] = { attempts:0, best:0, last:null, type:r.examType };
+    tracker[idx].attempts++;
+    if (r.totalScore > tracker[idx].best) tracker[idx].best = r.totalScore;
+    if (!tracker[idx].last || (r.timestamp && r.timestamp > tracker[idx].last)) tracker[idx].last = r.timestamp;
+  });
+  return tracker;
+}
+
+function computePracticeTracker() {
+  const tracker = {};
+  const list = (practiceAttemptsData && practiceAttemptsData.attempts) || [];
+  list.forEach(a => {
+    const id = a.examId;
+    if (!tracker[id]) tracker[id] = { attempts:0, best:0, last:null, subject:a.subject, topic:a.topic };
+    tracker[id].attempts++;
+    const pct = a.questions > 0 ? (a.correct / a.questions) * 100 : 0;
+    if (pct > tracker[id].best) tracker[id].best = pct;
+    if (!tracker[id].last || (a.timestamp && a.timestamp > tracker[id].last)) tracker[id].last = a.timestamp;
+  });
+  return tracker;
+}
+
+async function renderTracker() {
+  const c = document.getElementById('trackerContent');
+  c.innerHTML = '<div class="card" style="text-align:center;padding:2rem;color:var(--neon-cyan);">Loading tracker…</div>';
+
+  try {
+    /* Refresh data */
+    await refreshResults();
+    if (!practiceExams.length) {
+      try {
+        const peData = await apiPost({ action:'getPracticeExams', email:session.email, code:session.code }, 'practice');
+        practiceExams = peData.exams || [];
+      } catch(_) {}
+    }
+    await refreshPracticeAttempts();
+
+    const mainTracker = computeMainExamTracker();
+    const practiceTracker = computePracticeTracker();
+    const pracSummary = practiceAttemptsData && practiceAttemptsData.summary;
+
+    const mainAttemptsTotal = results.length;
+    const mainExamsAttempted = Object.keys(mainTracker).length;
+    const mainExamsTotal = exams.length;
+
+    const practiceAttemptsTotal = pracSummary ? pracSummary.totalAttempts : 0;
+    const practiceExamsAttempted = Object.keys(practiceTracker).length;
+    const practiceExamsTotal = practiceExams.length;
+
+    let html = '';
+
+    /* ── OVERVIEW CARDS ── */
+    html += `<div class="card" style="background:rgba(59,124,191,.04);border-color:var(--neon-cyan);">
+      <strong style="color:var(--neon-cyan);font-size:1.05rem;">Overall Progress</strong>
+      <div class="stat-grid" style="margin-top:1rem;">
+        <div class="stat-item"><div class="label">MAIN ATTEMPTS</div><div class="value">${mainAttemptsTotal}</div></div>
+        <div class="stat-item"><div class="label">MAIN EXAMS DONE</div><div class="value">${mainExamsAttempted} / ${mainExamsTotal}</div></div>
+        <div class="stat-item"><div class="label">PRACTICE ATTEMPTS</div><div class="value">${practiceAttemptsTotal}</div></div>
+        <div class="stat-item"><div class="label">PRACTICE EXAMS DONE</div><div class="value">${practiceExamsAttempted} / ${practiceExamsTotal}</div></div>
+        <div class="stat-item"><div class="label">PRACTICE CORRECT</div><div class="value" style="color:var(--neon-green);">${pracSummary ? pracSummary.totalCorrect : 0}</div></div>
+        <div class="stat-item"><div class="label">PRACTICE ACCURACY</div><div class="value" style="color:var(--neon-green);">${pracSummary && pracSummary.totalQuestions ? ((pracSummary.totalCorrect / pracSummary.totalQuestions) * 100).toFixed(1) : '0.0'}%</div></div>
+      </div>
+    </div>`;
+
+    /* ── MAIN EXAM TRACKER ── */
+    html += `<div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:.5rem;">
+        <strong style="color:var(--neon-cyan);font-size:1.05rem;">Main Exam Progress</strong>
+        <span style="font-size:.82rem;opacity:.7;">${mainExamsAttempted} of ${mainExamsTotal} attempted</span>
+      </div>`;
+
+    if (mainExamsTotal > 0) {
+      const pct = (mainExamsAttempted / mainExamsTotal) * 100;
+      html += `<div class="tracker-progress"><div class="tracker-progress-fill" style="width:${pct}%"></div></div>`;
+    }
+
+    if (!exams.length) {
+      html += '<p style="opacity:.7;margin-top:1rem;font-size:.88rem;">No main exams available for your batch.</p>';
+    } else {
+      html += `<div class="table-wrap" style="margin-top:1rem;"><table class="data-table">
+        <thead>
+          <tr>
+            <th>Exam</th>
+            <th>Type</th>
+            <th style="text-align:center;">Status</th>
+            <th style="text-align:center;">Attempts</th>
+            <th style="text-align:right;">Best Score</th>
+            <th style="text-align:right;">Last Attempt</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${exams.map(ex => {
+            const t = mainTracker[ex.index];
+            const attempted = !!t && t.attempts > 0;
+            const ts = t && t.last ? new Date(t.last) : null;
+            const dateStr = ts && !isNaN(ts.getTime())
+              ? ts.toLocaleDateString(undefined, { month:'short', day:'numeric' })
+              : '—';
+            return `<tr>
+              <td><strong>${escapeHtml(ex.index)}</strong></td>
+              <td><span class="type-badge type-${ex.type}">${ex.type}</span></td>
+              <td style="text-align:center;">
+                ${attempted
+                  ? '<span class="tracker-status done">✓ Attempted</span>'
+                  : '<span class="tracker-status pending">— Pending</span>'}
+              </td>
+              <td style="text-align:center;font-weight:bold;">${attempted ? t.attempts : 0}</td>
+              <td style="text-align:right;font-weight:bold;color:${attempted ? 'var(--neon-cyan)' : 'var(--border)'};">
+                ${attempted ? t.best.toFixed(2) : '—'}
+              </td>
+              <td style="text-align:right;font-size:.78rem;opacity:.7;">${dateStr}</td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table></div>`;
+    }
+
+    html += `</div>`;
+
+    /* ── PRACTICE EXAM TRACKER ── */
+    html += `<div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:.5rem;">
+        <strong style="color:var(--neon-cyan);font-size:1.05rem;">Practice Exam Progress</strong>
+        <span style="font-size:.82rem;opacity:.7;">${practiceExamsAttempted} of ${practiceExamsTotal} attempted</span>
+      </div>`;
+
+    if (practiceExamsTotal > 0) {
+      const pct = (practiceExamsAttempted / practiceExamsTotal) * 100;
+      html += `<div class="tracker-progress"><div class="tracker-progress-fill" style="width:${pct}%"></div></div>`;
+    }
+
+    if (!practiceExams.length) {
+      html += '<p style="opacity:.7;margin-top:1rem;font-size:.88rem;">No practice exams loaded.</p>';
+    } else {
+      /* Group by subject */
+      const bySubject = {};
+      practiceExams.forEach(e => {
+        const s = e.subject || 'Other';
+        if (!bySubject[s]) bySubject[s] = [];
+        bySubject[s].push(e);
+      });
+
+      Object.keys(bySubject).sort().forEach(subj => {
+        const list = bySubject[subj];
+        const attemptedCount = list.filter(e => practiceTracker[e.examId] && practiceTracker[e.examId].attempts > 0).length;
+        const pct = list.length ? (attemptedCount / list.length) * 100 : 0;
+
+        html += `<div style="margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--border);">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem;flex-wrap:wrap;gap:.5rem;">
+            <strong style="color:var(--neon-purple);font-size:.95rem;">${escapeHtml(subj)}</strong>
+            <span style="font-size:.78rem;opacity:.7;">${attemptedCount} / ${list.length} attempted</span>
+          </div>
+          <div class="tracker-progress"><div class="tracker-progress-fill" style="width:${pct}%"></div></div>
+
+          <div class="table-wrap" style="margin-top:.8rem;"><table class="data-table">
+            <thead>
+              <tr>
+                <th>Exam</th>
+                <th>Topic</th>
+                <th style="text-align:center;">Status</th>
+                <th style="text-align:center;">Attempts</th>
+                <th style="text-align:right;">Best %</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${list.map(e => {
+                const t = practiceTracker[e.examId];
+                const attempted = !!t && t.attempts > 0;
+                return `<tr>
+                  <td style="font-size:.82rem;"><strong>${escapeHtml(e.examId)}</strong></td>
+                  <td style="font-size:.78rem;">${escapeHtml(e.topic || '')}</td>
+                  <td style="text-align:center;">
+                    ${attempted
+                      ? '<span class="tracker-status done">✓ Done</span>'
+                      : '<span class="tracker-status pending">— New</span>'}
+                  </td>
+                  <td style="text-align:center;font-weight:bold;">${attempted ? t.attempts : 0}</td>
+                  <td style="text-align:right;font-weight:bold;color:${attempted ? 'var(--neon-green)' : 'var(--border)'};">
+                    ${attempted ? t.best.toFixed(1) + '%' : '—'}
+                  </td>
+                </tr>`;
+              }).join('')}
+            </tbody>
+          </table></div>
+        </div>`;
+      });
+    }
+
+    html += `</div>`;
+
+    /* ── RECENT ACTIVITY (last 15 combined) ── */
+    const combined = [];
+    results.forEach(r => {
+      combined.push({
+        timestamp: r.timestamp,
+        type: 'Main',
+        label: r.examIndex,
+        subject: r.examType,
+        score: r.totalScore.toFixed(2),
+        pct: null
+      });
+    });
+    ((practiceAttemptsData && practiceAttemptsData.attempts) || []).forEach(a => {
+      const pct = a.questions > 0 ? (a.correct / a.questions) * 100 : 0;
+      combined.push({
+        timestamp: a.timestamp,
+        type: 'Practice',
+        label: a.examId,
+        subject: (a.subject || '') + (a.topic ? ' · ' + a.topic : ''),
+        score: a.correct + '/' + a.questions,
+        pct: pct
+      });
+    });
+    combined.sort((a, b) => (b.timestamp || '').localeCompare(a.timestamp || ''));
+
+    if (combined.length) {
+      html += `<div class="card">
+        <strong style="color:var(--neon-cyan);font-size:1.05rem;">Recent Activity</strong>
+        <div class="table-wrap" style="margin-top:.8rem;"><table class="data-table">
+          <thead>
+            <tr>
+              <th>When</th>
+              <th>Type</th>
+              <th>Exam</th>
+              <th>Detail</th>
+              <th style="text-align:right;">Score</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${combined.slice(0, 15).map(row => {
+              const ts = row.timestamp ? new Date(row.timestamp) : null;
+              const dateStr = ts && !isNaN(ts.getTime())
+                ? ts.toLocaleString(undefined, { month:'short', day:'numeric', hour:'2-digit', minute:'2-digit' })
+                : '—';
+              return `<tr>
+                <td style="font-size:.76rem;opacity:.7;white-space:nowrap;">${escapeHtml(dateStr)}</td>
+                <td><span class="type-badge type-${row.type === 'Main' ? 'JUIBA' : 'BUP'}">${row.type}</span></td>
+                <td style="font-size:.82rem;"><strong>${escapeHtml(row.label)}</strong></td>
+                <td style="font-size:.76rem;opacity:.7;">${escapeHtml(row.subject || '')}</td>
+                <td style="text-align:right;font-weight:bold;">
+                  ${escapeHtml(row.score)}${row.pct != null ? ' (' + row.pct.toFixed(1) + '%)' : ''}
+                </td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table></div>
+      </div>`;
+    }
+
+    c.innerHTML = html;
+  } catch (err) {
+    c.innerHTML = `<div class="card"><p style="color:var(--neon-red);font-weight:bold;">Failed to load tracker: ${escapeHtml(err.message)}</p></div>`;
+  }
+}
+
 /* ═══════════════ ANSWER SHEET MODAL ═══════════════ */
 async function openAnswerSheet(attemptIdx) {
   const r = results[attemptIdx];
@@ -1463,9 +1758,7 @@ async function openAnswerSheet(attemptIdx) {
           <span class="q-subject">${escapeHtml(q.subject || '')}</span>
         </div>`;
 
-      if (q.scenario && q.scenario.trim()) {
-        html += `<div class="scenario-box">${q.scenario}</div>`;
-      }
+      if (q.scenario && q.scenario.trim()) html += `<div class="scenario-box">${q.scenario}</div>`;
       html += `<div class="review-q">${q.question}</div>`;
 
       ['A','B','C','D','E'].forEach(L => {
@@ -1500,6 +1793,7 @@ function closeAnswerSheet() {
 /* ═══════════════ PANELS ═══════════════ */
 function renderProfile() {
   const c = document.getElementById('profileContent'); if (!profile) return;
+  const sum = practiceAttemptsData && practiceAttemptsData.summary;
   c.innerHTML = `<div class="card"><div class="table-wrap"><table class="data-table">
     <tr><th>Name</th><td>${escapeHtml(profile.name)}</td></tr>
     <tr><th>Email</th><td style="word-break:break-all;">${escapeHtml(profile.email)}</td></tr>
@@ -1507,11 +1801,19 @@ function renderProfile() {
     <tr><th>BUP Score</th><td>${Number(profile.bupScore).toFixed(2)}</td></tr>
     <tr><th>JUIBA Score</th><td>${Number(profile.juibaScore).toFixed(2)}</td></tr>
   </table></div></div>
-  <div class="card"><strong style="color:var(--neon-cyan);">Attended Exams (${results.length})</strong>
+  <div class="card"><strong style="color:var(--neon-cyan);">Attended Main Exams (${results.length})</strong>
   ${results.length ? '<div class="table-wrap" style="margin-top:.8rem;"><table class="data-table"><tr><th>Exam</th><th>Total</th><th>Status</th></tr>' +
     results.map(r => `<tr><td>${escapeHtml(r.examIndex)}</td><td>${r.totalScore.toFixed(2)}</td><td>${escapeHtml(r.status)}</td></tr>`).join('') +
-    '</table></div>' : '<p style="margin-top:.8rem;opacity:.7;">No exams attempted yet.</p>'}
-  </div>`;
+    '</table></div>' : '<p style="margin-top:.8rem;opacity:.7;">No main exams attempted yet.</p>'}
+  </div>
+  ${sum && sum.totalAttempts > 0 ? `
+    <div class="card"><strong style="color:var(--neon-cyan);">Practice Stats</strong>
+      <div class="stat-grid" style="margin-top:.9rem;">
+        <div class="stat-item"><div class="label">ATTEMPTS</div><div class="value">${sum.totalAttempts}</div></div>
+        <div class="stat-item"><div class="label">CORRECT</div><div class="value" style="color:var(--neon-green);">${sum.totalCorrect}</div></div>
+        <div class="stat-item"><div class="label">ACCURACY</div><div class="value" style="color:var(--neon-green);">${sum.totalQuestions ? ((sum.totalCorrect / sum.totalQuestions) * 100).toFixed(1) : '0.0'}%</div></div>
+      </div>
+    </div>` : ''}`;
 }
 
 function renderAnalysis() {
@@ -1547,30 +1849,109 @@ function renderAnalysis() {
           <div style="font-size:.72rem;opacity:.7;margin-top:.15rem;">${escapeHtml(r.status)}</div>
         </div>
       </div>
-
       <div style="margin:.9rem 0;font-size:.86rem;line-height:1.7;background:var(--bg-card-alt);padding:.65rem .9rem;border-radius:7px;">
         ${formula}
       </div>
-
       <div style="display:flex;gap:1rem;flex-wrap:wrap;font-size:.85rem;margin-bottom:.9rem;">
         <span>Correct: <strong style="color:var(--neon-green);">${r.correct}</strong></span>
         <span>Wrong: <strong style="color:var(--neon-red);">${r.wrong}</strong></span>
         <span>Skipped: <strong>${r.skipped}</strong></span>
       </div>
-
       ${answerBtn}
     </div>`;
   }).join('');
 }
 
-function renderSubjectWise() {
+async function renderSubjectWise() {
   const c = document.getElementById('subjectWiseContent');
+
+  if (!practiceAttemptsData) {
+    try {
+      practiceAttemptsData = await apiPost({ action:'getAttempts', email:session.email, code:session.code }, 'practice');
+    } catch(_) { practiceAttemptsData = null; }
+  }
+
+  let html = '';
+
+  const sum = practiceAttemptsData && practiceAttemptsData.summary;
+  const attempts = (practiceAttemptsData && practiceAttemptsData.attempts) || [];
+
+  if (sum && sum.totalAttempts > 0) {
+    const accuracy = sum.totalQuestions ? ((sum.totalCorrect / sum.totalQuestions) * 100).toFixed(1) : '0.0';
+    html += `<div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem;gap:1rem;flex-wrap:wrap;">
+        <div>
+          <strong style="color:var(--neon-cyan);font-size:1.05rem;">Practice Attempts Summary</strong>
+          <div style="font-size:.72rem;opacity:.55;margin-top:.3rem;">${sum.totalAttempts} attempt${sum.totalAttempts === 1 ? '' : 's'} · ${sum.totalQuestions} questions total</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:.68rem;color:var(--neon-green);font-weight:bold;letter-spacing:.08em;">ACCURACY</div>
+          <div style="font-size:1.55rem;font-weight:bold;color:var(--neon-green);line-height:1.1;">${accuracy}%</div>
+        </div>
+      </div>
+      <div class="stat-grid" style="margin-top:1rem;">
+        <div class="stat-item"><div class="label">ATTEMPTS</div><div class="value">${sum.totalAttempts}</div></div>
+        <div class="stat-item"><div class="label">QUESTIONS</div><div class="value">${sum.totalQuestions}</div></div>
+        <div class="stat-item"><div class="label">CORRECT</div><div class="value" style="color:var(--neon-green);">${sum.totalCorrect}</div></div>
+        <div class="stat-item"><div class="label">WRONG</div><div class="value" style="color:var(--neon-red);">${sum.totalWrong}</div></div>
+        <div class="stat-item"><div class="label">SKIPPED</div><div class="value">${sum.totalSkipped}</div></div>
+        <div class="stat-item"><div class="label">ACCURACY</div><div class="value" style="color:var(--neon-green);">${accuracy}%</div></div>
+      </div>
+    </div>`;
+
+    if (attempts.length) {
+      html += `<div class="card">
+        <strong style="color:var(--neon-cyan);">Practice Attempt History</strong>
+        <div class="table-wrap" style="margin-top:.8rem;"><table class="data-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Exam</th>
+              <th>Subject</th>
+              <th style="text-align:center;">Correct</th>
+              <th style="text-align:center;">Wrong</th>
+              <th style="text-align:center;">Skip</th>
+              <th style="text-align:right;">Score %</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${attempts.slice().reverse().map(a => {
+              const pct = a.questions > 0 ? ((a.correct / a.questions) * 100) : 0;
+              const pctColor = pct >= 70 ? 'var(--neon-green)' : pct >= 50 ? 'var(--neon-yellow)' : 'var(--neon-red)';
+              const ts = a.timestamp ? new Date(a.timestamp) : null;
+              const dateStr = ts && !isNaN(ts.getTime())
+                ? ts.toLocaleDateString(undefined, { month:'short', day:'numeric' })
+                : '—';
+              return `<tr>
+                <td style="font-size:.78rem;opacity:.7;">${escapeHtml(dateStr)}</td>
+                <td style="font-size:.82rem;"><strong>${escapeHtml(a.examId || '—')}</strong></td>
+                <td style="font-size:.78rem;">${escapeHtml(a.subject || '')}${a.topic ? ' · ' + escapeHtml(a.topic) : ''}</td>
+                <td style="text-align:center;color:var(--neon-green);font-weight:bold;">${a.correct}</td>
+                <td style="text-align:center;color:var(--neon-red);font-weight:bold;">${a.wrong}</td>
+                <td style="text-align:center;opacity:.55;">${a.skipped}</td>
+                <td style="text-align:right;font-weight:bold;color:${pctColor};white-space:nowrap;">${pct.toFixed(1)}%</td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table></div>
+      </div>`;
+    }
+  }
+
   if (!results.length) {
-    c.innerHTML = '<div class="card"><p style="opacity:.7;text-align:center;">No results yet. Attempt an exam to see subject-wise analysis here.</p></div>';
+    if (!html) {
+      c.innerHTML = '<div class="card"><p style="opacity:.7;text-align:center;">No results yet. Attempt a main exam or practice exam to see analysis here.</p></div>';
+      return;
+    }
+    c.innerHTML = html;
     return;
   }
 
-  c.innerHTML = results.map(r => {
+  html += `<div class="card" style="background:rgba(59,124,191,.04);border-color:var(--neon-cyan);margin-top:1rem;">
+    <strong style="color:var(--neon-cyan);">Main Exam Results</strong>
+  </div>`;
+
+  html += results.map(r => {
     const sections   = r.sections   || {};
     const sectionMax = r.sectionMax || {};
     const order      = Object.keys(sections);
@@ -1592,9 +1973,7 @@ function renderSubjectWise() {
       const max = Number(sectionMax[subj]) || 0;
       const raw = Number(st.raw) || 0;
       const pct = max > 0 ? (raw / max) * 100 : 0;
-      const color = pct >= 70 ? 'var(--neon-green)'
-                  : pct >= 40 ? 'var(--neon-yellow)'
-                              : 'var(--neon-red)';
+      const color = pct >= 70 ? 'var(--neon-green)' : pct >= 40 ? 'var(--neon-yellow)' : 'var(--neon-red)';
       return `<tr>
         <td><strong>${escapeHtml(subj)}</strong></td>
         <td style="text-align:center;color:var(--neon-green);font-weight:bold;">${st.c || 0}</td>
@@ -1636,32 +2015,21 @@ function renderSubjectWise() {
           <div style="font-size:1.55rem;font-weight:bold;color:var(--neon-cyan);line-height:1.1;">${r.totalScore.toFixed(2)}</div>
         </div>
       </div>
-
       <div class="table-wrap"><table class="data-table">
-        <thead>
-          <tr>
-            <th>Subject</th>
-            <th style="text-align:center;width:64px;">Correct</th>
-            <th style="text-align:center;width:64px;">Wrong</th>
-            <th style="text-align:center;width:74px;">Skipped</th>
-            <th style="text-align:right;">Marks</th>
-          </tr>
-        </thead>
+        <thead><tr><th>Subject</th><th style="text-align:center;width:64px;">Correct</th><th style="text-align:center;width:64px;">Wrong</th><th style="text-align:center;width:74px;">Skipped</th><th style="text-align:right;">Marks</th></tr></thead>
         <tbody>${rows}</tbody>
         <tfoot>
           <tr style="background:var(--bg-card-alt);border-top:2px solid var(--border);">
             <td colspan="4" style="font-weight:bold;color:var(--neon-cyan);letter-spacing:.03em;">SUBJECT RAW TOTAL</td>
-            <td style="text-align:right;font-weight:bold;white-space:nowrap;">
-              <span style="color:var(--neon-cyan);">${Number(r.raw || 0).toFixed(2)}</span>
-              <span style="opacity:.55;font-size:.85em;">/ ${totalMax.toFixed(2)}</span>
-            </td>
+            <td style="text-align:right;font-weight:bold;white-space:nowrap;"><span style="color:var(--neon-cyan);">${Number(r.raw || 0).toFixed(2)}</span> <span style="opacity:.55;font-size:.85em;">/ ${totalMax.toFixed(2)}</span></td>
           </tr>
         </tfoot>
       </table></div>
-
       ${weightNote}
     </div>`;
   }).join('');
+
+  c.innerHTML = html;
 }
 
 function renderPractice() {
