@@ -44,7 +44,6 @@ button, a, .option, .pill { touch-action:manipulation; }
 .btn-sm { font-size:.85rem; padding:.55rem 1rem; min-height:40px; }
 .btn:disabled { opacity:.4; cursor:not-allowed; }
 
-/* ── LOGIN ── */
 #view-login {
   min-height:100vh; min-height:100dvh;
   display:flex; align-items:center; justify-content:center;
@@ -74,7 +73,6 @@ button, a, .option, .pill { touch-action:manipulation; }
 .field input:focus { border-color:var(--neon-cyan); box-shadow:0 0 0 3px rgba(59,124,191,.12); }
 #loginError { color:var(--neon-red); font-size:.85rem; font-weight:bold; text-align:center; margin-top:1rem; min-height:1.2rem; }
 
-/* ── DASHBOARD LAYOUT ── */
 .layout { display:flex; min-height:100vh; min-height:100dvh; }
 .sidebar {
   width:var(--sidebar-w); background:var(--bg-card);
@@ -104,7 +102,6 @@ button, a, .option, .pill { touch-action:manipulation; }
 .panel { animation:fadeIn .2s; }
 @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
 
-/* ── EXAM CARDS ── */
 .exam-card {
   display:flex; justify-content:space-between; align-items:center;
   gap:1rem; padding:1.25rem 1.5rem;
@@ -121,14 +118,12 @@ button, a, .option, .pill { touch-action:manipulation; }
 .type-JUIBA { background:rgba(106,76,147,.10); color:var(--neon-purple); border:1px solid var(--neon-purple); }
 .exam-card .countdown { font-size:.85rem; color:var(--neon-yellow); font-weight:bold; text-align:right; white-space:nowrap; }
 
-/* ── TABLES ── */
 .table-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; border-radius:10px; }
 .data-table { width:100%; border-collapse:collapse; background:var(--bg-card); border-radius:10px; overflow:hidden; font-size:.9rem; box-shadow:var(--shadow-sm); min-width:100%; }
 .data-table th { background:var(--bg-card-alt); color:var(--neon-cyan); text-align:left; padding:.8rem .9rem; font-weight:bold; font-size:.78rem; border-bottom:2px solid var(--border); letter-spacing:.05em; white-space:nowrap; }
 .data-table td { padding:.7rem .9rem; border-bottom:1px solid var(--border); }
 .data-table tr:last-child td { border-bottom:none; }
 
-/* ── EXAM VIEW ── */
 #view-exam { min-height:100vh; min-height:100dvh; }
 .exam-sticky {
   position:fixed; top:0; left:0; right:0; z-index:200;
@@ -169,7 +164,6 @@ button, a, .option, .pill { touch-action:manipulation; }
 .option.selected .option-letter { color:var(--neon-green); }
 .option-text { font-size:1rem; line-height:1.65; flex:1; word-break:break-word; }
 
-/* ── RESULT VIEW ── */
 #view-result { min-height:100vh; min-height:100dvh; padding-bottom:3rem; }
 .result-top { max-width:1000px; margin:0 auto; padding:1rem; }
 .result-logo-wrap { text-align:center; margin-bottom:.5rem; }
@@ -199,11 +193,9 @@ button, a, .option, .pill { touch-action:manipulation; }
 .review-opt.user-wrong { border-color:var(--neon-red); background:rgba(198,40,40,.06); }
 .review-opt.user-correct { border-color:var(--neon-green); background:rgba(46,125,50,.12); }
 
-/* ── MATHJAX ── */
 mjx-container { display:inline-block; vertical-align:middle; }
 mjx-container[jax="CHTML"][display="true"] { display:block; margin:.6em 0; text-align:center; }
 
-/* ═══════════════ LOADING OVERLAY + SNAKE ═══════════════ */
 .loading-overlay {
   position:fixed; inset:0;
   background:rgba(245,242,235,.96);
@@ -246,7 +238,6 @@ mjx-container[jax="CHTML"][display="true"] { display:block; margin:.6em 0; text-
   opacity:.85;
 }
 
-/* ═══════════════ ANSWER SHEET MODAL ═══════════════ */
 .modal {
   position:fixed; inset:0;
   background:rgba(0,0,0,.6);
@@ -295,7 +286,6 @@ mjx-container[jax="CHTML"][display="true"] { display:block; margin:.6em 0; text-
   flex:1;
 }
 
-/* ═══════════════ MOBILE ═══════════════ */
 @media (max-width:767px) {
   .layout { flex-direction:column; }
   .sidebar {
@@ -400,7 +390,6 @@ window.MathJax = {
 </head>
 <body>
 
-<!-- ═══════════ LOADING OVERLAY (SNAKE GAME) ═══════════ -->
 <div id="loadingOverlay" class="loading-overlay hidden">
   <div class="loading-card">
     <h2 id="loadingTitle">Loading…</h2>
@@ -409,7 +398,6 @@ window.MathJax = {
   </div>
 </div>
 
-<!-- ═══════════ ANSWER SHEET MODAL ═══════════ -->
 <div id="answerSheetModal" class="modal hidden">
   <div class="modal-content">
     <div class="modal-header">
@@ -420,7 +408,6 @@ window.MathJax = {
   </div>
 </div>
 
-<!-- ═══════════ LOGIN ═══════════ -->
 <div id="view-login">
   <div class="login-card">
     <img src="C.png" class="login-logo" alt="Plan C" onerror="this.style.display='none'">
@@ -433,7 +420,6 @@ window.MathJax = {
   </div>
 </div>
 
-<!-- ═══════════ DASHBOARD ═══════════ -->
 <div id="view-dashboard" class="hidden">
   <div class="layout">
     <aside class="sidebar">
@@ -443,6 +429,7 @@ window.MathJax = {
       </div>
       <nav>
         <button data-panel="main-exam" class="active">Main Exam</button>
+        <button data-panel="practice-exam">Practice Exam</button>
         <button data-panel="result-analysis">Result Analysis</button>
         <button data-panel="subject-wise">Subject-wise</button>
         <button data-panel="practice">Practice Resource</button>
@@ -453,6 +440,7 @@ window.MathJax = {
     </aside>
     <main class="main-content">
       <div id="panel-main-exam" class="panel"><h2>Main Exam</h2><div id="examList"></div></div>
+      <div id="panel-practice-exam" class="panel hidden"><h2>Practice Exam</h2><div id="practiceExamContent"></div></div>
       <div id="panel-result-analysis" class="panel hidden"><h2>Result Analysis</h2><div id="analysisContent"></div></div>
       <div id="panel-subject-wise" class="panel hidden"><h2>Subject-wise Marks Analysis</h2><div id="subjectWiseContent"></div></div>
       <div id="panel-practice" class="panel hidden"><h2>Practice Resource</h2><div id="practiceContent"></div></div>
@@ -462,7 +450,6 @@ window.MathJax = {
   </div>
 </div>
 
-<!-- ═══════════ EXAM ═══════════ -->
 <div id="view-exam" class="hidden">
   <div class="exam-sticky" id="examSticky">
     <div class="exam-header">
@@ -487,7 +474,6 @@ window.MathJax = {
   <div class="exam-content"><div id="questionsList"></div></div>
 </div>
 
-<!-- ═══════════ RESULT ═══════════ -->
 <div id="view-result" class="hidden">
   <div class="result-top">
     <div class="result-logo-wrap">
@@ -495,12 +481,12 @@ window.MathJax = {
     </div>
     <h1 class="result-title">RESULT</h1>
     <div class="result-score-card">
-      <div class="score-label">TOTAL SCORE (OUT OF 100)</div>
+      <div class="score-label" id="scoreLabel">TOTAL SCORE (OUT OF 100)</div>
       <div class="score-big" id="finalScore">0</div>
       <div class="result-status" id="finalStatus"></div>
       <div class="stat-grid">
-        <div class="stat-item"><div class="label">TEST SCORE</div><div class="value" id="rTestScore">0</div></div>
-        <div class="stat-item"><div class="label">PROFILE SCORE</div><div class="value" id="rProfileScore">0</div></div>
+        <div class="stat-item"><div class="label" id="rTestLabel">TEST SCORE</div><div class="value" id="rTestScore">0</div></div>
+        <div class="stat-item"><div class="label" id="rProfileLabel">PROFILE SCORE</div><div class="value" id="rProfileScore">0</div></div>
         <div class="stat-item"><div class="label">TAB SWITCHES</div><div class="value" id="rTabs">0</div></div>
         <div class="stat-item"><div class="label">CORRECT</div><div class="value" id="rCorrect">0</div></div>
         <div class="stat-item"><div class="label">WRONG</div><div class="value" id="rWrong">0</div></div>
@@ -529,8 +515,9 @@ let tabSwitches=0, timeLeft=45*60, timerInterval=null, examActive=false;
 let examStartTime=null, examEndTime=null, timeTakenSeconds=0;
 let DURATION_MIN=45, SECTION_RANGES={}, countdownInterval=null;
 let snakeInstance=null;
+let isPracticeMode=false, practiceMeta=null, practiceExams=[];
 
-/* ═══════════════ SNAKE GAME (auto-play) ═══════════════ */
+/* ═══════════════ SNAKE GAME ═══════════════ */
 function startSnake(canvasId) {
   const canvas = document.getElementById(canvasId);
   if (!canvas) return null;
@@ -552,9 +539,7 @@ function startSnake(canvasId) {
 
   function reset() {
     const midY = Math.floor(ROWS / 2);
-    snake = [
-      { x: 4, y: midY }, { x: 3, y: midY }, { x: 2, y: midY }
-    ];
+    snake = [{ x: 4, y: midY }, { x: 3, y: midY }, { x: 2, y: midY }];
     dir = { x: 1, y: 0 };
     score = 0;
     gameOver = false;
@@ -565,9 +550,7 @@ function startSnake(canvasId) {
   function step() {
     if (gameOver) { reset(); return; }
     const head = snake[0];
-    const dirs = [
-      { x: 1, y: 0 }, { x: -1, y: 0 }, { x: 0, y: 1 }, { x: 0, y: -1 }
-    ];
+    const dirs = [{ x: 1, y: 0 }, { x: -1, y: 0 }, { x: 0, y: 1 }, { x: 0, y: -1 }];
     const valid = dirs.filter(d => {
       if (d.x === -dir.x && d.y === -dir.y) return false;
       const nx = head.x + d.x, ny = head.y + d.y;
@@ -651,9 +634,7 @@ function startSnake(canvasId) {
   reset();
   loop();
 
-  return {
-    stop() { if (raf) cancelAnimationFrame(raf); }
-  };
+  return { stop() { if (raf) cancelAnimationFrame(raf); } };
 }
 
 /* ═══════════════ LOADING OVERLAY ═══════════════ */
@@ -794,6 +775,7 @@ document.querySelectorAll('.sidebar nav button').forEach(btn => {
     document.querySelectorAll('.panel').forEach(p => p.classList.add('hidden'));
     document.getElementById('panel-' + panel).classList.remove('hidden');
     if (panel === 'main-exam') startCountdowns(); else stopCountdowns();
+    if (panel === 'practice-exam') renderPracticeExam();
   };
 });
 
@@ -861,6 +843,191 @@ function updateCountdowns() {
 }
 function startCountdowns() { stopCountdowns(); countdownInterval = setInterval(updateCountdowns, 1000); }
 function stopCountdowns() { if (countdownInterval) { clearInterval(countdownInterval); countdownInterval=null; } }
+
+/* ═══════════════ PRACTICE EXAM FLOW ═══════════════ */
+async function renderPracticeExam() {
+  const c = document.getElementById('practiceExamContent');
+  c.innerHTML = '<div class="card" style="text-align:center;padding:2rem;color:var(--neon-cyan);">Loading practice exams…</div>';
+  try {
+    const [examData, attemptsData] = await Promise.all([
+      apiPost({ action:'getPracticeExams', email:session.email, code:session.code }),
+      apiPost({ action:'getAttempts', email:session.email, code:session.code })
+    ]);
+    practiceExams = examData.exams || [];
+    renderPracticeExamPanel(practiceExams, attemptsData);
+  } catch (err) {
+    c.innerHTML = `<div class="card"><p style="color:var(--neon-red);font-weight:bold;">Failed: ${escapeHtml(err.message)}</p></div>`;
+  }
+}
+
+function renderPracticeExamPanel(examsList, attemptsData) {
+  const c = document.getElementById('practiceExamContent');
+  let html = '';
+
+  const sum = attemptsData && attemptsData.summary;
+  if (sum && sum.totalAttempts > 0) {
+    html += `<div class="card">
+      <strong style="color:var(--neon-cyan);">Your Practice Stats</strong>
+      <div class="stat-grid" style="margin-top:.9rem;">
+        <div class="stat-item"><div class="label">ATTEMPTS</div><div class="value">${sum.totalAttempts}</div></div>
+        <div class="stat-item"><div class="label">QUESTIONS</div><div class="value">${sum.totalQuestions}</div></div>
+        <div class="stat-item"><div class="label">CORRECT</div><div class="value" style="color:var(--neon-green);">${sum.totalCorrect}</div></div>
+        <div class="stat-item"><div class="label">WRONG</div><div class="value" style="color:var(--neon-red);">${sum.totalWrong}</div></div>
+        <div class="stat-item"><div class="label">SKIPPED</div><div class="value">${sum.totalSkipped}</div></div>
+        <div class="stat-item"><div class="label">ACCURACY</div><div class="value">${sum.totalQuestions ? ((sum.totalCorrect / sum.totalQuestions) * 100).toFixed(0) : 0}%</div></div>
+      </div>
+    </div>`;
+  }
+
+  if (!examsList.length) {
+    html += '<div class="card"><p style="opacity:.7;text-align:center;">No practice exams available.</p></div>';
+    c.innerHTML = html;
+    return;
+  }
+
+  const groups = {};
+  examsList.forEach(e => {
+    const s = e.subject || 'Other';
+    if (!groups[s]) groups[s] = [];
+    groups[s].push(e);
+  });
+
+  Object.keys(groups).sort().forEach(subj => {
+    const list = groups[subj];
+    html += `<div class="card">
+      <h3 style="color:var(--neon-cyan);font-size:1rem;margin-bottom:.9rem;letter-spacing:.03em;">${escapeHtml(subj)} <span style="opacity:.55;font-weight:normal;">(${list.length})</span></h3>`;
+    list.forEach(e => {
+      html += `<div class="exam-card" style="padding:.9rem 1.1rem;">
+        <div class="info">
+          <div class="name" style="font-size:.95rem;">${escapeHtml(e.topic || e.index)}</div>
+          <div class="meta">${e.questions} Q · ${e.duration} min</div>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="startPracticeExam('${escapeHtml(e.index)}')">Start</button>
+      </div>`;
+    });
+    html += `</div>`;
+  });
+
+  c.innerHTML = html;
+}
+
+async function startPracticeExam(examIndex) {
+  showLoadingOverlay('Loading Practice…', 'Fetching questions');
+  try {
+    const data = await apiPost({
+      action: 'getPracticeQuestions',
+      email: session.email,
+      code: session.code,
+      examIndex: examIndex
+    });
+    hideLoadingOverlay();
+    if (!data.questions || !data.questions.length) {
+      alert('No questions found for this practice exam.');
+      return;
+    }
+    enterPracticeMode(data.meta, data.questions);
+  } catch (err) {
+    hideLoadingOverlay();
+    alert('Failed to load practice exam: ' + err.message);
+  }
+}
+
+function enterPracticeMode(meta, questions) {
+  isPracticeMode = true;
+  practiceMeta = meta;
+
+  EXAM_META = {
+    index: meta.index,
+    type: 'PRACTICE',
+    durationMinutes: meta.duration,
+    sections: {}
+  };
+  QUESTIONS = questions;
+  DURATION_MIN = Number(meta.duration) || 1;
+  answers = new Array(QUESTIONS.length).fill(null);
+  tabSwitches = 0;
+  timeLeft = DURATION_MIN * 60;
+  examStartTime = Date.now();
+  examEndTime = null;
+  timeTakenSeconds = 0;
+
+  SECTION_RANGES = {};
+  QUESTIONS.forEach((q, i) => {
+    const subj = q.topic || q.subject || 'Questions';
+    if (!SECTION_RANGES[subj]) SECTION_RANGES[subj] = { start:i, end:i };
+    else SECTION_RANGES[subj].end = i;
+  });
+
+  document.getElementById('timerDisplay').textContent = String(DURATION_MIN).padStart(2,'0') + ':00';
+  document.getElementById('tabCount').textContent = '0';
+  showView('view-exam');
+  examActive = true;
+  buildSectionPills();
+  renderAllQuestions();
+  updateProgress();
+  startTimer();
+  updateHeaderHeight();
+  setTimeout(updateHeaderHeight, 300);
+  window.addEventListener('beforeunload', beforeUnloadHandler);
+}
+
+async function doSubmitPractice(auto) {
+  const questionsWithKey = QUESTIONS.map(q => ({
+    index: q.index, subject: q.subject, ansKey: q.ansKey
+  }));
+  const payload = {
+    action: 'submitPractice',
+    email: session.email,
+    code: session.code,
+    examIndex: EXAM_META.index,
+    subject: practiceMeta.subject || '',
+    topic:   practiceMeta.topic || '',
+    questions: questionsWithKey,
+    answers: answers,
+    timeTaken: timeTakenSeconds
+  };
+  showLoadingOverlay('Submitting Practice…', 'Saving your score');
+  try {
+    const data = await apiPost(payload);
+    hideLoadingOverlay();
+    showPracticeResult(data.result, auto);
+  } catch (err) {
+    hideLoadingOverlay();
+    alert('Submit failed: ' + err.message);
+  }
+}
+
+function showPracticeResult(result, auto) {
+  showView('view-result');
+
+  const pct = result.questionCount > 0 ? (result.total / result.questionCount) * 100 : 0;
+
+  document.getElementById('scoreLabel').textContent = 'CORRECT ANSWERS';
+  const s = document.getElementById('finalScore');
+  s.textContent = result.total + ' / ' + result.questionCount;
+  s.style.fontSize = 'clamp(2rem, 7vw, 3.5rem)';
+  s.className = 'score-big ' + (pct >= 70 ? 'pass' : pct >= 50 ? 'mid' : 'fail');
+
+  const color = pct >= 70 ? 'var(--neon-green)' : pct >= 50 ? 'var(--neon-yellow)' : 'var(--neon-red)';
+  document.getElementById('finalStatus').innerHTML =
+    `<span style="color:${color};">${pct.toFixed(1)}% correct${auto ? ' (auto-submitted)' : ''}</span>`;
+
+  document.getElementById('rTestLabel').textContent = 'QUESTIONS';
+  document.getElementById('rTestScore').textContent = result.questionCount;
+  document.getElementById('rProfileLabel').textContent = 'TIME TAKEN';
+  document.getElementById('rProfileScore').textContent = formatDuration(result.timeTaken);
+
+  document.getElementById('rCorrect').textContent = result.correct;
+  document.getElementById('rWrong').textContent = result.wrong;
+  document.getElementById('rSkipped').textContent = result.skipped;
+  document.getElementById('rTabs').textContent = tabSwitches;
+
+  document.getElementById('sectionBreakdown').innerHTML = '';
+
+  buildReview();
+
+  isPracticeMode = false;
+}
 
 /* ═══════════════ EXAM FLOW ═══════════════ */
 window.EXAM_REGISTRY = window.EXAM_REGISTRY || {};
@@ -944,10 +1111,10 @@ function renderAllQuestions() {
     const qt = document.createElement('div'); qt.className = 'question-text';
     qt.innerHTML = q.question;
     block.appendChild(qt);
-    ['A','B','C','D'].forEach(L => {
+    ['A','B','C','D','E'].forEach(L => {
       if (!q[L]) return;
       const opt = document.createElement('div'); opt.className = 'option'; opt.dataset.letter = L;
-      opt.innerHTML = `<span class="option-letter">${L}</span><span class="option-text">${escapeHtml(q[L])}</span>`;
+      opt.innerHTML = `<span class="option-letter">${L}</span><span class="option-text">${q[L]}</span>`;
       opt.onclick = () => selectOption(idx, L);
       block.appendChild(opt);
     });
@@ -994,6 +1161,10 @@ async function doSubmit(auto) {
   }
   window.removeEventListener('beforeunload', beforeUnloadHandler);
 
+  if (isPracticeMode) {
+    return doSubmitPractice(auto);
+  }
+
   const trimmedQuestions = QUESTIONS.map(q => ({ index: q.index, subject: q.subject, ansKey: q.ansKey }));
   const payload = {
     action:'submit', email:profile.email, code:session.code,
@@ -1016,6 +1187,12 @@ async function doSubmit(auto) {
 }
 function showResult(result, auto) {
   showView('view-result');
+
+  document.getElementById('scoreLabel').textContent = 'TOTAL SCORE (OUT OF 100)';
+  document.getElementById('finalScore').style.fontSize = '';
+  document.getElementById('rTestLabel').textContent = 'TEST SCORE';
+  document.getElementById('rProfileLabel').textContent = 'PROFILE SCORE';
+
   const total = result.totalScore;
   const s = document.getElementById('finalScore');
   s.textContent = total.toFixed(2);
@@ -1041,6 +1218,11 @@ function showResult(result, auto) {
   secDiv.innerHTML = html;
   typesetMath(secDiv);
 
+  buildReview();
+  refreshResults();
+}
+
+function buildReview() {
   const rc = document.getElementById('reviewList'); rc.innerHTML = '';
   QUESTIONS.forEach((q, idx) => {
     const userAns = answers[idx];
@@ -1050,28 +1232,34 @@ function showResult(result, auto) {
     const label = status === 'correct' ? '✓' : status === 'wrong' ? '✗' : '—';
     block.innerHTML = `<div class="q-head"><span class="q-badge">Q ${idx + 1} ${label}</span><span class="q-subject">${escapeHtml(q.subject || '')}</span></div>`;
     const qt = document.createElement('div'); qt.className = 'review-q'; qt.innerHTML = q.question; block.appendChild(qt);
-    ['A','B','C','D'].forEach(L => {
+    ['A','B','C','D','E'].forEach(L => {
       if (!q[L]) return;
       let cls = 'review-opt';
       if (L === correctAns && L === userAns) cls += ' user-correct correct-opt';
       else if (L === correctAns) cls += ' correct-opt';
       else if (L === userAns) cls += ' user-wrong';
       const o = document.createElement('div'); o.className = cls;
-      o.innerHTML = `<span class="option-letter">${L}</span><span class="option-text">${escapeHtml(q[L])}</span>`;
+      o.innerHTML = `<span class="option-letter">${L}</span><span class="option-text">${q[L]}</span>`;
       block.appendChild(o);
     });
     rc.appendChild(block);
   });
   typesetMath(rc);
-  refreshResults();
 }
+
 async function refreshResults() {
   try {
     const data = await apiPost({ action:'login', email:session.email, code:session.code });
     results = data.results || [];
   } catch(_) {}
 }
-function backToDashboard() { examActive=false; examStartTime=null; showDashboard(); }
+function backToDashboard() {
+  examActive = false;
+  examStartTime = null;
+  isPracticeMode = false;
+  practiceMeta = null;
+  showDashboard();
+}
 
 /* ═══════════════ ANSWER SHEET MODAL ═══════════════ */
 async function openAnswerSheet(attemptIdx) {
@@ -1117,7 +1305,7 @@ async function openAnswerSheet(attemptIdx) {
         </div>
         <div class="review-q">${q.question}</div>`;
 
-      ['A','B','C','D'].forEach(L => {
+      ['A','B','C','D','E'].forEach(L => {
         if (!q[L]) return;
         let cls = 'review-opt';
         if (L === correctAns && L === userAns) cls += ' user-correct correct-opt';
@@ -1125,7 +1313,7 @@ async function openAnswerSheet(attemptIdx) {
         else if (L === userAns) cls += ' user-wrong';
         html += `<div class="${cls}">
           <span class="option-letter">${L}</span>
-          <span class="option-text">${escapeHtml(q[L])}</span>
+          <span class="option-text">${q[L]}</span>
         </div>`;
       });
 
@@ -1344,7 +1532,6 @@ document.addEventListener('DOMContentLoaded', () => { if (!tryAutoLogin()) showV
 document.getElementById('loginCode').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
 document.getElementById('loginEmail').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('loginCode').focus(); });
 
-/* Close modal on backdrop click */
 document.getElementById('answerSheetModal').addEventListener('click', (e) => {
   if (e.target.id === 'answerSheetModal') closeAnswerSheet();
 });
