@@ -338,7 +338,6 @@ mjx-container[jax="CHTML"][display="true"] { display:block; margin:.6em 0; text-
 }
 .explanation-box strong { color:var(--neon-cyan); }
 
-/* ── TRACKER PROGRESS BAR ── */
 .tracker-progress {
   height:10px; background:var(--border); border-radius:5px; overflow:hidden; margin-top:.5rem;
 }
@@ -357,7 +356,6 @@ mjx-container[jax="CHTML"][display="true"] { display:block; margin:.6em 0; text-
   background:rgba(239,108,0,.08); color:var(--neon-yellow); border:1px solid var(--neon-yellow);
 }
 
-/* ── VOCABJAM ── */
 .vocabjam-frame-wrap {
   background:var(--bg-card); border:1px solid var(--border); border-radius:12px;
   overflow:hidden; box-shadow:var(--shadow-sm); height:70vh; min-height:420px;
@@ -586,9 +584,13 @@ window.MathJax = {
 </div>
 
 <script>
-/* ═══════════════ CONFIG ═══════════════ */
+/* ═══════════════ CONFIG (with automatic fallback) ═══════════════ */
 const API_URL = 'https://script.google.com/macros/s/AKfycbyyFwul9Kt93MKoPZheDkCGkUvUnoab47UV4glj-SJBfgXDqthcF-uMJ85ZbPAVLoRc6Q/exec';
 const PRACTICE_API_URL = 'https://script.google.com/macros/s/AKfycbx6eYmgfgPJT9fZJlFWzC_0KiV62WtwW_cJMKtzCd2GVJBTyw1qtBCs_RIIrWnWyddddA/exec';
+
+const API_FALLBACKS = [API_URL, PRACTICE_API_URL];
+const PRACTICE_FALLBACKS = [PRACTICE_API_URL, API_URL];
+
 const SESSION_KEY = 'planC_session_v1';
 const VOCABJAM_FALLBACK_URL = 'https://plan-c-early-code.onrender.com/vocabjam';
 
@@ -627,8 +629,8 @@ function startFlappy(canvasId) {
 
   let pipes = [];
   let score = 0;
-  let frame = 0;      // resets each round (hint timing)
-  let tick = 0;       // never resets (cloud scroll)
+  let frame = 0;
+  let tick = 0;
   let groundOffset = 0;
   let over = false;
   let overFrames = 0;
@@ -718,14 +720,12 @@ function startFlappy(canvasId) {
   }
 
   function draw() {
-    // Sky
     const sky = ctx.createLinearGradient(0, 0, 0, SKY_H);
     sky.addColorStop(0, '#dff1fb');
     sky.addColorStop(1, '#f7f4ec');
     ctx.fillStyle = sky;
     ctx.fillRect(0, 0, W, SKY_H);
 
-    // Clouds
     ctx.fillStyle = 'rgba(255,255,255,0.9)';
     const span = W + 140;
     for (let i = 0; i < 3; i++) {
@@ -738,7 +738,6 @@ function startFlappy(canvasId) {
       ctx.fill();
     }
 
-    // Pipes
     for (let i = 0; i < pipes.length; i++) {
       const p = pipes[i];
       const bottomY = p.gapY + PIPE_GAP;
@@ -753,7 +752,6 @@ function startFlappy(canvasId) {
       ctx.fillRect(p.x + 6, bottomY, 6, SKY_H - bottomY);
     }
 
-    // Ground
     ctx.fillStyle = '#e6e1d4';
     ctx.fillRect(0, SKY_H, W, GROUND_H);
     ctx.fillStyle = '#2e7d32';
@@ -763,7 +761,6 @@ function startFlappy(canvasId) {
       ctx.fillRect(x, SKY_H + 12, 12, 5);
     }
 
-    // Bird
     ctx.save();
     ctx.translate(bird.x, bird.y);
     ctx.rotate(bird.rot);
@@ -798,14 +795,12 @@ function startFlappy(canvasId) {
 
     ctx.restore();
 
-    // Score
     ctx.fillStyle = '#3b7cbf';
     ctx.font = 'bold 18px Arial, sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'top';
     ctx.fillText(String(score), W / 2, 12);
 
-    // Overlays
     if (over) {
       ctx.fillStyle = 'rgba(245,242,235,0.78)';
       ctx.fillRect(0, 0, W, SKY_H);
@@ -903,26 +898,74 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden) { tabSwitches++; const el=document.getElementById('tabCount'); if (el) el.textContent=tabSwitches; }
 });
 
-/* ═══════════════ API ═══════════════ */
+/* ═══════════════ API WITH AUTOMATIC FALLBACK ═══════════════ */
 async function apiPost(payload, target) {
-  const url = (target === 'practice') ? PRACTICE_API_URL : API_URL;
-  const res  = await fetch(url, { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body:JSON.stringify(payload), redirect:'follow' });
-  const text = await res.text();
-  if (text.trim().startsWith('<')) throw new Error('Backend returned HTML. Redeploy Apps Script.');
-  let data; try { data=JSON.parse(text); } catch(_) { throw new Error('Invalid JSON: ' + text.slice(0,80)); }
-  if (!data.success) throw new Error(data.error || 'API error');
-  return data;
+  const urls = (target === 'practice') ? PRACTICE_FALLBACKS : API_FALLBACKS;
+  let lastErr = null;
+
+  for (const url of urls) {
+    try {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload),
+        redirect: 'follow'
+      });
+      const text = await res.text();
+
+      if (!text || text.trim().startsWith('<')) {
+        throw new Error('Backend returned HTML. Redeploy Apps Script.');
+      }
+
+      let data;
+      try { data = JSON.parse(text); }
+      catch(_) { throw new Error('Invalid JSON: ' + text.slice(0, 80)); }
+
+      if (!data.success) throw new Error(data.error || 'API error');
+      return data;
+    } catch (err) {
+      lastErr = err;
+      const msg = String(err && err.message ? err.message : err);
+      if (msg.includes('Failed to fetch') || (err && err.name === 'TypeError') || msg.includes('Backend returned HTML')) {
+        continue; /* retry next URL */
+      }
+      throw err;
+    }
+  }
+
+  throw new Error((lastErr && lastErr.message) ? lastErr.message : 'Failed to fetch');
 }
+
 async function apiGet(action, params, target) {
-  const url = (target === 'practice') ? PRACTICE_API_URL : API_URL;
-  const qs = Object.entries(params||{}).map(([k,v]) => k + '=' + encodeURIComponent(v)).join('&');
-  const fullUrl = url + '?action=' + encodeURIComponent(action) + (qs ? '&' + qs : '') + '&_=' + Date.now();
-  const res = await fetch(fullUrl, { method:'GET', redirect:'follow' });
-  const text = await res.text();
-  if (text.trim().startsWith('<')) throw new Error('Backend returned HTML.');
-  let data; try { data=JSON.parse(text); } catch(_) { throw new Error('Invalid JSON: ' + text.slice(0,80)); }
-  if (!data.success) throw new Error(data.error || 'API error');
-  return data;
+  const urls = (target === 'practice') ? PRACTICE_FALLBACKS : API_FALLBACKS;
+  const qs = Object.entries(params || {}).map(([k, v]) => k + '=' + encodeURIComponent(v)).join('&');
+  let lastErr = null;
+
+  for (const base of urls) {
+    try {
+      const fullUrl = base + '?action=' + encodeURIComponent(action) + (qs ? '&' + qs : '') + '&_=' + Date.now();
+      const res = await fetch(fullUrl, { method: 'GET', redirect: 'follow' });
+      const text = await res.text();
+
+      if (!text || text.trim().startsWith('<')) throw new Error('Backend returned HTML.');
+
+      let data;
+      try { data = JSON.parse(text); }
+      catch(_) { throw new Error('Invalid JSON: ' + text.slice(0, 80)); }
+
+      if (!data.success) throw new Error(data.error || 'API error');
+      return data;
+    } catch (err) {
+      lastErr = err;
+      const msg = String(err && err.message ? err.message : err);
+      if (msg.includes('Failed to fetch') || (err && err.name === 'TypeError') || msg.includes('Backend returned HTML')) {
+        continue; /* retry next URL */
+      }
+      throw err;
+    }
+  }
+
+  throw new Error((lastErr && lastErr.message) ? lastErr.message : 'Failed to fetch');
 }
 
 /* ═══════════════ HELPERS ═══════════════ */
@@ -1177,7 +1220,6 @@ function onSubjectFilter(s) {
   renderPracticeExamList();
 }
 
-/* ── Practice Exam list with attempt status (mirrors Tracker) ── */
 function renderPracticeExamList() {
   const box = document.getElementById('practiceExamList');
   if (!box) return;
@@ -1187,7 +1229,6 @@ function renderPracticeExamList() {
     return;
   }
 
-  // Attempt data per examId (same logic as the Tracker panel)
   const tracker = computePracticeTracker();
 
   const needle = practiceSearch.trim().toLowerCase();
@@ -1382,7 +1423,6 @@ async function doSubmitPractice(auto) {
 async function refreshPracticeAttempts() {
   try {
     practiceAttemptsData = await apiPost({ action:'getAttempts', email:session.email, code:session.code }, 'practice');
-    // Keep the Practice Exam panel in sync with the Tracker
     if (document.getElementById('practiceExamList')) renderPracticeExamList();
     if (document.getElementById('practiceStatsCard')) renderPracticeStats();
   } catch(_) {}
@@ -1430,6 +1470,7 @@ function loadExamFile(slug) {
     document.head.appendChild(s);
   });
 }
+
 async function startExam(slug) {
   const ex = exams.find(e => e.slug === slug);
   if (!ex) { alert('Exam not found.'); return; }
@@ -1548,6 +1589,7 @@ function confirmSubmit() {
     examActive = false; clearInterval(timerInterval); doSubmit(false);
   }
 }
+
 async function doSubmit(auto) {
   examEndTime = Date.now();
   if (examStartTime) {
@@ -1660,6 +1702,7 @@ async function refreshResults() {
     results = data.results || [];
   } catch(_) {}
 }
+
 function backToDashboard() {
   examActive = false;
   examStartTime = null;
@@ -1700,7 +1743,6 @@ async function renderTracker() {
   c.innerHTML = '<div class="card" style="text-align:center;padding:2rem;color:var(--neon-cyan);">Loading tracker…</div>';
 
   try {
-    /* Refresh data */
     await refreshResults();
     if (!practiceExams.length) {
       try {
@@ -1724,7 +1766,6 @@ async function renderTracker() {
 
     let html = '';
 
-    /* ── OVERVIEW CARDS ── */
     html += `<div class="card" style="background:rgba(59,124,191,.04);border-color:var(--neon-cyan);">
       <strong style="color:var(--neon-cyan);font-size:1.05rem;">Overall Progress</strong>
       <div class="stat-grid" style="margin-top:1rem;">
@@ -1737,7 +1778,6 @@ async function renderTracker() {
       </div>
     </div>`;
 
-    /* ── MAIN EXAM TRACKER ── */
     html += `<div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:.5rem;">
         <strong style="color:var(--neon-cyan);font-size:1.05rem;">Main Exam Progress</strong>
@@ -1792,7 +1832,6 @@ async function renderTracker() {
 
     html += `</div>`;
 
-    /* ── PRACTICE EXAM TRACKER ── */
     html += `<div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:.5rem;">
         <strong style="color:var(--neon-cyan);font-size:1.05rem;">Practice Exam Progress</strong>
@@ -1807,7 +1846,6 @@ async function renderTracker() {
     if (!practiceExams.length) {
       html += '<p style="opacity:.7;margin-top:1rem;font-size:.88rem;">No practice exams loaded.</p>';
     } else {
-      /* Group by subject */
       const bySubject = {};
       practiceExams.forEach(e => {
         const s = e.subject || 'Other';
@@ -1863,7 +1901,6 @@ async function renderTracker() {
 
     html += `</div>`;
 
-    /* ── RECENT ACTIVITY (last 15 combined) ── */
     const combined = [];
     results.forEach(r => {
       combined.push({
@@ -2245,68 +2282,41 @@ async function renderSubjectWise() {
   c.innerHTML = html;
 }
 
-/* ═══════════════ PRACTICE RESOURCE ═══════════════ */
 function renderPractice() {
   const c = document.getElementById('practiceContent');
   c.innerHTML = '<div class="card" style="text-align:center;padding:2rem;color:var(--neon-cyan);">Loading…</div>';
   apiGet('resources').then(data => {
     const res = data.resources || [];
-    if (!res.length) {
-      c.innerHTML = '<div class="card"><p style="opacity:.7;text-align:center;">No resources yet. Add rows to the Resources sheet.</p></div>';
-      return;
-    }
-    c.innerHTML = res.map(r => {
-      const title = r.Title || r['Title'] || r.title || '';
-      const cat   = r.Category || r['Category'] || r.category || '';
-      const note  = r.Note || r['Note'] || r.note || '';
-      const link  = r.Link || r['Link'] || r.link || r.URL || r.url || '';
-
-      const linkBtn = link
-        ? `<a class="btn btn-sm" href="${escapeHtml(link)}" target="_blank" rel="noopener">Open</a>`
-        : '';
-
-      return `<div class="exam-card">
-        <div class="info">
-          <div class="name">${escapeHtml(title)}</div>
-          <div class="meta">${escapeHtml(cat)}${note ? ' · ' + escapeHtml(note) : ''}</div>
-        </div>
-        ${linkBtn}
-      </div>`;
-    }).join('');
-  }).catch(err => {
-    c.innerHTML = `<div class="card"><p style="color:var(--neon-red);font-weight:bold;">Failed to load resources: ${escapeHtml(err.message)}</p></div>`;
-  });
+    if (!res.length) { c.innerHTML = '<div class="card"><p style="opacity:.7;text-align:center;">No resources yet. Add rows to the Resources sheet.</p></div>'; return; }
+    c.innerHTML = res.map(r => `<div class="exam-card">
+      <div class="info">
+        <div class="name">${escapeHtml(r.Title || r['Title'] || '')}</div>
+        <div class="meta">${escapeHtml(r.Category || r['Category'] || '')} ${r.Note || r['Note'] ? '· ' + escapeHtml(r.Note || r['Note']) : ''}</div>
+      </div>
+      <a href="${escapeHtml(r.URL || r['URL'] || '#')}" target="_blank" rel="noopener" class="btn btn-sm" style="text-decoration:none;">Open</a>
+    </div>`).join('');
+  }).catch(() => { c.innerHTML = '<div class="card"><p style="color:var(--neon-red);">Could not load resources.</p></div>'; });
 }
 
-/* ═══════════════ VOCABJAM ═══════════════ */
 function renderVocabJam() {
   const c = document.getElementById('vocabjamContent');
-  const url = VOCABJAM_FALLBACK_URL;
-
-  c.innerHTML = `<div class="card" style="background:rgba(106,76,147,.05);border-color:var(--neon-purple);">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap;">
-        <div>
-          <strong style="color:var(--neon-purple);font-size:1.05rem;">VocabJam</strong>
-          <div style="font-size:.78rem;opacity:.7;margin-top:.25rem;">Vocabulary practice — opens embedded below.</div>
-        </div>
-        <a class="btn btn-sm" href="${escapeHtml(url)}" target="_blank" rel="noopener">Open in New Tab</a>
-      </div>
-    </div>
-    <div class="vocabjam-frame-wrap">
-      <iframe src="${escapeHtml(url)}" title="VocabJam" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-    </div>`;
+  const url = config.VOCABJAM_URL || config.vocabjam_url || VOCABJAM_FALLBACK_URL;
+  c.innerHTML = `<div class="card" style="text-align:center;padding:1.5rem;">
+    <p style="margin-bottom:1.2rem;line-height:1.6;">Practice vocabulary with VocabJam — the C Unit's interactive word trainer.</p>
+    <a href="${escapeHtml(url)}" target="_blank" rel="noopener" class="btn btn-primary" style="display:inline-block;text-decoration:none;margin-bottom:1rem;">Open VocabJam in New Tab</a>
+  </div>
+  <div class="vocabjam-frame-wrap">
+    <iframe src="${escapeHtml(url)}" title="VocabJam" loading="lazy"></iframe>
+  </div>`;
 }
 
 /* ═══════════════ BOOT ═══════════════ */
-document.addEventListener('DOMContentLoaded', () => {
-  const emailEl = document.getElementById('loginEmail');
-  const codeEl  = document.getElementById('loginCode');
-  if (emailEl) emailEl.addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
-  if (codeEl)  codeEl.addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+document.addEventListener('DOMContentLoaded', () => { if (!tryAutoLogin()) showView('view-login'); });
+document.getElementById('loginCode').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+document.getElementById('loginEmail').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('loginCode').focus(); });
 
-  if (!tryAutoLogin()) {
-    showView('view-login');
-  }
+document.getElementById('answerSheetModal').addEventListener('click', (e) => {
+  if (e.target.id === 'answerSheetModal') closeAnswerSheet();
 });
 </script>
 </body>
