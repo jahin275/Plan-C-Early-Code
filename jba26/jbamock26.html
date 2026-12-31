@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f5f2eb">
 <title>Plan C — Portal</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
@@ -18,77 +19,155 @@
   --shadow-lg:0 8px 24px rgba(0,0,0,.12);
 }
 * { margin:0; padding:0; box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
 html, body {
   font-family: var(--main-font), Arial, sans-serif;
   background: var(--bg-dark); color: var(--text); min-height:100vh;
   -webkit-tap-highlight-color:transparent;
+  overscroll-behavior-y:contain;
 }
+body { padding-bottom: env(safe-area-inset-bottom); }
 .hidden { display:none !important; }
+button, a, .option, .pill { touch-action:manipulation; }
 .card { background:var(--bg-card); border:1px solid var(--border); border-radius:10px; padding:1.5rem; margin-bottom:1rem; box-shadow:var(--shadow-sm); }
-.btn { font-family:inherit; font-size:1rem; padding:.85rem 1.5rem; border:2px solid var(--neon-cyan); background:transparent; color:var(--neon-cyan); border-radius:8px; cursor:pointer; font-weight:bold; transition:all .2s; letter-spacing:.03em; }
+.btn {
+  font-family:inherit; font-size:1rem; padding:.85rem 1.5rem;
+  border:2px solid var(--neon-cyan); background:transparent; color:var(--neon-cyan);
+  border-radius:8px; cursor:pointer; font-weight:bold; transition:all .2s;
+  letter-spacing:.03em; min-height:48px;
+}
 .btn:hover, .btn:active { background:var(--neon-cyan); color:#fff; box-shadow:var(--shadow-md); }
 .btn-primary { border-color:var(--neon-green); color:var(--neon-green); }
 .btn-primary:hover, .btn-primary:active { background:var(--neon-green); color:#fff; }
 .btn-danger { border-color:var(--neon-pink); color:var(--neon-pink); }
 .btn-danger:hover, .btn-danger:active { background:var(--neon-pink); color:#fff; }
-.btn-sm { font-size:.85rem; padding:.55rem 1rem; }
+.btn-sm { font-size:.85rem; padding:.55rem 1rem; min-height:40px; }
 .btn:disabled { opacity:.4; cursor:not-allowed; }
 
 /* ── LOGIN ── */
-#view-login { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:1rem; background:linear-gradient(180deg, var(--bg-dark) 0%, #ece8df 100%); }
-.login-card { max-width:440px; width:100%; background:var(--bg-card); border:1px solid var(--border); border-radius:16px; padding:2.5rem 2rem; box-shadow:var(--shadow-lg); }
-.login-logo { width:90px; height:90px; object-fit:contain; display:block; margin:0 auto 1.25rem; filter:drop-shadow(0 6px 14px rgba(0,0,0,.14)); }
+#view-login {
+  min-height:100vh; min-height:100dvh;
+  display:flex; align-items:center; justify-content:center;
+  padding:1rem;
+  background:linear-gradient(180deg, var(--bg-dark) 0%, #ece8df 100%);
+}
+.login-card {
+  max-width:440px; width:100%; background:var(--bg-card);
+  border:1px solid var(--border); border-radius:16px; padding:2.5rem 2rem;
+  box-shadow:var(--shadow-lg);
+}
+.login-logo {
+  width:90px; height:90px; object-fit:contain;
+  display:block; margin:0 auto 1.25rem;
+  filter:drop-shadow(0 6px 14px rgba(0,0,0,.14));
+}
 .login-card h1 { text-align:center; color:var(--neon-cyan); font-size:1.9rem; margin-bottom:.4rem; letter-spacing:.1em; font-weight:bold; }
 .login-card .sub { text-align:center; color:var(--neon-yellow); font-size:.8rem; margin-bottom:2rem; font-weight:bold; letter-spacing:.15em; }
 .field { margin-bottom:1.1rem; }
 .field label { display:block; font-size:.82rem; color:var(--neon-cyan); margin-bottom:.45rem; font-weight:bold; letter-spacing:.05em; }
-.field input { width:100%; padding:.9rem 1rem; background:var(--bg-card-alt); border:1px solid var(--border); border-radius:8px; font-size:1rem; outline:none; transition:border-color .2s, box-shadow .2s; font-family:inherit; }
+.field input {
+  width:100%; padding:.95rem 1rem;
+  background:var(--bg-card-alt); border:1px solid var(--border);
+  border-radius:8px;
+  font-size:16px; /* prevents iOS zoom on focus */
+  outline:none; transition:border-color .2s, box-shadow .2s;
+  font-family:inherit;
+}
 .field input:focus { border-color:var(--neon-cyan); box-shadow:0 0 0 3px rgba(59,124,191,.12); }
 #loginError { color:var(--neon-red); font-size:.85rem; font-weight:bold; text-align:center; margin-top:1rem; min-height:1.2rem; }
 
 /* ── DASHBOARD LAYOUT ── */
-.layout { display:flex; min-height:100vh; }
-.sidebar { width:var(--sidebar-w); background:var(--bg-card); border-right:1px solid var(--border); padding:1.25rem 0; display:flex; flex-direction:column; flex-shrink:0; position:sticky; top:0; height:100vh; overflow-y:auto; box-shadow:var(--shadow-sm); }
+.layout { display:flex; min-height:100vh; min-height:100dvh; }
+.sidebar {
+  width:var(--sidebar-w); background:var(--bg-card);
+  border-right:1px solid var(--border); padding:1.25rem 0;
+  display:flex; flex-direction:column; flex-shrink:0;
+  position:sticky; top:0; height:100vh; height:100dvh;
+  overflow-y:auto; box-shadow:var(--shadow-sm);
+}
 .sidebar .brand { padding:0 1rem 1.25rem; border-bottom:1px solid var(--border); margin-bottom:1rem; text-align:center; }
 .sidebar .brand img { width:55px; height:55px; object-fit:contain; display:block; margin:0 auto .5rem; filter:drop-shadow(0 2px 6px rgba(0,0,0,.1)); }
 .sidebar .brand span { color:var(--neon-cyan); font-weight:bold; letter-spacing:.12em; font-size:.95rem; display:block; }
 .sidebar nav { display:flex; flex-direction:column; gap:.15rem; padding:0 .6rem; flex:1; }
-.sidebar nav button { background:transparent; border:none; text-align:left; padding:.75rem .9rem; border-radius:7px; cursor:pointer; font-size:.9rem; color:var(--text); font-weight:bold; font-family:inherit; transition:all .15s; border-left:3px solid transparent; }
+.sidebar nav button {
+  background:transparent; border:none; text-align:left;
+  padding:.85rem .9rem; border-radius:7px; cursor:pointer;
+  font-size:.92rem; color:var(--text); font-weight:bold;
+  font-family:inherit; transition:all .15s;
+  border-left:3px solid transparent;
+  min-height:44px;
+}
 .sidebar nav button:hover { background:rgba(59,124,191,.06); color:var(--neon-cyan); }
 .sidebar nav button.active { background:rgba(59,124,191,.10); color:var(--neon-cyan); border-left-color:var(--neon-cyan); }
 .sidebar nav button.logout { color:var(--neon-red); margin-top:auto; }
 .sidebar nav button.logout:hover { background:rgba(198,40,40,.06); border-left-color:var(--neon-red); }
 
 .main-content { flex:1; padding:1.75rem 2rem; min-width:0; }
-.panel h2 { font-size:1.35rem; color:var(--neon-cyan); margin-bottom:1.25rem; padding-bottom:.6rem; border-bottom:2px solid var(--border); letter-spacing:.03em; }
+.panel h2 {
+  font-size:1.35rem; color:var(--neon-cyan); margin-bottom:1.25rem;
+  padding-bottom:.6rem; border-bottom:2px solid var(--border);
+  letter-spacing:.03em;
+}
 .panel { animation:fadeIn .2s; }
 @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
 
 /* ── EXAM CARDS ── */
-.exam-card { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:1.25rem 1.5rem; background:var(--bg-card); border:1px solid var(--border); border-radius:12px; margin-bottom:.9rem; flex-wrap:wrap; box-shadow:var(--shadow-sm); transition:box-shadow .2s; }
+.exam-card {
+  display:flex; justify-content:space-between; align-items:center;
+  gap:1rem; padding:1.25rem 1.5rem;
+  background:var(--bg-card); border:1px solid var(--border);
+  border-radius:12px; margin-bottom:.9rem; flex-wrap:wrap;
+  box-shadow:var(--shadow-sm); transition:box-shadow .2s;
+}
 .exam-card:hover { box-shadow:var(--shadow-md); }
 .exam-card .info { flex:1; min-width:200px; }
 .exam-card .name { font-weight:bold; color:var(--neon-cyan); font-size:1.05rem; margin-bottom:.35rem; }
 .exam-card .meta { font-size:.82rem; color:var(--text); opacity:.75; }
-.exam-card .type-badge { display:inline-block; font-size:.7rem; padding:.18rem .55rem; border-radius:4px; font-weight:bold; margin-left:.5rem; letter-spacing:.05em; }
+.type-badge {
+  display:inline-block; font-size:.7rem; padding:.18rem .55rem;
+  border-radius:4px; font-weight:bold; letter-spacing:.05em;
+  vertical-align:middle;
+}
 .type-BUP { background:rgba(239,108,0,.10); color:var(--neon-yellow); border:1px solid var(--neon-yellow); }
 .type-JUIBA { background:rgba(106,76,147,.10); color:var(--neon-purple); border:1px solid var(--neon-purple); }
 .exam-card .countdown { font-size:.85rem; color:var(--neon-yellow); font-weight:bold; text-align:right; white-space:nowrap; }
 
 /* ── TABLES ── */
-.data-table { width:100%; border-collapse:collapse; background:var(--bg-card); border-radius:10px; overflow:hidden; font-size:.9rem; box-shadow:var(--shadow-sm); }
-.data-table th { background:var(--bg-card-alt); color:var(--neon-cyan); text-align:left; padding:.8rem .9rem; font-weight:bold; font-size:.78rem; border-bottom:2px solid var(--border); letter-spacing:.05em; }
+.table-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; border-radius:10px; }
+.data-table {
+  width:100%; border-collapse:collapse;
+  background:var(--bg-card); border-radius:10px; overflow:hidden;
+  font-size:.9rem; box-shadow:var(--shadow-sm);
+  min-width:100%;
+}
+.data-table th {
+  background:var(--bg-card-alt); color:var(--neon-cyan);
+  text-align:left; padding:.8rem .9rem;
+  font-weight:bold; font-size:.78rem;
+  border-bottom:2px solid var(--border); letter-spacing:.05em;
+  white-space:nowrap;
+}
 .data-table td { padding:.7rem .9rem; border-bottom:1px solid var(--border); }
 .data-table tr:last-child td { border-bottom:none; }
 
 /* ── EXAM VIEW ── */
-#view-exam { min-height:100vh; }
-.exam-sticky { position:fixed; top:0; left:0; right:0; z-index:200; background:rgba(245,242,235,.98); backdrop-filter:blur(8px); border-bottom:1px solid var(--border); box-shadow:0 2px 10px rgba(0,0,0,.05); }
-.exam-header { display:flex; justify-content:space-between; align-items:center; padding:.75rem 1rem; gap:.8rem; max-width:1000px; margin:0 auto; }
+#view-exam { min-height:100vh; min-height:100dvh; }
+.exam-sticky {
+  position:fixed; top:0; left:0; right:0; z-index:200;
+  background:rgba(245,242,235,.98); backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--border);
+  box-shadow:0 2px 10px rgba(0,0,0,.05);
+  padding-top:env(safe-area-inset-top);
+}
+.exam-header {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:.75rem 1rem; gap:.8rem;
+  max-width:1000px; margin:0 auto;
+}
 .header-left { display:flex; align-items:center; gap:1rem; }
 .exam-logo { width:34px; height:34px; object-fit:contain; filter:drop-shadow(0 2px 4px rgba(0,0,0,.1)); }
 .timer-box { display:flex; flex-direction:column; gap:.15rem; }
-.timer { font-size:1.8rem; color:var(--neon-yellow); font-weight:bold; }
+.timer { font-size:1.8rem; color:var(--neon-yellow); font-weight:bold; line-height:1.1; }
 .timer.warning { color:var(--neon-red); animation:pulse .8s infinite; }
 @keyframes pulse { 50% { opacity:.6; } }
 .timer-label { font-size:.72rem; color:var(--neon-cyan); font-weight:bold; letter-spacing:.08em; }
@@ -98,9 +177,14 @@ html, body {
 .q-counter { color:var(--neon-purple); }
 .progress-bar { width:100%; height:8px; background:var(--border); border-radius:4px; overflow:hidden; margin-bottom:.6rem; }
 .progress-fill { height:100%; background:linear-gradient(90deg,var(--neon-cyan),var(--neon-green)); transition:width .3s; border-radius:4px; }
-.section-pills { display:flex; gap:.5rem; overflow-x:auto; padding-bottom:.2rem; scrollbar-width:none; }
+.section-pills { display:flex; gap:.5rem; overflow-x:auto; padding-bottom:.2rem; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
 .section-pills::-webkit-scrollbar { display:none; }
-.pill { padding:.4rem .85rem; border:1px solid var(--border); border-radius:20px; font-size:.8rem; cursor:pointer; white-space:nowrap; flex-shrink:0; background:var(--bg-card); font-weight:bold; transition:all .15s; }
+.pill {
+  padding:.5rem 1rem; border:1px solid var(--border); border-radius:20px;
+  font-size:.82rem; cursor:pointer; white-space:nowrap; flex-shrink:0;
+  background:var(--bg-card); font-weight:bold; transition:all .15s;
+  min-height:36px; display:flex; align-items:center;
+}
 .pill:hover, .pill.active { border-color:var(--neon-cyan); background:rgba(59,124,191,.1); color:var(--neon-cyan); }
 .exam-content { padding:1rem; padding-top:calc(var(--exam-header-h) + .75rem); max-width:1000px; margin:0 auto; }
 .question-block { background:var(--bg-card); border:1px solid var(--border); border-radius:12px; padding:1.3rem; margin-bottom:1rem; box-shadow:var(--shadow-sm); }
@@ -109,7 +193,13 @@ html, body {
 .q-badge { font-size:.82rem; color:var(--neon-cyan); background:rgba(59,124,191,.08); padding:.3rem .65rem; border-radius:5px; font-weight:bold; }
 .q-subject { font-size:.78rem; color:var(--neon-purple); padding:.3rem .65rem; border:1px solid var(--neon-purple); border-radius:5px; font-weight:bold; }
 .question-text { font-size:1.05rem; line-height:1.75; margin-bottom:1rem; color:#1a1a1a; word-break:break-word; }
-.option { display:flex; align-items:flex-start; gap:.85rem; padding:.8rem 1rem; margin-bottom:.5rem; border:1px solid var(--border); border-radius:9px; cursor:pointer; background:var(--bg-card-alt); transition:all .15s; }
+.option {
+  display:flex; align-items:flex-start; gap:.85rem;
+  padding:.85rem 1rem; margin-bottom:.55rem;
+  border:1px solid var(--border); border-radius:9px;
+  cursor:pointer; background:var(--bg-card-alt);
+  transition:all .15s; min-height:52px;
+}
 .option:hover { border-color:var(--neon-cyan); background:rgba(59,124,191,.04); }
 .option.selected { border-color:var(--neon-green); background:rgba(46,125,50,.08); box-shadow:0 0 0 2px rgba(46,125,50,.1); }
 .option-letter { font-size:1rem; color:var(--neon-cyan); min-width:1.6rem; font-weight:bold; }
@@ -117,21 +207,30 @@ html, body {
 .option-text { font-size:1rem; line-height:1.65; flex:1; word-break:break-word; }
 
 /* ── RESULT VIEW ── */
-#view-result { min-height:100vh; padding-bottom:3rem; }
+#view-result { min-height:100vh; min-height:100dvh; padding-bottom:3rem; }
 .result-top { max-width:1000px; margin:0 auto; padding:1rem; }
 .result-logo-wrap { text-align:center; margin-bottom:.5rem; }
 .result-logo { width:60px; height:60px; object-fit:contain; filter:drop-shadow(0 4px 10px rgba(0,0,0,.12)); }
 .result-title { text-align:center; font-size:1.8rem; color:var(--neon-cyan); margin:0 0 1rem; letter-spacing:.1em; font-weight:bold; }
-.result-score-card { text-align:center; padding:1.5rem 1rem; background:var(--bg-card); border:1px solid var(--border); border-radius:12px; margin-bottom:1rem; box-shadow:var(--shadow-sm); }
+.result-score-card {
+  text-align:center; padding:1.5rem 1rem;
+  background:var(--bg-card); border:1px solid var(--border);
+  border-radius:12px; margin-bottom:1rem; box-shadow:var(--shadow-sm);
+}
 .score-big { font-size:clamp(3rem,10vw,5rem); margin:.5rem 0; line-height:1; font-weight:bold; }
 .score-big.pass { color:var(--neon-green); } .score-big.mid { color:var(--neon-yellow); } .score-big.fail { color:var(--neon-red); }
 .score-label { font-size:.85rem; color:var(--neon-cyan); letter-spacing:.12em; margin-bottom:.4rem; font-weight:bold; }
 .result-status { font-size:1rem; line-height:1.7; margin:1rem 0 0; }
 .stat-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:.8rem; margin-top:1.4rem; }
 .stat-item { background:var(--bg-card-alt); border:1px solid var(--border); border-radius:9px; padding:.85rem .5rem; text-align:center; }
-.stat-item .label { font-size:.7rem; color:var(--neon-cyan); margin-bottom:.35rem; font-weight:bold; letter-spacing:.05em; }
+.stat-item .label { font-size:.68rem; color:var(--neon-cyan); margin-bottom:.35rem; font-weight:bold; letter-spacing:.05em; }
 .stat-item .value { font-size:1.35rem; color:#1a1a1a; font-weight:bold; }
-.section-breakdown { background:var(--bg-card); border:1px solid var(--border); border-radius:12px; padding:1.25rem; margin-bottom:1rem; font-size:.95rem; line-height:2; box-shadow:var(--shadow-sm); }
+.section-breakdown {
+  background:var(--bg-card); border:1px solid var(--border);
+  border-radius:12px; padding:1.25rem; margin-bottom:1rem;
+  font-size:.95rem; line-height:2; box-shadow:var(--shadow-sm);
+  overflow-x:auto;
+}
 .review-wrap { max-width:1000px; margin:0 auto; padding:0 1rem; }
 .review-title { font-size:1.15rem; color:var(--neon-yellow); text-align:center; margin:1.75rem 0 1rem; font-weight:bold; letter-spacing:.08em; }
 .review-block { background:var(--bg-card); border:1px solid var(--border); border-left:4px solid var(--border); border-radius:10px; padding:1rem; margin-bottom:.85rem; }
@@ -146,22 +245,101 @@ html, body {
 .review-opt.user-wrong { border-color:var(--neon-red); background:rgba(198,40,40,.06); }
 .review-opt.user-correct { border-color:var(--neon-green); background:rgba(46,125,50,.12); }
 
-/* ── MATHJAX container tweaks ── */
+/* ── MATHJAX tweaks ── */
 mjx-container { display:inline-block; vertical-align:middle; }
 mjx-container[jax="CHTML"][display="true"] { display:block; margin:.6em 0; text-align:center; }
 
+/* ═══════════════ MOBILE ═══════════════ */
 @media (max-width:767px) {
+  /* layout */
   .layout { flex-direction:column; }
-  .sidebar { width:100%; height:auto; position:static; flex-direction:row; overflow-x:auto; padding:.5rem; border-right:none; border-bottom:1px solid var(--border); }
+  .sidebar {
+    width:100%; height:auto; position:sticky; top:0; z-index:150;
+    flex-direction:row; overflow-x:auto; overflow-y:hidden;
+    padding:.4rem .5rem; border-right:none;
+    border-bottom:1px solid var(--border);
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+  }
+  .sidebar::-webkit-scrollbar { display:none; }
   .sidebar .brand { display:none; }
-  .sidebar nav { flex-direction:row; padding:0; gap:.3rem; }
-  .sidebar nav button { white-space:nowrap; padding:.5rem .85rem; font-size:.8rem; border-left:none; border-bottom:2px solid transparent; border-radius:6px; }
+  .sidebar nav { flex-direction:row; padding:0; gap:.25rem; flex:none; }
+  .sidebar nav button {
+    white-space:nowrap; padding:.65rem .9rem;
+    font-size:.82rem; border-left:none;
+    border-bottom:2px solid transparent;
+    border-radius:6px; min-height:44px;
+  }
   .sidebar nav button.active { border-left:none; border-bottom-color:var(--neon-cyan); }
   .main-content { padding:1rem; }
-  .stat-grid { grid-template-columns:1fr 1fr; }
+  .panel h2 { font-size:1.15rem; margin-bottom:1rem; }
+
+  /* login */
+  .login-card { padding:2rem 1.4rem; }
+  .login-logo { width:75px; height:75px; }
+  .login-card h1 { font-size:1.6rem; }
+  .login-card .sub { font-size:.72rem; letter-spacing:.12em; margin-bottom:1.5rem; }
+  .field input { padding:1rem; }
+
+  /* exam cards */
+  .exam-card { padding:1rem 1.1rem; gap:.75rem; }
+  .exam-card .name { font-size:1rem; }
+  .exam-card .meta { font-size:.75rem; }
+  .exam-card .countdown { font-size:.78rem; }
+
+  /* result */
+  .result-title { font-size:1.4rem; }
+  .result-logo { width:48px; height:48px; }
+  .stat-grid { grid-template-columns:1fr 1fr; gap:.6rem; }
+  .stat-item { padding:.7rem .4rem; }
+  .stat-item .value { font-size:1.15rem; }
+  .stat-item .label { font-size:.62rem; }
+
+  /* exam screen */
   .exam-logo { display:none; }
-  .exam-header { padding:.6rem .8rem; }
-  .timer { font-size:1.5rem; }
+  .exam-header { padding:.55rem .75rem; gap:.5rem; }
+  .header-left { gap:.5rem; }
+  .timer { font-size:1.35rem; }
+  .timer-label { font-size:.62rem; }
+  .exam-info { padding:.4rem .75rem .6rem; }
+  .info-row { font-size:.75rem; margin-bottom:.4rem; }
+  .tab-counter span { font-size:.9rem; }
+  .progress-bar { height:6px; margin-bottom:.5rem; }
+  .pill { padding:.4rem .8rem; font-size:.75rem; min-height:32px; }
+  .exam-content { padding:.75rem; padding-top:calc(var(--exam-header-h) + .5rem); }
+  .question-block { padding:1rem; border-radius:10px; }
+  .q-head { margin-bottom:.7rem; }
+  .q-badge, .q-subject { font-size:.72rem; padding:.25rem .5rem; }
+  .question-text { font-size:1rem; line-height:1.65; margin-bottom:.85rem; }
+  .option { padding:.75rem .85rem; gap:.7rem; min-height:48px; }
+  .option-letter { font-size:.95rem; min-width:1.4rem; }
+  .option-text { font-size:.95rem; }
+  #submitBtn { padding:.65rem 1.1rem; font-size:.88rem; min-height:44px; }
+
+  /* review */
+  .review-wrap { padding:0 .75rem; }
+  .review-title { font-size:1rem; margin:1.25rem 0 .85rem; }
+  .review-block { padding:.85rem; }
+  .review-q { font-size:.95rem; }
+  .review-opt { font-size:.88rem; padding:.55rem .7rem; }
+  .review-opt .option-letter { font-size:.92rem; min-width:1.4rem; }
+
+  /* subject-wise table */
+  .data-table { font-size:.82rem; }
+  .data-table th { padding:.65rem .6rem; font-size:.7rem; }
+  .data-table td { padding:.55rem .6rem; }
+}
+
+/* ═══════════════ SMALL PHONES ═══════════════ */
+@media (max-width:380px) {
+  .stat-grid { grid-template-columns:1fr 1fr; }
+  .stat-item .value { font-size:1.05rem; }
+  .timer { font-size:1.2rem; }
+  .exam-header { padding:.5rem .6rem; }
+  #submitBtn { padding:.55rem .9rem; font-size:.82rem; }
+  .question-text { font-size:.95rem; }
+  .option-text { font-size:.9rem; }
+  .login-card { padding:1.75rem 1.2rem; }
 }
 </style>
 <script>
@@ -186,8 +364,8 @@ window.MathJax = {
     <img src="C.png" class="login-logo" alt="Plan C" onerror="this.style.display='none'">
     <h1>Plan C</h1>
     <div class="sub">EXAM BATCH PORTAL</div>
-    <div class="field"><label>Email</label><input id="loginEmail" type="email" placeholder="you@example.com" autocomplete="email"></div>
-    <div class="field"><label>Access Code</label><input id="loginCode" type="text" placeholder="Your code" autocomplete="off"></div>
+    <div class="field"><label>Email</label><input id="loginEmail" type="email" placeholder="you@example.com" autocomplete="email" autocapitalize="none" spellcheck="false"></div>
+    <div class="field"><label>Access Code</label><input id="loginCode" type="text" placeholder="Your code" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
     <button class="btn btn-primary" style="width:100%" onclick="doLogin()">LOGIN</button>
     <div id="loginError"></div>
   </div>
@@ -214,7 +392,7 @@ window.MathJax = {
     <main class="main-content">
       <div id="panel-main-exam" class="panel"><h2>Main Exam</h2><div id="examList"></div></div>
       <div id="panel-result-analysis" class="panel hidden"><h2>Result Analysis</h2><div id="analysisContent"></div></div>
-      <div id="panel-subject-wise" class="panel hidden"><h2>Subject-wise Analysis</h2><div id="subjectWiseContent"></div></div>
+      <div id="panel-subject-wise" class="panel hidden"><h2>Subject-wise Marks Analysis</h2><div id="subjectWiseContent"></div></div>
       <div id="panel-practice" class="panel hidden"><h2>Practice Resource</h2><div id="practiceContent"></div></div>
       <div id="panel-vocabjam" class="panel hidden"><h2>VocabJam</h2><div id="vocabjamContent"></div></div>
       <div id="panel-profile" class="panel hidden"><h2>Profile</h2><div id="profileContent"></div></div>
@@ -289,34 +467,21 @@ let examStartTime=null, examEndTime=null, timeTakenSeconds=0;
 let DURATION_MIN=45, SECTION_RANGES={}, countdownInterval=null;
 
 /* ═══════════════ MATHJAX HELPER ═══════════════ */
-/**
- * Render LaTeX inside a DOM element (or array of elements).
- * Safely handles the case where MathJax hasn't finished loading yet.
- */
 function typesetMath(target) {
   if (!target) return;
   const els = Array.isArray(target) ? target : [target];
-
   const run = () => {
     if (window.MathJax && typeof MathJax.typesetPromise === 'function') {
       return MathJax.typesetPromise(els).catch(err => console.warn('MathJax:', err));
     }
     return null;
   };
-
-  if (window.MathJax && typeof MathJax.typesetPromise === 'function') {
-    run();
-    return;
-  }
-  /* Poll until MathJax is ready (max ~10s) */
+  if (window.MathJax && typeof MathJax.typesetPromise === 'function') { run(); return; }
   let tries = 0;
   const poll = () => {
     tries++;
-    if (window.MathJax && typeof MathJax.typesetPromise === 'function') {
-      run();
-    } else if (tries < 100) {
-      setTimeout(poll, 100);
-    }
+    if (window.MathJax && typeof MathJax.typesetPromise === 'function') run();
+    else if (tries < 100) setTimeout(poll, 100);
   };
   setTimeout(poll, 100);
 }
@@ -395,8 +560,16 @@ function showDashboard() {
   document.querySelector('.sidebar nav button[data-panel="main-exam"]').classList.add('active');
   document.querySelectorAll('.panel').forEach(p => p.classList.add('hidden'));
   document.getElementById('panel-main-exam').classList.remove('hidden');
-  renderExamList(); renderProfile(); renderPractice(); renderSubjectWise(); renderAnalysis(); renderVocabJam();
+
+  renderExamList(); renderProfile(); renderPractice();
+  renderSubjectWise(); renderAnalysis(); renderVocabJam();
   startCountdowns();
+
+  refreshResults().then(() => {
+    renderProfile();
+    renderSubjectWise();
+    renderAnalysis();
+  }).catch(() => {});
 }
 document.querySelectorAll('.sidebar nav button').forEach(btn => {
   btn.onclick = () => {
@@ -588,6 +761,7 @@ function updateHeaderHeight() {
   if (h) document.documentElement.style.setProperty('--exam-header-h', h.offsetHeight + 'px');
 }
 window.addEventListener('resize', () => { if (!document.getElementById('view-exam').classList.contains('hidden')) updateHeaderHeight(); });
+window.addEventListener('orientationchange', () => { setTimeout(() => { if (!document.getElementById('view-exam').classList.contains('hidden')) updateHeaderHeight(); }, 200); });
 
 /* ═══════════════ SUBMIT ═══════════════ */
 function confirmSubmit() {
@@ -682,17 +856,17 @@ function backToDashboard() { examActive=false; examStartTime=null; showDashboard
 /* ═══════════════ PANELS ═══════════════ */
 function renderProfile() {
   const c = document.getElementById('profileContent'); if (!profile) return;
-  c.innerHTML = `<div class="card"><table class="data-table">
+  c.innerHTML = `<div class="card"><div class="table-wrap"><table class="data-table">
     <tr><th>Name</th><td>${escapeHtml(profile.name)}</td></tr>
-    <tr><th>Email</th><td>${escapeHtml(profile.email)}</td></tr>
+    <tr><th>Email</th><td style="word-break:break-all;">${escapeHtml(profile.email)}</td></tr>
     <tr><th>Program</th><td>${escapeHtml(profile.program)}</td></tr>
     <tr><th>BUP Score</th><td>${Number(profile.bupScore).toFixed(2)}</td></tr>
     <tr><th>JUIBA Score</th><td>${Number(profile.juibaScore).toFixed(2)}</td></tr>
-  </table></div>
+  </table></div></div>
   <div class="card"><strong style="color:var(--neon-cyan);">Attended Exams (${results.length})</strong>
-  ${results.length ? '<table class="data-table" style="margin-top:.8rem;"><tr><th>Exam</th><th>Total</th><th>Status</th></tr>' +
+  ${results.length ? '<div class="table-wrap" style="margin-top:.8rem;"><table class="data-table"><tr><th>Exam</th><th>Total</th><th>Status</th></tr>' +
     results.map(r => `<tr><td>${escapeHtml(r.examIndex)}</td><td>${r.totalScore.toFixed(2)}</td><td>${escapeHtml(r.status)}</td></tr>`).join('') +
-    '</table>' : '<p style="margin-top:.8rem;opacity:.7;">No exams attempted yet.</p>'}
+    '</table></div>' : '<p style="margin-top:.8rem;opacity:.7;">No exams attempted yet.</p>'}
   </div>`;
 }
 function renderAnalysis() {
@@ -706,24 +880,115 @@ function renderAnalysis() {
     <td>${r.profileScore.toFixed(2)}</td>
     <td>${r.correct}/${r.wrong}/${r.skipped}</td>
   </tr>`).join('');
-  c.innerHTML = `<div class="card"><table class="data-table">
+  c.innerHTML = `<div class="card"><div class="table-wrap"><table class="data-table">
     <tr><th>Exam</th><th>Status</th><th>Total</th><th>Test</th><th>Profile</th><th>C/W/S</th></tr>
-    ${rows}</table></div>`;
+    ${rows}</table></div></div>`;
 }
+
 function renderSubjectWise() {
   const c = document.getElementById('subjectWiseContent');
-  if (!results.length) { c.innerHTML = '<div class="card"><p style="opacity:.7;text-align:center;">No results yet.</p></div>'; return; }
-  const rows = results.map(r => `<tr>
-    <td>${escapeHtml(r.examIndex)}</td><td>${r.examType}</td>
-    <td>${r.correct}</td><td>${r.wrong}</td><td>${r.skipped}</td>
-    <td><strong>${r.totalScore.toFixed(2)}</strong></td></tr>`).join('');
-  c.innerHTML = `<div class="card"><table class="data-table">
-    <tr><th>Exam</th><th>Type</th><th>Correct</th><th>Wrong</th><th>Skipped</th><th>Total</th></tr>
-    ${rows}</table></div>`;
+  if (!results.length) {
+    c.innerHTML = '<div class="card"><p style="opacity:.7;text-align:center;">No results yet. Attempt an exam to see subject-wise analysis here.</p></div>';
+    return;
+  }
+
+  c.innerHTML = results.map(r => {
+    const sections   = r.sections   || {};
+    const sectionMax = r.sectionMax || {};
+    const order      = Object.keys(sections);
+
+    if (!order.length) {
+      return `<div class="card">
+        <strong style="color:var(--neon-cyan);">${escapeHtml(r.examIndex)}</strong>
+        <span class="type-badge type-${r.examType}" style="margin-left:.5rem;">${r.examType}</span>
+        <span style="float:right;font-weight:bold;color:var(--neon-cyan);">${r.totalScore.toFixed(2)}</span>
+        <p style="opacity:.6;margin-top:.5rem;font-size:.85rem;">Per-subject breakdown unavailable for this attempt.</p>
+      </div>`;
+    }
+
+    let totalMax = 0;
+    Object.values(sectionMax).forEach(v => totalMax += Number(v) || 0);
+
+    const rows = order.map(subj => {
+      const st  = sections[subj] || { c:0, w:0, s:0, raw:0 };
+      const max = Number(sectionMax[subj]) || 0;
+      const raw = Number(st.raw) || 0;
+      const pct = max > 0 ? (raw / max) * 100 : 0;
+      const color = pct >= 70 ? 'var(--neon-green)'
+                  : pct >= 40 ? 'var(--neon-yellow)'
+                              : 'var(--neon-red)';
+      return `<tr>
+        <td><strong>${escapeHtml(subj)}</strong></td>
+        <td style="text-align:center;color:var(--neon-green);font-weight:bold;">${st.c || 0}</td>
+        <td style="text-align:center;color:var(--neon-red);font-weight:bold;">${st.w || 0}</td>
+        <td style="text-align:center;opacity:.55;">${st.s || 0}</td>
+        <td style="text-align:right;white-space:nowrap;"><strong style="color:${color};">${raw.toFixed(2)}</strong> <span style="opacity:.55;font-size:.85em;">/ ${max.toFixed(2)}</span></td>
+      </tr>`;
+    }).join('');
+
+    let gateBadge = '';
+    if (r.examType === 'BUP') {
+      const eng = sections['English'];
+      const engRaw = eng ? Number(eng.raw) || 0 : 0;
+      gateBadge = engRaw >= 10
+        ? `<span style="display:inline-block;margin-left:.5rem;font-size:.7rem;padding:.2rem .5rem;border-radius:4px;background:rgba(46,125,50,.1);color:var(--neon-green);border:1px solid var(--neon-green);font-weight:bold;">English Gate ✓</span>`
+        : `<span style="display:inline-block;margin-left:.5rem;font-size:.7rem;padding:.2rem .5rem;border-radius:4px;background:rgba(198,40,40,.1);color:var(--neon-red);border:1px solid var(--neon-red);font-weight:bold;">English Gate ✗</span>`;
+    }
+
+    const tsRaw  = r.timestamp && !isNaN(new Date(r.timestamp).getTime()) ? new Date(r.timestamp) : null;
+    const dateStr = tsRaw ? tsRaw.toLocaleString() : '';
+    const typeBadge = `<span class="type-badge type-${r.examType}" style="margin-left:.5rem;">${r.examType}</span>`;
+
+    const weightNote = r.examType === 'BUP'
+      ? `<div style="margin-top:.75rem;padding:.6rem .85rem;background:rgba(59,124,191,.06);border:1px solid var(--neon-cyan);border-radius:6px;font-size:.82rem;color:var(--neon-cyan);line-height:1.6;">
+          <strong>BUP Weighting:</strong> Raw ${Number(r.raw || 0).toFixed(2)} / 75 → <strong>${r.testScore.toFixed(2)} / 55</strong> &nbsp;·&nbsp; Profile ${r.profileScore.toFixed(2)} / 45
+        </div>`
+      : `<div style="margin-top:.75rem;padding:.6rem .85rem;background:rgba(106,76,147,.06);border:1px solid var(--neon-purple);border-radius:6px;font-size:.82rem;color:var(--neon-purple);line-height:1.6;">
+          <strong>JUIBA:</strong> Test ${r.testScore.toFixed(2)} / 90 &nbsp;·&nbsp; Profile ${r.profileScore.toFixed(2)} / 10
+        </div>`;
+
+    return `<div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem;gap:1rem;flex-wrap:wrap;">
+        <div>
+          <strong style="color:var(--neon-cyan);font-size:1.05rem;">${escapeHtml(r.examIndex)}</strong>${typeBadge}${gateBadge}
+          ${dateStr ? `<div style="font-size:.72rem;opacity:.55;margin-top:.3rem;">${escapeHtml(dateStr)}</div>` : ''}
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:.68rem;color:var(--neon-cyan);font-weight:bold;letter-spacing:.08em;">TOTAL SCORE</div>
+          <div style="font-size:1.55rem;font-weight:bold;color:var(--neon-cyan);line-height:1.1;">${r.totalScore.toFixed(2)}</div>
+        </div>
+      </div>
+
+      <div class="table-wrap"><table class="data-table">
+        <thead>
+          <tr>
+            <th>Subject</th>
+            <th style="text-align:center;width:64px;">Correct</th>
+            <th style="text-align:center;width:64px;">Wrong</th>
+            <th style="text-align:center;width:74px;">Skipped</th>
+            <th style="text-align:right;">Marks</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+        <tfoot>
+          <tr style="background:var(--bg-card-alt);border-top:2px solid var(--border);">
+            <td colspan="4" style="font-weight:bold;color:var(--neon-cyan);letter-spacing:.03em;">SUBJECT RAW TOTAL</td>
+            <td style="text-align:right;font-weight:bold;white-space:nowrap;">
+              <span style="color:var(--neon-cyan);">${Number(r.raw || 0).toFixed(2)}</span>
+              <span style="opacity:.55;font-size:.85em;">/ ${totalMax.toFixed(2)}</span>
+            </td>
+          </tr>
+        </tfoot>
+      </table></div>
+
+      ${weightNote}
+    </div>`;
+  }).join('');
 }
+
 function renderPractice() {
   const c = document.getElementById('practiceContent');
-  c.innerHTML = '<div class="card"><div class="loading-status"><span class="spinner"></span>Loading…</div></div>';
+  c.innerHTML = '<div class="card"><div style="display:flex;align-items:center;gap:.8rem;justify-content:center;color:var(--neon-cyan);"><span style="display:inline-block;width:16px;height:16px;border:2px solid var(--neon-cyan);border-top-color:transparent;border-radius:50%;animation:spin .8s linear infinite;"></span>Loading…</div></div>';
   apiGet('resources').then(data => {
     const res = data.resources || [];
     if (!res.length) { c.innerHTML = '<div class="card"><p style="opacity:.7;text-align:center;">No resources yet. Add rows to the Resources sheet.</p></div>'; return; }
@@ -753,6 +1018,11 @@ async function loadConfig() {
 document.addEventListener('DOMContentLoaded', () => { if (!tryAutoLogin()) showView('view-login'); });
 document.getElementById('loginCode').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
 document.getElementById('loginEmail').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('loginCode').focus(); });
+
+/* ═══════════════ SPINNER KEYFRAME ═══════════════ */
+const style = document.createElement('style');
+style.textContent = '@keyframes spin { to { transform: rotate(360deg); } }';
+document.head.appendChild(style);
 </script>
 </body>
 </html>
