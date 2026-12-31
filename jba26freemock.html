@@ -3,135 +3,229 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0a0014">
+<meta name="theme-color" content="#eef2ff">
+<meta name="color-scheme" content="light">
 <meta name="description" content="Plan C — JU IBA & BUP Mock Merit List, Question Answers and Personal Analysis">
-<title>Plan C — Merit List · Question Answers · Analysis</title>
+<title>Plan C — Mock Test Results</title>
 <link rel="icon" href="C.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0a0014;--panel:#1a0033;--cyan:#00f5ff;--magenta:#ff00aa;--yellow:#ffdd00;--green:#39ff14;--dim:#6a5a8a;--text:#e8e0ff;--pixel:'Press Start 2P',monospace;--mono:'VT323',monospace}
-*{margin:0;padding:0;box-sizing:border-box}
-html,body{min-height:100%}
-body{background:var(--bg);color:var(--text);font-family:var(--mono);overflow-x:hidden;position:relative;min-height:100vh}
-body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse at top,rgba(0,245,255,.12),transparent 50%),radial-gradient(ellipse at bottom,rgba(255,0,170,.12),transparent 50%),linear-gradient(transparent,rgba(0,0,0,.45))}
-body::after{content:'';position:fixed;bottom:0;left:0;right:0;height:42vh;pointer-events:none;z-index:0;background-image:linear-gradient(rgba(0,245,255,.15) 1px,transparent 1px),linear-gradient(90deg,rgba(0,245,255,.15) 1px,transparent 1px);background-size:40px 40px;transform:perspective(400px) rotateX(60deg);transform-origin:bottom;opacity:.3}
-.scanlines{position:fixed;inset:0;z-index:9999;pointer-events:none;mix-blend-mode:overlay;background:repeating-linear-gradient(0deg,rgba(0,0,0,.15) 0,rgba(0,0,0,.15) 1px,transparent 1px,transparent 3px)}
-.vignette{position:fixed;inset:0;z-index:9998;pointer-events:none;background:radial-gradient(ellipse at center,transparent 40%,rgba(0,0,0,.72) 100%)}
-.shell{position:relative;z-index:1;max-width:1320px;margin:0 auto;padding:26px 16px 60px}
-.topbar{display:flex;align-items:center;gap:16px;margin-bottom:20px;flex-wrap:wrap}
-.logo{width:72px;height:72px;object-fit:contain;filter:drop-shadow(0 0 12px var(--cyan))}
-.brand{font-family:var(--pixel);font-size:12px;color:var(--yellow);letter-spacing:3px;text-shadow:0 0 10px var(--yellow)}
-.brand small{display:block;font-family:var(--mono);font-size:16px;color:var(--dim);letter-spacing:2px;margin-top:8px;text-shadow:none}
-.nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px;padding-bottom:16px;border-bottom:1px dashed rgba(0,245,255,.25)}
-.nav a{font-family:var(--pixel);font-size:7px;letter-spacing:1px;color:var(--cyan);text-decoration:none;border:1px solid rgba(0,245,255,.5);border-radius:4px;padding:8px 10px;background:rgba(0,0,0,.25);transition:background .15s,color .15s,box-shadow .15s}
-.nav a:hover{background:var(--cyan);color:#001018;box-shadow:0 0 14px var(--cyan)}
-.nav a.bup{border-color:var(--magenta);color:var(--magenta)}
-.nav a.bup:hover{background:var(--magenta);color:#180010;box-shadow:0 0 14px var(--magenta)}
-h1{font-family:var(--pixel);font-size:clamp(18px,3.4vw,30px);line-height:1.4;color:var(--cyan);letter-spacing:1px;text-shadow:0 0 12px var(--cyan),0 0 32px rgba(0,245,255,.6);margin-bottom:10px}
-h1 .accent{color:var(--magenta);text-shadow:0 0 12px var(--magenta)}
-.subtitle{font-family:var(--mono);font-size:18px;color:var(--dim);letter-spacing:2px;text-transform:uppercase}
-.subtitle::before,.subtitle::after{content:'▪';color:var(--yellow);margin:0 10px}
-.grid{display:grid;grid-template-columns:1fr;gap:18px}
-@media(min-width:760px){.grid.two{grid-template-columns:repeat(2,1fr)}}
-.card{position:relative;display:flex;flex-direction:column;background:linear-gradient(145deg,var(--panel),#0d0020);border:2px solid var(--cyan);border-radius:8px;padding:20px;transition:transform .2s,box-shadow .2s;contain:layout}
-.card:hover{transform:translateY(-3px);box-shadow:0 0 0 2px var(--cyan),0 0 22px var(--cyan)}
-.card.bup{border-color:var(--magenta)}
-.card.bup:hover{box-shadow:0 0 0 2px var(--magenta),0 0 22px var(--magenta)}
-.card-number{font-family:var(--pixel);font-size:9px;color:var(--yellow);letter-spacing:2px;margin-bottom:12px}
-.card-title{font-family:var(--pixel);font-size:13px;line-height:1.5;color:var(--cyan);margin-bottom:8px;text-shadow:0 0 8px rgba(0,245,255,.7)}
-.card.bup .card-title{color:var(--magenta);text-shadow:0 0 8px rgba(255,0,170,.7)}
-.card-sub{font-family:var(--mono);font-size:15px;color:var(--dim);line-height:1.35}
-.card-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
-.card-stats .s{background:rgba(0,0,0,.28);border:1px solid rgba(0,245,255,.25);border-radius:5px;padding:8px;text-align:center}
-.card.bup .card-stats .s{border-color:rgba(255,0,170,.3)}
-.card-stats .k{font-family:var(--pixel);font-size:6px;color:var(--dim);letter-spacing:1px;margin-bottom:6px}
-.card-stats .v{font-family:var(--mono);font-size:22px;color:var(--cyan);text-shadow:0 0 8px var(--cyan)}
-.card.bup .card-stats .v{color:var(--magenta);text-shadow:0 0 8px var(--magenta)}
-.card-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:14px;border-top:1px dashed rgba(0,245,255,.25)}
-.card.bup .card-actions{border-top-color:rgba(255,0,170,.25)}
-.btn{font-family:var(--pixel);font-size:8px;letter-spacing:1px;color:var(--green);background:rgba(0,0,0,.25);border:1px solid var(--green);border-radius:4px;padding:10px 12px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;text-shadow:0 0 8px var(--green);transition:background .18s,color .18s,box-shadow .18s;font-weight:normal}
-.btn:hover{background:var(--green);color:#001a00;text-shadow:none;box-shadow:0 0 18px var(--green)}
-.btn.cyan{color:var(--cyan);border-color:var(--cyan);text-shadow:0 0 8px var(--cyan)}
-.btn.cyan:hover{background:var(--cyan);color:#001018;box-shadow:0 0 18px var(--cyan)}
-.btn.yellow{color:var(--yellow);border-color:var(--yellow);text-shadow:0 0 8px var(--yellow)}
-.btn.yellow:hover{background:var(--yellow);color:#1a1600;box-shadow:0 0 18px var(--yellow)}
-.btn.magenta{color:var(--magenta);border-color:var(--magenta);text-shadow:0 0 8px var(--magenta)}
-.btn.magenta:hover{background:var(--magenta);color:#180010;box-shadow:0 0 18px var(--magenta)}
-.btn.sm{font-size:6px;padding:7px 9px}
-.panel{background:linear-gradient(145deg,var(--panel),#0d0020);border:2px solid var(--cyan);border-radius:8px;padding:18px;margin-bottom:18px;box-shadow:0 0 24px rgba(0,245,255,.1);contain:layout}
-.panel h2{font-family:var(--pixel);font-size:11px;color:var(--yellow);letter-spacing:2px;margin-bottom:14px;text-shadow:0 0 8px var(--yellow)}
-.panel h3{font-family:var(--pixel);font-size:9px;color:var(--cyan);letter-spacing:2px;margin:16px 0 10px}
-.q-panel{content-visibility:auto;contain-intrinsic-size:auto 600px}
-.muted{color:var(--dim)}
+:root{
+  --bg:#eef2ff; --card:#ffffff; --ink:#1e2340; --muted:#6b7392;
+  --indigo:#4f46e5; --indigo-soft:#eef0ff;
+  --pink:#e0348b; --pink-soft:#ffe9f4;
+  --green:#16a34a; --green-soft:#e7f8ee;
+  --amber:#d97706; --amber-soft:#fff5e0;
+  --line:#dfe4f5;
+  --shadow:0 6px 18px rgba(30,40,90,.08);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:'Nunito',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  font-size:17px;line-height:1.55;
+  -webkit-text-size-adjust:100%;
+}
+h1,h2,h3{font-family:'Baloo 2','Nunito',system-ui,sans-serif;line-height:1.25;margin:0}
+h1{font-size:clamp(28px,5vw,40px);font-weight:800}
+h2{font-size:clamp(22px,3.4vw,28px);font-weight:800}
+h3{font-size:20px;font-weight:800}
+p{margin:8px 0}
+a{color:var(--indigo)}
+
+/* ---------- layout ---------- */
+.wrap{max-width:1040px;margin:0 auto;padding:18px 14px 60px}
+header.top{display:flex;align-items:center;gap:14px;padding:10px 4px 18px;flex-wrap:wrap}
+.logo{width:64px;height:64px;object-fit:contain;border-radius:16px;background:#fff;padding:6px;box-shadow:var(--shadow)}
+.brandname{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:24px;color:var(--indigo)}
+.brandsub{color:var(--muted);font-size:15px;font-weight:600}
+
+nav.nav{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.navlink{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'Baloo 2',sans-serif;font-weight:700;font-size:16px;
+  padding:10px 16px;border-radius:14px;background:#fff;color:var(--ink);
+  text-decoration:none;border:2px solid var(--line);box-shadow:0 3px 0 rgba(30,40,90,.08);
+  transition:transform .12s,box-shadow .12s,background .15s,color .15s;
+}
+.navlink:hover{transform:translateY(-2px);box-shadow:0 5px 0 rgba(30,40,90,.08)}
+.navlink.on{background:var(--indigo);border-color:var(--indigo);color:#fff;box-shadow:0 3px 0 #3730a3}
+
+/* ---------- cards ---------- */
+.card{
+  background:var(--card);border-radius:var(--radius);padding:20px;
+  box-shadow:var(--shadow);border:1px solid var(--line);margin-bottom:18px;
+}
+.card.ju{border-top:6px solid var(--indigo)}
+.card.bup{border-top:6px solid var(--pink)}
+.grid.two{display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:800px){.grid.two{grid-template-columns:1fr 1fr}}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  font-family:'Baloo 2',sans-serif;font-weight:700;font-size:18px;
+  min-height:56px;padding:12px 20px;border-radius:14px;border:2px solid transparent;
+  background:#fff;color:var(--ink);cursor:pointer;text-decoration:none;
+  box-shadow:0 3px 0 rgba(30,40,90,.12);
+  transition:transform .12s,box-shadow .12s,background .15s,color .15s;
+  text-align:center;line-height:1.2;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 rgba(30,40,90,.12)}
+.btn:active{transform:translateY(1px);box-shadow:0 1px 0 rgba(30,40,90,.12)}
+.btn:focus-visible{outline:3px solid var(--indigo);outline-offset:3px}
+.btn.primary{background:var(--indigo);color:#fff;box-shadow:0 3px 0 #3730a3}
+.btn.primary:hover{box-shadow:0 6px 0 #3730a3}
+.btn.pink{background:var(--pink);color:#fff;box-shadow:0 3px 0 #b02669}
+.btn.pink:hover{box-shadow:0 6px 0 #b02669}
+.btn.green{background:var(--green);color:#fff;box-shadow:0 3px 0 #0f7a37}
+.btn.green:hover{box-shadow:0 6px 0 #0f7a37}
+.btn.soft{background:#fff;border-color:var(--line)}
+.btn.block{width:100%}
+
+.crumbs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+
+/* ---------- home ---------- */
+.hero{text-align:center;margin-bottom:22px}
+.hero p{color:var(--muted);font-size:19px;font-weight:600;max-width:620px;margin:8px auto 0}
+.card-head{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.big-emoji{font-size:44px;line-height:1}
+.mini-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.mini-stats>div{
+  background:#f7f8ff;border:1px solid var(--line);border-radius:14px;
+  padding:10px 6px;text-align:center;
+}
+.mini-stats span{display:block;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:22px;color:var(--indigo)}
+.mini-stats small{color:var(--muted);font-size:13px;font-weight:700}
+.card.bup .mini-stats span{color:var(--pink)}
+.actions{display:grid;gap:10px;margin-top:16px}
+
+.formrow{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-top:12px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:190px}
+.field.grow{flex:1 1 240px}
+.field span{font-weight:800;font-size:14px;color:var(--muted)}
+input[type=email],input[type=text],select{
+  font-family:'Nunito',sans-serif;font-size:17px;font-weight:600;
+  padding:12px 14px;border-radius:12px;border:2px solid var(--line);
+  background:#f9faff;color:var(--ink);min-height:52px;width:100%;outline:none;
+}
+input:focus,select:focus{border-color:var(--indigo);box-shadow:0 0 0 4px var(--indigo-soft)}
+
+.steps{margin:10px 0 0;padding-left:22px}
+.steps li{margin:8px 0}
+
+.note{
+  background:var(--amber-soft);border-left:5px solid var(--amber);
+  padding:12px 14px;border-radius:0 12px 12px 0;margin:12px 0;font-weight:600;
+}
+
+/* ---------- tables ---------- */
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:16px;min-width:760px}
+th{
+  position:sticky;top:0;background:#f7f8ff;color:var(--muted);
+  text-align:left;padding:12px 10px;font-size:13px;font-weight:800;
+  letter-spacing:.4px;text-transform:uppercase;border-bottom:2px solid var(--line);white-space:nowrap;
+}
+td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#f7f8ff}
+tr.hl{background:var(--pink-soft)}
+td small{font-size:13px;color:var(--muted)}
+.num{text-align:right;white-space:nowrap}
+
+.rankbadge{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:36px;border-radius:12px;background:#eef0ff;color:var(--indigo);font-family:'Baloo 2',sans-serif;font-weight:800;font-size:17px}
+.rankbadge.top{background:var(--amber-soft);color:var(--amber)}
+
+.scorepill{display:inline-block;background:var(--green-soft);color:#12602f;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:17px;padding:4px 12px;border-radius:999px;white-space:nowrap}
+.tag{display:inline-block;background:var(--indigo-soft);color:var(--indigo);font-weight:800;font-size:13px;padding:3px 10px;border-radius:999px}
+.tag.pink{background:var(--pink-soft);color:var(--pink)}
+.muted{color:var(--muted)}
 .small{font-size:14px}
-.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
-.stat{background:rgba(0,0,0,.28);border:1px solid rgba(0,245,255,.25);border-radius:6px;padding:12px;text-align:center}
-.stat .k{font-family:var(--pixel);font-size:7px;color:var(--dim);letter-spacing:1px;margin-bottom:8px}
-.stat .v{font-family:var(--mono);font-size:28px;color:var(--cyan);text-shadow:0 0 8px var(--cyan)}
-.table-wrap{overflow:auto;border:1px solid rgba(0,245,255,.25);border-radius:6px;max-height:620px}
-table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:15px;min-width:900px}
-th{position:sticky;top:0;background:#1b0736;color:var(--yellow);font-family:var(--pixel);font-size:6px;letter-spacing:1px;text-align:left;padding:10px 8px;border-bottom:1px solid rgba(0,245,255,.35);white-space:nowrap;z-index:2}
-td{padding:8px;border-bottom:1px dashed rgba(0,245,255,.14);color:var(--text);vertical-align:top}
-td.num{text-align:right;white-space:nowrap}
-tr:hover td{background:rgba(0,245,255,.05)}
-tr.row-hl td{background:rgba(255,0,170,.12)}
-tr.row-hl td:first-child{box-shadow:inset 3px 0 0 var(--magenta)}
-.pill{display:inline-block;padding:3px 8px;border-radius:999px;border:1px solid var(--cyan);color:var(--cyan);font-size:13px}
-.pill.green{border-color:var(--green);color:var(--green)}
-.pill.yellow{border-color:var(--yellow);color:var(--yellow)}
-.pill.magenta{border-color:var(--magenta);color:var(--magenta)}
-.ans-badge{display:inline-block;font-family:var(--pixel);font-size:9px;padding:3px 7px;background:var(--green);color:#001a00;border-radius:4px;margin-right:6px;text-shadow:none;vertical-align:middle;box-shadow:0 0 8px rgba(57,255,20,.6)}
-.ans-text{color:var(--green);text-shadow:0 0 6px rgba(57,255,20,.45);font-weight:bold;vertical-align:middle;word-break:break-word}
-.ans-text.no-opt{color:var(--dim);font-weight:normal;text-shadow:none;font-size:13px}
-.qdetails{cursor:pointer}
-.qdetails summary{list-style:none;padding-left:16px;position:relative;color:var(--text);font-family:var(--mono);font-size:15px;cursor:pointer;line-height:1.35}
-.qdetails summary::-webkit-details-marker{display:none}
-.qdetails summary::before{content:'▸';position:absolute;left:0;color:var(--cyan);transition:transform .15s}
-.qdetails[open] summary::before{content:'▾'}
-.qdetails summary:hover{color:var(--cyan)}
-.opts{margin-top:8px;padding:8px 10px;background:rgba(0,0,0,.35);border-left:3px solid var(--cyan);border-radius:0 4px 4px 0;font-size:14px;line-height:1.55}
-.opts .opt{padding:3px 0;color:var(--dim);display:block}
-.opts .opt-correct{color:var(--green);text-shadow:0 0 6px rgba(57,255,20,.4);font-weight:bold}
-.opts .opt-correct::after{content:' ✓';color:var(--green)}
-.opts .note-no-opt{color:var(--dim);font-style:italic;font-size:13px}
-.personal{border:2px solid var(--magenta);box-shadow:0 0 26px rgba(255,0,170,.2)}
-.personal h2{color:var(--magenta);text-shadow:0 0 8px var(--magenta)}
-.personal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-@media(min-width:700px){.personal-grid{grid-template-columns:repeat(4,1fr)}}
-.big-score{font-family:var(--mono);font-size:46px;color:var(--green);text-shadow:0 0 12px var(--green);line-height:1}
-.input-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-input[type=email],input[type=text],select{background:#100020;color:var(--text);border:1px solid var(--cyan);border-radius:4px;padding:10px 12px;font-family:var(--mono);font-size:18px;min-width:220px;outline:none}
-input:focus,select:focus{box-shadow:0 0 14px var(--cyan)}
-option{background:#100020;color:var(--text)}
-.bar-track{height:10px;background:rgba(0,0,0,.4);border:1px solid rgba(0,245,255,.25);border-radius:999px;overflow:hidden;min-width:90px}
-.bar-fill{height:100%;background:linear-gradient(90deg,var(--cyan),var(--green));box-shadow:0 0 10px var(--cyan)}
-.bar-fill.low{background:linear-gradient(90deg,var(--magenta),var(--yellow))}
-.bar-fill.mid{background:linear-gradient(90deg,var(--yellow),var(--cyan))}
-.crumb{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.note{border-left:3px solid var(--yellow);padding:10px 12px;background:rgba(255,221,0,.06);border-radius:0 6px 6px 0;font-size:15px;margin:10px 0}
-.footer{text-align:center;margin-top:44px;font-family:var(--pixel);font-size:8px;color:var(--dim);letter-spacing:2px}
-.footer .coin{color:var(--yellow);animation:coinBlink 1s step-end infinite}
-@keyframes coinBlink{0%,50%{opacity:1}51%,100%{opacity:.2}}
-@media(max-width:480px){.shell{padding:18px 10px 40px}.stat-row{grid-template-columns:1fr}.logo{width:56px;height:56px}.brand{font-size:10px}.subtitle{font-size:15px}.card-stats .v{font-size:18px}}
-@media print{body{background:#fff;color:#000}.scanlines,.vignette,.nav,.footer,.card-actions,.crumb,.card-stats,.note{display:none!important}.panel{border-color:#999;box-shadow:none;background:#fff}th{background:#eee;color:#000}td,th{border-color:#ccc;color:#000}.big-score{color:#000;text-shadow:none}.ans-badge{background:#000;color:#fff;box-shadow:none}.ans-text{color:#000;text-shadow:none}}
+
+@media(max-width:820px){
+  table{min-width:0}
+  table.resp thead{display:none}
+  table.resp,table.resp tbody,table.resp tr,table.resp td{display:block;width:100%}
+  table.resp tr{border:1px solid var(--line);border-radius:14px;margin:10px;padding:6px;background:#fff}
+  table.resp td{display:flex;justify-content:space-between;gap:12px;align-items:center;border:none;padding:7px 8px;text-align:right}
+  table.resp td::before{content:attr(data-label);font-weight:800;color:var(--muted);font-size:13px;text-align:left}
+}
+
+/* ---------- question cards ---------- */
+.qlist{display:grid;gap:14px;margin-top:14px}
+.qcard{border:1px solid var(--line);border-radius:16px;padding:16px;background:#fff;box-shadow:0 3px 10px rgba(30,40,90,.05)}
+.qtop{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
+.qno{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:17px;color:var(--indigo);background:var(--indigo-soft);padding:3px 12px;border-radius:999px}
+.acc{margin-left:auto;font-size:14px;font-weight:700;color:var(--muted)}
+.qtext{font-size:18px;font-weight:600;margin:4px 0 10px}
+.qanswer{background:var(--green-soft);border-radius:12px;padding:10px 14px;font-size:17px;font-weight:700;color:#12602f}
+.qanswer b{font-weight:800}
+details.opts{margin-top:10px}
+details.opts summary{list-style:none;cursor:pointer;color:var(--indigo);font-weight:800;font-size:16px;display:flex;align-items:center;gap:8px;padding:6px 0}
+details.opts summary::-webkit-details-marker{display:none}
+details.opts summary::before{content:'▸';display:inline-block;transition:transform .15s}
+details.opts[open] summary::before{content:'▾'}
+.opts ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.opts li{background:#f7f8ff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:16px}
+.opts li.right{background:var(--green-soft);border-color:#b8ecc9;color:#12602f;font-weight:800}
+.qstats{margin-top:10px;font-size:14px;font-weight:700;color:var(--muted)}
+
+/* ---------- analysis ---------- */
+.who{display:flex;align-items:center;gap:14px;margin-bottom:16px;flex-wrap:wrap}
+.avatar{width:60px;height:60px;border-radius:50%;background:var(--pink-soft);display:flex;align-items:center;justify-content:center;font-size:30px}
+.results{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:16px 0}
+@media(min-width:700px){.results{grid-template-columns:repeat(4,1fr)}}
+.resbox{background:#f7f8ff;border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+.resbox .rk{font-size:13px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.resbox .rv{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:30px;color:var(--indigo);line-height:1.1}
+.resbox .rv small{font-size:15px;color:var(--muted);font-weight:700}
+.resbox.big{background:var(--green-soft);border-color:#b8ecc9}
+.resbox.big .rv{color:#12602f}
+
+.bars{display:grid;gap:14px;margin-top:12px}
+.barrow .barhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.barname{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:17px}
+.barnum{font-size:14px;font-weight:700;color:var(--muted)}
+.track{height:14px;background:#eef0ff;border-radius:999px;overflow:hidden}
+.fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#4f46e5,#22c55e);transition:width .4s}
+.fill.low{background:linear-gradient(90deg,#e0348b,#f59e0b)}
+.fill.mid{background:linear-gradient(90deg,#f59e0b,#4f46e5)}
+
+footer.foot{text-align:center;color:var(--muted);font-weight:700;font-size:14px;margin-top:40px}
+
+@media(max-width:480px){
+  .wrap{padding:14px 10px 50px}
+  .btn{font-size:16px;padding:12px 14px}
+  .card{padding:16px}
+  .mini-stats span{font-size:19px}
+}
+
+@media print{
+  body{background:#fff}
+  .nav,.crumbs,.actions,.formrow,.hero p,.btn,footer.foot{display:none!important}
+  .card{box-shadow:none;border:1px solid #ccc;page-break-inside:avoid}
+  details.opts{display:none}
+  .resbox .rv{color:#000}
+}
 </style>
 </head>
 <body>
-<div class="scanlines"></div>
-<div class="vignette"></div>
-<div class="shell">
-  <header class="topbar">
-    <img class="logo" src="C.png" alt="Plan C">
-    <div class="brand">◆ PLAN C ◆<small>Merit List · Question Answers · Analysis</small></div>
+<div class="wrap">
+  <header class="top">
+    <img class="logo" src="C.png" alt="Plan C logo">
+    <div>
+      <div class="brandname">Plan C</div>
+      <div class="brandsub">Mock Test Results · Answers · Your Score</div>
+    </div>
   </header>
   <nav class="nav" id="nav"></nav>
   <main id="app"></main>
-  <div class="footer">
-    <div><span class="coin">◉ INSERT COIN ◉</span></div>
-    <div style="margin-top:8px">© Plan C · The C Unit Arc · Mock Series</div>
-  </div>
+  <footer class="foot">© Plan C · The C Unit Arc · Mock Series</footer>
 </div>
 
 <script>
@@ -159,44 +253,20 @@ function absLink(params){
   Object.entries(params).forEach(([k,v]) => u.searchParams.set(k,v));
   return u.toString();
 }
-/* Question data format: [n, section, questionText, [A,B,C,D] | null, answerLetter, participants, correct, incorrect, skipped, accuracy] */
 const LETTERS = ['A','B','C','D'];
-function optsFor(q){ return q[3]; }
-function answerLetter(q){ return q[4]; }
 function answerText(q){
   const opts = q[3], ltr = q[4];
   if(!opts) return null;
   const idx = LETTERS.indexOf(ltr);
   return (idx >= 0 && opts[idx]) ? opts[idx] : null;
 }
-function renderAnswerCell(q){
-  const ltr = q[4], text = answerText(q);
-  if(text) return `<span class="ans-badge">${ltr}</span><span class="ans-text">${esc(text)}</span>`;
-  return `<span class="ans-badge">${ltr}</span><span class="ans-text no-opt">(option text not in source)</span>`;
-}
-function renderOptionsBlock(q){
-  const opts = q[3];
-  if(!opts) return `<div class="opts"><span class="note-no-opt">Source file only provided the correct option letter, not the option text.</span></div>`;
-  const ltr = q[4];
-  return `<div class="opts">${opts.map((o,i) => {
-    const L = LETTERS[i];
-    const isCorrect = L === ltr;
-    return `<span class="opt ${isCorrect?'opt-correct':''}">${L}) ${esc(o)}</span>`;
-  }).join('')}</div>`;
-}
-function renderQuestionCell(q){
-  return `<details class="qdetails">
-    <summary>${esc(q[2])}</summary>
-    ${renderOptionsBlock(q)}
-  </details>`;
-}
 
 /* ============ DATA ============ */
 const JU_Q = [
   [1,'Bangla','"কাঁটা" কোন ধরনের শব্দ?',['তৎসম','তদ্ভব','দেশি','বিদেশি'],'B',29,8,8,13,'50.0%'],
   [2,'Bangla','"টিকিয়া থাকাই চরম সার্থকতা নয়" উৎস?',['অপরিচিতা','মাসি-পিসি','বিলাসী','রেইনকোট'],'C',29,12,10,7,'54.5%'],
-  [3,'Bangla',"আয়কর' কোন সমাস?",['কর্মধারয়','তৎপুরুষ','অব্য�়ীভাব','বহুব্রীহি'],'A',29,5,10,14,'33.3%'],
-  [4,'Bangla',"মনগড়া' কোন সমাস?",['বহুব্রীহি','তৎপুরুষ','অব্য�়ীভাব','কর্মধারয়'],'B',29,6,5,18,'54.5%'],
+  [3,'Bangla',"আয়কর' কোন সমাস?",['কর্মধারয়','তৎপুরুষ','অব্যয়ীভাব','বহুব্রীহি'],'A',29,5,10,14,'33.3%'],
+  [4,'Bangla',"মনগড়া' কোন সমাস?",['বহুব্রীহি','তৎপুরুষ','অব্যয়ীভাব','কর্মধারয়'],'B',29,6,5,18,'54.5%'],
   [5,'Bangla',"ব্যাঙের আধুলি' বাগধারাটির অর্থ কী?",['সামান্য সম্পদ','কৃপণের সম্পদ','মূল্যহীন সম্পদ','গুপ্তধন'],'A',29,9,12,8,'42.9%'],
   [6,'IQ',"A family consists of six members A, B, C, D, E and F. C is the sister of F. B is the brother of E's husband. D is the father of A and grandfather of F. There are two fathers, three brothers and a mother in the group. Who is E's husband?",['A','B','C','D'],'A',29,13,3,13,'81.3%'],
   [7,'IQ','Five people are standing in a coffee line. Raihan is directly behind Joey. Rima is second in line. Sifat is behind Raihan. Monica is somewhere in the line. Who is first in line?',['Joey','Sifat','Raihan','Monica'],'D',29,21,1,7,'95.5%'],
@@ -338,19 +408,19 @@ const BUP_Q = [
   [60,'English Error Detection','(A) If I (B) was you, I (C) would not (D) accept the offer.',['If','was','would','accept'],'B',16,10,3,3,'76.9%'],
   [61,'English RC','What does the passage mainly discuss?',['The function of the voice in performance','The connection between voice and personality','Communication styles','The production of speech'],'B',16,8,2,6,'80.0%'],
   [62,'English RC','What is meant by "At interpersonal levels, tone may reflect ideas and feelings over and above the words chosen"?',['Feelings are expressed with different words','The tone of voice can carry information beyond the meaning of words','A high tone reflects emotional communication','Feelings are more difficult to express'],'B',16,7,1,8,'87.5%'],
-  [63,'English RC',"An exuberant tone of voice may be an indication of a person's—",null,'B',16,6,1,9,'85.7%'],
-  [64,'English RC','According to the passage, an overconfident front may hide—',null,'C',16,7,1,8,'87.5%'],
-  [65,'English RC','What does a constricted and harsh voice indicate?',null,'D',16,6,2,8,'75.0%'],
-  [66,'GK',"Who presented Bangladesh's national budget for FY2026-27?",null,'B',16,9,2,5,'81.8%'],
-  [67,'GK',"What is the size of Bangladesh's FY2026-27 national budget?",null,'C',16,10,0,6,'100.0%'],
-  [68,'GK','With which country did Bangladesh sign its first Economic Partnership Agreement (EPA) in 2026?',null,'A',16,4,5,7,'44.4%'],
-  [69,'GK','Where was the 14th WTO Ministerial Conference (MC14) held in 2026?',null,'D',16,1,0,15,'100.0%'],
-  [70,'GK','Who won the 2026 Nobel Prize in Economic Sciences?',null,'B',16,7,1,8,'87.5%'],
-  [71,'GK','Who became Chair of the US Federal Reserve in May 2026?',null,'A',16,0,2,14,'0.0%'],
-  [72,'GK','Which company raised about 75 billion through its Nasdaq IPO in June 2026?',null,'D',16,2,2,12,'50.0%'],
-  [73,'GK',"What is the inflation target in Bangladesh's FY2026-27 budget?",null,'C',16,3,5,8,'37.5%'],
-  [74,'GK','Which country hosted the 18th BRICS Summit in 2026?',null,'A',16,9,2,5,'81.8%'],
-  [75,'GK','Which country held the G20 presidency in 2026?',null,'D',16,5,3,8,'62.5%']
+  [63,'English RC',"An exuberant tone of voice may be an indication of a person's—",['General physical health','Personality','Ability to communicate','Vocal quality'],'B',16,6,1,9,'85.7%'],
+  [64,'English RC','According to the passage, an overconfident front may hide—',['Hostility','Friendliness','Shyness','Strength'],'C',16,7,1,8,'87.5%'],
+  [65,'English RC','What does a constricted and harsh voice indicate?',['Lethargy','Depression','Boredom','Anger'],'D',16,6,2,8,'75.0%'],
+  [66,'GK',"Who presented Bangladesh's national budget for FY2026-27?",['Salehuddin Ahmed','Amir Khosru Mahmud Chowdhury','AHM Mustafa Kamal','Salahuddin Ahmed'],'B',16,9,2,5,'81.8%'],
+  [67,'GK',"What is the size of Bangladesh's FY2026-27 national budget?",['Tk 7.90 lakh crore','Tk 8.48 lakh crore','Tk 9.38 lakh crore','Tk 10.25 lakh crore'],'C',16,10,0,6,'100.0%'],
+  [68,'GK','With which country did Bangladesh sign its first Economic Partnership Agreement (EPA) in 2026?',['Japan','China','India','South Korea'],'A',16,4,5,7,'44.4%'],
+  [69,'GK','Where was the 14th WTO Ministerial Conference (MC14) held in 2026?',['Abu Dhabi','Geneva','Nairobi','Yaoundé'],'D',16,1,0,15,'100.0%'],
+  [70,'GK','Who won the 2026 Nobel Prize in Economic Sciences?',['Daron Acemoglu and James Robinson','Robert E. Hall and Michael Woodford','Joel Mokyr and Philippe Aghion','Claudia Goldin and Lawrence Katz'],'B',16,7,1,8,'87.5%'],
+  [71,'GK','Who became Chair of the US Federal Reserve in May 2026?',['Kevin Warsh','Jerome Powell','Christopher Waller','Stephen Miran'],'A',16,0,2,14,'0.0%'],
+  [72,'GK','Which company raised about $75 billion through its Nasdaq IPO in June 2026?',['OpenAI','Stripe','ByteDance','SpaceX'],'D',16,2,2,12,'50.0%'],
+  [73,'GK',"What is the inflation target in Bangladesh's FY2026-27 budget?",['5.50%','6.50%','7.50%','8.50%'],'C',16,3,5,8,'37.5%'],
+  [74,'GK','Which country hosted the 18th BRICS Summit in 2026?',['India','China','Russia','Brazil'],'A',16,9,2,5,'81.8%'],
+  [75,'GK','Which country held the G20 presidency in 2026?',['South Africa','India','United Kingdom','United States'],'D',16,5,3,8,'62.5%']
 ];
 
 const JU_P = [
@@ -434,7 +504,7 @@ const MOCKS = {
   }
 };
 
-/* ============ BOOT: build people + email index once ============ */
+/* ============ BOOT ============ */
 Object.keys(MOCKS).forEach(k => {
   const m = MOCKS[k];
   m.people = m.peopleRaw.map(a => ({
@@ -447,7 +517,7 @@ Object.keys(MOCKS).forEach(k => {
   delete m.peopleRaw;
 });
 
-/* ============ COMPUTED SECTION SUMMARY (cached) ============ */
+/* ============ SECTION SUMMARY (cached) ============ */
 const sectionCache = {};
 function getSectionSummary(mock){
   if(sectionCache[mock]) return sectionCache[mock];
@@ -473,234 +543,270 @@ function getSectionSummary(mock){
   return out;
 }
 
+/* ============ QUESTION CARD ============ */
+function questionCard(q){
+  const no = q[0], section = q[1], text = q[2], opts = q[3], ans = q[4];
+  const total = q[5], correct = q[6], wrong = q[7], skipped = q[8], acc = q[9];
+  const txt = answerText(q);
+
+  const answerLine = txt
+    ? `✅ Correct answer: <b>${ans}) ${esc(txt)}</b>`
+    : `✅ Correct answer: <b>${ans})</b> <span class="muted">(option text was not in the source file)</span>`;
+
+  const optsBlock = opts
+    ? `<details class="opts">
+         <summary>Show all 4 choices</summary>
+         <ul>${opts.map((o,i) => {
+            const L = LETTERS[i];
+            return `<li class="${L === ans ? 'right' : ''}">${L}) ${esc(o)}${L === ans ? ' ✅' : ''}</li>`;
+         }).join('')}</ul>
+       </details>`
+    : '';
+
+  return `<article class="qcard">
+    <div class="qtop">
+      <span class="qno">Q${no}</span>
+      <span class="tag">${esc(section)}</span>
+      <span class="acc">${esc(acc)} got it right</span>
+    </div>
+    <div class="qtext">${esc(text)}</div>
+    <div class="qanswer">${answerLine}</div>
+    ${optsBlock}
+    <div class="qstats">👥 ${total} students &nbsp;·&nbsp; ✅ ${correct} right &nbsp;·&nbsp; ❌ ${wrong} wrong &nbsp;·&nbsp; ⏭ ${skipped} skipped</div>
+  </article>`;
+}
+
 /* ============ NAV ============ */
 function renderNav(){
+  const active = new URLSearchParams(location.search);
+  const mk = active.get('mock') || '';
   nav.innerHTML = `
-    <a href="?">HOME</a>
-    <a class="ju" href="?mock=ju&view=leaderboard">JU MERIT LIST</a>
-    <a class="bup" href="?mock=bup&view=leaderboard">BUP MERIT LIST</a>
-    <a class="ju" href="?mock=ju&view=questions">JU Q&amp;A</a>
-    <a class="bup" href="?mock=bup&view=questions">BUP Q&amp;A</a>`;
+    <a class="navlink ${!mk ? 'on' : ''}" href="?">🏠 Home</a>
+    <a class="navlink ${mk === 'ju' ? 'on' : ''}" href="?mock=ju&view=leaderboard">🏆 JU Rank List</a>
+    <a class="navlink ${mk === 'bup' ? 'on' : ''}" href="?mock=bup&view=leaderboard">🏆 BUP Rank List</a>
+    <a class="navlink" href="?mock=ju&view=questions">📝 JU Answers</a>
+    <a class="navlink" href="?mock=bup&view=questions">📝 BUP Answers</a>`;
 }
 
-/* ============ RENDER: HOME ============ */
+/* ============ HOME ============ */
 function renderHome(){
   app.innerHTML = `
-    <div style="text-align:center;margin-bottom:34px">
-      <h1>MERIT <span class="accent">LIST</span></h1>
-      <div class="subtitle">Two Mocks · Choose Your Mission</div>
-    </div>
+    <section class="hero">
+      <h1>👋 Welcome to Plan C</h1>
+      <p>Mock test results, answers, and your own score — all in one place. Pick a test below. It is easy!</p>
+    </section>
+
     <div class="grid two">
-      ${['ju','bup'].map((k,i) => {
+      ${['ju','bup'].map(k => {
         const m = MOCKS[k];
+        const emoji = k === 'ju' ? '📘' : '📗';
         return `
-          <div class="card ${k}">
-            <div class="card-number">Nº 0${i+1} · MERIT LIST</div>
-            <div class="card-title">${esc(m.title)}</div>
-            <div class="card-sub">Merit List · Question Answers · Personal Analysis</div>
-            <div class="card-stats">
-              <div class="s"><div class="k">PARTICIPANTS</div><div class="v">${m.stats.participants}</div></div>
-              <div class="s"><div class="k">AVG / ${m.total}</div><div class="v">${m.stats.avg}</div></div>
-              <div class="s"><div class="k">HIGHEST</div><div class="v">${m.stats.high}</div></div>
+        <section class="card ${k}">
+          <div class="card-head">
+            <span class="big-emoji">${emoji}</span>
+            <div>
+              <h2>${esc(m.title)}</h2>
+              <p class="muted">${m.stats.participants} students took this test</p>
             </div>
-            <div class="card-actions">
-              <button class="btn cyan" data-mock="${k}" data-view="leaderboard">▶ MERIT LIST</button>
-              <button class="btn" data-mock="${k}" data-view="questions">▶ QUESTION ANSWERS</button>
-              <button class="btn magenta" data-mock="${k}" data-view="analysis">▶ MY ANALYSIS</button>
-            </div>
-          </div>`;
+          </div>
+          <div class="mini-stats">
+            <div><span>${m.stats.participants}</span><small>Students</small></div>
+            <div><span>${m.stats.avg}</span><small>Average</small></div>
+            <div><span>${m.stats.high}</span><small>Top score</small></div>
+          </div>
+          <div class="actions">
+            <button class="btn primary block" data-mock="${k}" data-view="leaderboard">🏆 See the Rank List</button>
+            <button class="btn green block" data-mock="${k}" data-view="questions">📝 See Questions &amp; Answers</button>
+            <button class="btn pink block" data-mock="${k}" data-view="analysis">🎯 See My Result</button>
+          </div>
+        </section>`;
       }).join('')}
     </div>
-    <div class="panel" style="margin-top:22px">
-      <h2>OPEN YOUR ANALYSIS BY EMAIL</h2>
-      <div class="input-row">
-        <select id="mockSel"><option value="ju">JU IBA Mock</option><option value="bup">BUP Mock</option></select>
-        <input id="emailIn" type="email" placeholder="participant@email.com" autocomplete="email">
-        <button class="btn magenta" data-action="open-email">OPEN ANALYSIS</button>
+
+    <section class="card">
+      <h2>🔎 Find my result with my email</h2>
+      <p class="muted">Type the email you used in the test. That is all!</p>
+      <div class="formrow">
+        <label class="field">
+          <span>Which test?</span>
+          <select id="mockSel">
+            <option value="ju">📘 JU IBA Mock</option>
+            <option value="bup">📗 BUP Mock</option>
+          </select>
+        </label>
+        <label class="field grow">
+          <span>Your email</span>
+          <input id="emailIn" type="email" placeholder="you@example.com" autocomplete="email">
+        </label>
+        <button class="btn pink" data-action="open-email">🎯 Show My Result</button>
       </div>
-      <p class="muted small" style="margin-top:10px">The emailed analysis link uses <code>?mock=ju&amp;view=analysis&amp;email=...</code> and contains every detail — rank, score, accuracy, section breakdown and the full question-wise review.</p>
-    </div>
-    <div class="panel">
-      <h2>QUESTION ANSWERS — OPEN TO EVERYONE</h2>
-      <p class="muted small" style="margin-bottom:12px">Did not attend the mock? No problem. Every question is shown with its <b>correct answer spelled out in full</b> (e.g. <span class="ans-badge">B</span><span class="ans-text">তদ্ভব</span>).</p>
-      <div class="input-row">
-        <button class="btn" data-mock="ju" data-view="questions">▶ JU IBA QUESTION ANSWERS</button>
-        <button class="btn magenta" data-mock="bup" data-view="questions">▶ BUP QUESTION ANSWERS</button>
-      </div>
-    </div>`;
+    </section>
+
+    <section class="card">
+      <h2>❓ How do I use this?</h2>
+      <ol class="steps">
+        <li><b>Pick a test.</b> Press one of the three big buttons above.</li>
+        <li><b>See the answers.</b> Press "See Questions &amp; Answers". The correct answer is written in green. Tap "Show all 4 choices" to see every option.</li>
+        <li><b>See your own score.</b> Press "See My Result", type your email, and press the pink button.</li>
+      </ol>
+    </section>`;
 }
 
-/* ============ RENDER: LEADERBOARD ============ */
+/* ============ LEADERBOARD ============ */
 function renderLeaderboard(mock, hlEmail){
   const m = MOCKS[mock];
   const hl = (hlEmail || '').toLowerCase();
   const sections = getSectionSummary(mock);
 
   app.innerHTML = `
-    <div class="crumb">
-      <a class="btn cyan" href="?">← HOME</a>
-      <button class="btn" data-mock="${mock}" data-view="questions">QUESTION ANSWERS</button>
-      <button class="btn magenta" data-mock="${mock}" data-view="analysis">MY ANALYSIS</button>
+    <div class="crumbs">
+      <a class="btn soft" href="?">⬅ Back to Home</a>
+      <button class="btn green" data-mock="${mock}" data-view="questions">📝 Questions &amp; Answers</button>
+      <button class="btn pink" data-mock="${mock}" data-view="analysis">🎯 My Result</button>
     </div>
-    <div class="panel">
-      <h2>${esc(m.title)} — MERIT LIST</h2>
-      <div class="stat-row">
-        <div class="stat"><div class="k">PARTICIPANTS</div><div class="v">${m.stats.participants}</div></div>
-        <div class="stat"><div class="k">AVG / ${m.total}</div><div class="v">${m.stats.avg}</div></div>
-        <div class="stat"><div class="k">HIGHEST / ${m.total}</div><div class="v">${m.stats.high}</div></div>
+
+    <section class="card">
+      <h2>🏆 ${esc(m.title)} — Rank List</h2>
+      <div class="mini-stats">
+        <div><span>${m.stats.participants}</span><small>Students</small></div>
+        <div><span>${m.stats.avg}</span><small>Average / ${m.total}</small></div>
+        <div><span>${m.stats.high}</span><small>Top score</small></div>
       </div>
-      ${mock === 'bup' ? '<div class="note">BUP ranks are within each question set (Set 1 / Set 2 / Set 3).</div>' : ''}
-      <div class="table-wrap">
-        <table>
+      ${mock === 'bup' ? '<p class="note">ℹ️ BUP students are ranked inside their own question set (Set 1, Set 2 or Set 3).</p>' : ''}
+      <div class="tablewrap">
+        <table class="resp">
           <thead><tr>
-            <th>Rank</th><th>Name</th><th>Email</th><th>Correct</th><th>Wrong</th><th>Skipped</th>
-            <th>Accuracy</th><th>Net</th><th>Score / ${m.total}</th>${mock === 'bup' ? '<th>Set</th>' : ''}
+            <th>Rank</th><th>Name</th><th>Score</th><th>Right</th><th>Wrong</th>
+            <th>Skipped</th><th>Accuracy</th><th>Net</th>${mock === 'bup' ? '<th>Set</th>' : ''}
           </tr></thead>
           <tbody>
             ${m.people.map(p => `
-              <tr class="${p.email.toLowerCase() === hl ? 'row-hl' : ''}">
-                <td>${p.rank}</td><td>${esc(p.name)}</td><td>${esc(p.email)}</td>
-                <td class="num">${p.correct}</td><td class="num">${p.incorrect}</td><td class="num">${p.skipped}</td>
-                <td>${esc(p.accuracy)}</td><td class="num">${num(p.net)}</td>
-                <td class="num"><span class="pill green">${num(p.score)}</span></td>
-                ${mock === 'bup' ? `<td>${esc(p.set || '')}</td>` : ''}
+              <tr class="${p.email.toLowerCase() === hl ? 'hl' : ''}">
+                <td data-label="Rank"><span class="rankbadge ${p.rank <= 3 ? 'top' : ''}">${p.rank}</span></td>
+                <td data-label="Name"><b>${esc(p.name)}</b><br><small class="muted">${esc(p.email)}</small></td>
+                <td data-label="Score"><span class="scorepill">${num(p.score)} / ${m.total}</span></td>
+                <td data-label="Right" class="num">${p.correct}</td>
+                <td data-label="Wrong" class="num">${p.incorrect}</td>
+                <td data-label="Skipped" class="num">${p.skipped}</td>
+                <td data-label="Accuracy">${esc(p.accuracy)}</td>
+                <td data-label="Net" class="num">${num(p.net)}</td>
+                ${mock === 'bup' ? `<td data-label="Set"><span class="tag pink">${esc(p.set || '')}</span></td>` : ''}
               </tr>`).join('')}
           </tbody>
         </table>
       </div>
-    </div>
-    <div class="panel">
-      <h2>SECTION SUMMARY</h2>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Section</th><th>Questions</th><th>Correct</th><th>Incorrect</th><th>Skipped</th><th>Accuracy</th><th>Avg marks / person</th></tr></thead>
+    </section>
+
+    <section class="card">
+      <h2>📊 Section Summary</h2>
+      <p class="muted">How all students did in each part of the test.</p>
+      <div class="tablewrap">
+        <table class="resp">
+          <thead><tr>
+            <th>Section</th><th>Questions</th><th>Right</th><th>Wrong</th>
+            <th>Skipped</th><th>Accuracy</th><th>Avg marks</th>
+          </tr></thead>
           <tbody>
             ${sections.map(s => `
-              <tr><td>${esc(s.section)}</td><td class="num">${s.questions}</td><td class="num">${s.correct}</td>
-              <td class="num">${s.incorrect}</td><td class="num">${s.skipped}</td><td>${s.accuracy}</td>
-              <td class="num">${s.avgMarks}</td></tr>`).join('')}
+              <tr>
+                <td data-label="Section"><b>${esc(s.section)}</b></td>
+                <td data-label="Questions" class="num">${s.questions}</td>
+                <td data-label="Right" class="num">${s.correct}</td>
+                <td data-label="Wrong" class="num">${s.incorrect}</td>
+                <td data-label="Skipped" class="num">${s.skipped}</td>
+                <td data-label="Accuracy">${s.accuracy}</td>
+                <td data-label="Avg marks" class="num">${s.avgMarks}</td>
+              </tr>`).join('')}
           </tbody>
         </table>
       </div>
-      ${mock === 'bup' ? '<p class="muted small" style="margin-top:10px">Statistics and Economics appeared only in Sets 1–2; question-wise data here is for Set 3.</p>' : ''}
-      <div style="margin-top:14px"><button class="btn" data-mock="${mock}" data-view="questions">▶ VIEW ALL QUESTION ANSWERS</button></div>
-    </div>`;
+      ${mock === 'bup' ? '<p class="muted small">Statistics and Economics appeared only in Sets 1–2. The question data here is for Set 3.</p>' : ''}
+      <div class="actions">
+        <button class="btn green block" data-mock="${mock}" data-view="questions">📝 See All Questions &amp; Answers</button>
+      </div>
+    </section>`;
 }
 
-/* ============ RENDER: QUESTIONS (optimised: body-only update) ============ */
+/* ============ QUESTIONS ============ */
 let _qMock = null;
 
 function renderQuestions(mock){
   const m = MOCKS[mock];
-  const sectionSet = new Set(m.questions.map(q => q[1]));
+  const sectionSet = [...new Set(m.questions.map(q => q[1]))];
   _qMock = mock;
 
   app.innerHTML = `
-    <div class="crumb">
-      <a class="btn cyan" href="?">← HOME</a>
-      <button class="btn cyan" data-mock="${mock}" data-view="leaderboard">MERIT LIST</button>
-      <button class="btn magenta" data-mock="${mock}" data-view="analysis">MY ANALYSIS</button>
+    <div class="crumbs">
+      <a class="btn soft" href="?">⬅ Back to Home</a>
+      <button class="btn primary" data-mock="${mock}" data-view="leaderboard">🏆 Rank List</button>
+      <button class="btn pink" data-mock="${mock}" data-view="analysis">🎯 My Result</button>
     </div>
-    <div class="panel">
-      <h2>${esc(m.title)} — QUESTION ANSWERS</h2>
-      <div class="note">
-        Open to everyone — no email and no mock attendance required.
-        <b>Correct answers are spelled out in full</b> next to each question.
-        Click any question to see all four options.
-        ${mock === 'bup' ? '<br>BUP question-wise analysis is based on Set 3 (16 participants). Questions 63–75: the source only provided the correct option letter, not the option text.' : ''}
+
+    <section class="card">
+      <h2>📝 ${esc(m.title)} — Questions &amp; Answers</h2>
+      <p class="muted">Everyone can see this. The correct answer is written in green. Tap “Show all 4 choices” to see every option.</p>
+      ${mock === 'bup' ? '<p class="note">ℹ️ BUP question data is from Set 3 (16 students).</p>' : ''}
+
+      <div class="formrow">
+        <label class="field">
+          <span>Show only one part</span>
+          <select id="secFilter">
+            <option value="">All parts</option>
+            ${sectionSet.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('')}
+          </select>
+        </label>
+        <label class="field grow">
+          <span>Search a question or number</span>
+          <input id="qSearch" type="text" placeholder="e.g. Math, or 12">
+        </label>
       </div>
-      <div class="input-row" style="margin:12px 0">
-        <select id="secFilter">
-          <option value="">All sections</option>
-          ${[...sectionSet].map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('')}
-        </select>
-        <input id="qSearch" type="text" placeholder="Search question or Q no...">
-        <span class="muted small" id="qCount"></span>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr>
-            <th>Q No</th><th>Section</th><th>Question (click for options)</th>
-            <th>Correct Answer</th><th>Participants</th><th>Correct</th><th>Incorrect</th><th>Skipped</th><th>Accuracy</th>
-          </tr></thead>
-          <tbody id="qBody"></tbody>
-        </table>
-      </div>
-    </div>`;
+      <p class="muted small" id="qCount"></p>
+
+      <div class="qlist" id="qList"></div>
+    </section>`;
 
   paintQuestions(mock, '', '');
 }
 
 function paintQuestions(mock, section, search){
   const m = MOCKS[mock];
-  const body = $('qBody'); if(!body) return;
+  const list = $('qList'); if(!list) return;
   const q = search.trim().toLowerCase();
-  const rows = [];
-  for(const item of m.questions){
-    if(section && item[1] !== section) continue;
-    if(q && !item[2].toLowerCase().includes(q) && String(item[0]) !== q) continue;
-    rows.push(item);
-  }
-  $('qCount').textContent = rows.length + ' of ' + m.questions.length + ' questions';
+  const rows = m.questions.filter(it =>
+    (!section || it[1] === section) &&
+    (!q || it[2].toLowerCase().includes(q) || String(it[0]) === q)
+  );
+  const cnt = $('qCount');
+  if(cnt) cnt.textContent = `Showing ${rows.length} of ${m.questions.length} questions`;
+
   if(!rows.length){
-    body.innerHTML = '<tr><td colspan="9" class="muted">No questions match this filter.</td></tr>';
+    list.innerHTML = '<p class="muted">No questions matched your search. Try another word.</p>';
     return;
   }
-  body.innerHTML = rows.map(it => `
-    <tr>
-      <td>${it[0]}</td>
-      <td>${esc(it[1])}</td>
-      <td>${renderQuestionCell(it)}</td>
-      <td>${renderAnswerCell(it)}</td>
-      <td class="num">${it[5]}</td>
-      <td class="num">${it[6]}</td>
-      <td class="num">${it[7]}</td>
-      <td class="num">${it[8]}</td>
-      <td>${esc(it[9])}</td>
-    </tr>`).join('');
+  list.innerHTML = rows.map(questionCard).join('');
 }
 
-/* ============ RENDER: ANALYSIS ============ */
+/* ============ ANALYSIS ============ */
 function sectionBreakdownHTML(m, p){
-  const rows = m.sections.map((sec, i) => {
+  return `<div class="bars">${m.sections.map((sec, i) => {
     const s = p.sections ? p.sections[i] : null;
     if(!s){
-      return `<tr><td>${esc(sec)}</td><td class="num">-</td><td class="num">-</td><td class="num">-</td><td>-</td><td>—</td></tr>`;
+      return `<div class="barrow">
+        <div class="barhead"><span class="barname">${esc(sec)}</span><span class="barnum">No data</span></div>
+        <div class="track"><div class="fill" style="width:0%"></div></div>
+      </div>`;
     }
-    const acc = s[3] === '-' ? null : parseFloat(s[3]);
-    const w = acc === null ? 0 : Math.max(0, Math.min(100, acc));
-    const cls = acc === null ? '' : (acc < 50 ? 'low' : acc < 75 ? 'mid' : '');
-    return `<tr>
-      <td>${esc(sec)}</td>
-      <td class="num">${s[0]}</td><td class="num">${s[1]}</td><td class="num">${num(s[2])}</td>
-      <td>${esc(s[3])}</td>
-      <td><div class="bar-track"><div class="bar-fill ${cls}" style="width:${w}%"></div></div></td>
-    </tr>`;
-  }).join('');
-  return `<div class="table-wrap"><table>
-    <thead><tr><th>Section</th><th>Correct</th><th>Wrong</th><th>Marks</th><th>Accuracy</th><th>Graph</th></tr></thead>
-    <tbody>${rows}</tbody></table></div>`;
-}
-
-function questionReviewHTML(mock){
-  const m = MOCKS[mock];
-  return `<div class="table-wrap"><table>
-    <thead><tr>
-      <th>Q No</th><th>Section</th><th>Question (click for options)</th><th>Correct Answer</th>
-      <th>Participants</th><th>Correct</th><th>Incorrect</th><th>Skipped</th><th>Accuracy</th>
-    </tr></thead>
-    <tbody>${m.questions.map(q => `
-      <tr>
-        <td>${q[0]}</td>
-        <td>${esc(q[1])}</td>
-        <td>${renderQuestionCell(q)}</td>
-        <td>${renderAnswerCell(q)}</td>
-        <td class="num">${q[5]}</td>
-        <td class="num">${q[6]}</td>
-        <td class="num">${q[7]}</td>
-        <td class="num">${q[8]}</td>
-        <td>${esc(q[9])}</td>
-      </tr>`).join('')}</tbody></table></div>`;
+    const accNum = s[3] === '-' ? null : parseFloat(s[3]);
+    const w = accNum === null ? 0 : Math.max(0, Math.min(100, accNum));
+    const cls = accNum === null ? '' : (accNum < 50 ? 'low' : accNum < 75 ? 'mid' : '');
+    return `<div class="barrow">
+      <div class="barhead">
+        <span class="barname">${esc(sec)}</span>
+        <span class="barnum">✅ ${s[0]} right · ❌ ${s[1]} wrong · ${num(s[2])} marks · ${esc(s[3])}</span>
+      </div>
+      <div class="track"><div class="fill ${cls}" style="width:${w}%"></div></div>
+    </div>`;
+  }).join('')}</div>`;
 }
 
 function renderAnalysis(mock, email){
@@ -708,105 +814,106 @@ function renderAnalysis(mock, email){
 
   if(!email){
     app.innerHTML = `
-      <div class="crumb">
-        <a class="btn cyan" href="?">← HOME</a>
-        <button class="btn cyan" data-mock="${mock}" data-view="leaderboard">MERIT LIST</button>
-        <button class="btn" data-mock="${mock}" data-view="questions">QUESTION ANSWERS</button>
+      <div class="crumbs">
+        <a class="btn soft" href="?">⬅ Back to Home</a>
+        <button class="btn primary" data-mock="${mock}" data-view="leaderboard">🏆 Rank List</button>
+        <button class="btn green" data-mock="${mock}" data-view="questions">📝 Questions &amp; Answers</button>
       </div>
-      <div class="panel personal">
-        <h2>${esc(m.title)} — OPEN YOUR ANALYSIS</h2>
-        <div class="input-row">
-          <input id="emailIn" type="email" placeholder="participant@email.com" autocomplete="email">
-          <button class="btn magenta" data-action="open-email" data-mock="${mock}">OPEN ANALYSIS</button>
+      <section class="card">
+        <h2>🎯 ${esc(m.title)} — My Result</h2>
+        <p class="muted">Type the email you used in the test.</p>
+        <div class="formrow">
+          <label class="field grow">
+            <span>Your email</span>
+            <input id="emailIn" type="email" placeholder="you@example.com" autocomplete="email">
+          </label>
+          <button class="btn pink" data-action="open-email" data-mock="${mock}">🎯 Show My Result</button>
         </div>
-        <p class="muted small" style="margin-top:10px">Enter the email you used in the mock.</p>
-      </div>`;
+      </section>`;
     return;
   }
 
   const p = m.emailMap.get(email.trim().toLowerCase());
   if(!p){
     app.innerHTML = `
-      <div class="crumb">
-        <a class="btn cyan" href="?">← HOME</a>
-        <button class="btn cyan" data-mock="${mock}" data-view="leaderboard">MERIT LIST</button>
-        <button class="btn" data-mock="${mock}" data-view="questions">QUESTION ANSWERS</button>
+      <div class="crumbs">
+        <a class="btn soft" href="?">⬅ Back to Home</a>
+        <button class="btn primary" data-mock="${mock}" data-view="leaderboard">🏆 Rank List</button>
+        <button class="btn green" data-mock="${mock}" data-view="questions">📝 Questions &amp; Answers</button>
       </div>
-      <div class="panel personal">
-        <h2>ANALYSIS NOT FOUND</h2>
-        <p class="muted">No participant found for <b>${esc(email)}</b> in ${esc(m.title)}.</p>
-        <div class="note">Did not attend the mock? You can still view every question and its full correct answer text.</div>
-        <div style="margin-top:12px">
-          <button class="btn" data-mock="${mock}" data-view="questions">▶ VIEW ALL QUESTION ANSWERS</button>
-          <button class="btn cyan" data-mock="${mock}" data-view="leaderboard">▶ MERIT LIST</button>
+      <section class="card">
+        <h2>😕 Result not found</h2>
+        <p>We could not find <b>${esc(email)}</b> in the ${esc(m.title)} list.</p>
+        <p class="note">Check the spelling of your email. Or just look at the questions and answers — they are open to everyone.</p>
+        <div class="actions">
+          <button class="btn green block" data-mock="${mock}" data-view="questions">📝 See Questions &amp; Answers</button>
+          <button class="btn primary block" data-mock="${mock}" data-view="leaderboard">🏆 See the Rank List</button>
         </div>
-      </div>`;
+      </section>`;
     return;
   }
 
   const link = absLink({mock, view:'analysis', email:p.email});
   const qlink = absLink({mock, view:'questions'});
-  const subject = encodeURIComponent(`Your ${m.title} Analysis — Plan C`);
+  const subject = encodeURIComponent(`Your ${m.title} Result — Plan C`);
   const body = encodeURIComponent(
-    `Hi ${p.name},\n\nYour ${m.title} analysis is ready.\n\nFull analysis: ${link}\nQuestion answers: ${qlink}\n\nRank: ${p.rank} of ${m.stats.participants}\nScore: ${num(p.score)} / ${m.total}\nAccuracy: ${p.accuracy}\nNet score: ${num(p.net)}\nCorrect: ${p.correct} | Wrong: ${p.incorrect} | Skipped: ${p.skipped}\n${p.set ? 'Question set: ' + p.set + '\n' : ''}\nOpen the link above to see the section breakdown and the complete question-wise review with correct answers spelled out.\n\n— Plan C`
+    `Hi ${p.name},\n\nYour ${m.title} result is ready.\n\nFull result: ${link}\nQuestions & answers: ${qlink}\n\nRank: ${p.rank} of ${m.stats.participants}\nScore: ${num(p.score)} / ${m.total}\nAccuracy: ${p.accuracy}\nNet score: ${num(p.net)}\nRight: ${p.correct} | Wrong: ${p.incorrect} | Skipped: ${p.skipped}\n${p.set ? 'Question set: ' + p.set + '\n' : ''}\nOpen the link to see the section breakdown and the full question review.\n\n— Plan C`
   );
 
   app.innerHTML = `
-    <div class="crumb">
-      <a class="btn cyan" href="?">← HOME</a>
-      <button class="btn cyan" data-mock="${mock}" data-view="leaderboard">MERIT LIST</button>
-      <button class="btn" data-mock="${mock}" data-view="questions">QUESTION ANSWERS</button>
-      <button class="btn yellow" data-action="print">PRINT / SAVE PDF</button>
+    <div class="crumbs">
+      <a class="btn soft" href="?">⬅ Back to Home</a>
+      <button class="btn primary" data-mock="${mock}" data-view="leaderboard">🏆 Rank List</button>
+      <button class="btn green" data-mock="${mock}" data-view="questions">📝 Questions &amp; Answers</button>
+      <button class="btn soft" data-action="print">🖨 Print / Save PDF</button>
     </div>
-    <div class="panel personal">
-      <h2>${esc(m.title)} — PERSONAL ANALYSIS</h2>
-      <div style="display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;margin-bottom:16px">
-        <div>
-          <div class="muted small">NAME</div>
-          <div style="font-size:28px;line-height:1.1">${esc(p.name)}</div>
-          <div class="muted small">${esc(p.email)}</div>
-          ${p.set ? `<div style="margin-top:6px"><span class="pill yellow">${esc(p.set)}</span></div>` : ''}
-        </div>
-        <div>
-          <div class="muted small">SCORE / ${m.total}</div>
-          <div class="big-score">${num(p.score)}</div>
-        </div>
-      </div>
-      <div class="personal-grid">
-        <div class="stat"><div class="k">RANK</div><div class="v">${p.rank}</div></div>
-        <div class="stat"><div class="k">ACCURACY</div><div class="v" style="font-size:22px">${esc(p.accuracy)}</div></div>
-        <div class="stat"><div class="k">NET SCORE</div><div class="v" style="font-size:22px">${num(p.net)}</div></div>
-        <div class="stat"><div class="k">C / W / S</div><div class="v" style="font-size:20px">${p.correct} / ${p.incorrect} / ${p.skipped}</div></div>
-      </div>
-      <h3>SECTION BREAKDOWN</h3>
-      ${sectionBreakdownHTML(m, p)}
-      <div class="card-actions" style="margin-top:16px;border-top:1px dashed rgba(255,0,170,.25)">
-        <a class="btn yellow" href="mailto:${encodeURIComponent(p.email)}?subject=${subject}&body=${body}">✉ EMAIL THIS ANALYSIS</a>
-        <button class="btn magenta" data-action="copy-link" data-link="${esc(link)}">COPY ANALYSIS LINK</button>
-        <button class="btn" data-mock="${mock}" data-view="questions">▶ ALL QUESTION ANSWERS</button>
-        <button class="btn cyan" data-mock="${mock}" data-view="leaderboard">▶ MERIT LIST</button>
-      </div>
-      <p class="muted small" style="margin-top:10px">Analysis link: <code style="color:#39ff14;word-break:break-all">${esc(link)}</code></p>
-    </div>
-    <div class="panel q-panel" id="qReview" data-mock="${mock}">
-      <h2>QUESTION-WISE REVIEW — ALL ${m.questions.length} QUESTIONS</h2>
-      <p class="muted small" style="margin-bottom:10px">Every question with its correct answer spelled out in full. Click any question to expand all four options. This section is always available, even if you did not attend the mock.</p>
-      <div id="qReviewBody"><div class="muted" style="padding:20px 0">Loading question review…</div></div>
-    </div>`;
 
-  const qPanel = $('qReview');
-  const inject = () => {
-    const slot = $('qReviewBody');
-    if(slot){ slot.outerHTML = questionReviewHTML(mock); }
-  };
-  if('IntersectionObserver' in window){
-    const io = new IntersectionObserver(entries => {
-      if(entries.some(e => e.isIntersecting)){ inject(); io.disconnect(); }
-    }, {rootMargin: '300px'});
-    io.observe(qPanel);
-  } else {
-    inject();
-  }
+    <section class="card">
+      <div class="who">
+        <div class="avatar">🙂</div>
+        <div>
+          <h2>${esc(p.name)}</h2>
+          <p class="muted">${esc(p.email)}</p>
+          ${p.set ? `<span class="tag pink">${esc(p.set)}</span>` : ''}
+        </div>
+      </div>
+
+      <div class="results">
+        <div class="resbox big">
+          <div class="rk">Score</div>
+          <div class="rv">${num(p.score)}<small> / ${m.total}</small></div>
+        </div>
+        <div class="resbox">
+          <div class="rk">Rank</div>
+          <div class="rv">#${p.rank}</div>
+        </div>
+        <div class="resbox">
+          <div class="rk">Accuracy</div>
+          <div class="rv" style="font-size:26px">${esc(p.accuracy)}</div>
+        </div>
+        <div class="resbox">
+          <div class="rk">Net score</div>
+          <div class="rv" style="font-size:26px">${num(p.net)}</div>
+        </div>
+      </div>
+
+      <p class="muted"><b>✅ Right:</b> ${p.correct} &nbsp;·&nbsp; <b>❌ Wrong:</b> ${p.incorrect} &nbsp;·&nbsp; <b>⏭ Skipped:</b> ${p.skipped}</p>
+
+      <h3 style="margin-top:20px">📊 How you did in each part</h3>
+      ${sectionBreakdownHTML(m, p)}
+
+      <div class="actions" style="margin-top:18px">
+        <a class="btn soft block" href="mailto:${encodeURIComponent(p.email)}?subject=${subject}&body=${body}">✉ Email this result to me</a>
+        <button class="btn pink block" data-action="copy-link" data-link="${esc(link)}">🔗 Copy my result link</button>
+      </div>
+      <p class="muted small" style="margin-top:10px;word-break:break-all">My link: <code>${esc(link)}</code></p>
+    </section>
+
+    <section class="card">
+      <h2>📝 Every question, with the answer</h2>
+      <p class="muted">Tap “Show all 4 choices” under any question to see every option. The right one is marked ✅.</p>
+      <div class="qlist">${m.questions.map(questionCard).join('')}</div>
+    </section>`;
 }
 
 /* ============ EVENT DELEGATION ============ */
@@ -819,10 +926,11 @@ document.addEventListener('click', e => {
   const actEl = e.target.closest('[data-action]');
   if(!actEl) return;
   const action = actEl.dataset.action;
+
   if(action === 'open-email'){
     const mock = actEl.dataset.mock || ($('mockSel') && $('mockSel').value) || 'ju';
     const email = $('emailIn') && $('emailIn').value.trim();
-    if(!email){ alert('Please enter an email address.'); return; }
+    if(!email){ alert('Please type your email address first.'); return; }
     goTo(mock, 'analysis', email);
   } else if(action === 'print'){
     window.print();
@@ -830,7 +938,7 @@ document.addEventListener('click', e => {
     const link = actEl.dataset.link;
     if(navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(link).then(
-        () => { const old = actEl.textContent; actEl.textContent = 'COPIED!'; setTimeout(() => actEl.textContent = old, 1200); },
+        () => { const old = actEl.textContent; actEl.textContent = '✅ Copied!'; setTimeout(() => actEl.textContent = old, 1400); },
         () => prompt('Copy this link:', link)
       );
     } else {
@@ -839,19 +947,18 @@ document.addEventListener('click', e => {
   }
 });
 
-/* Debounced question search */
 document.addEventListener('input', e => {
   if(e.target.id === 'qSearch'){
     clearTimeout(e.target._t);
     e.target._t = setTimeout(() => {
-      const sec = $('secFilter') && $('secFilter').value || '';
+      const sec = ($('secFilter') && $('secFilter').value) || '';
       paintQuestions(_qMock, sec, e.target.value);
     }, 150);
   }
 });
 document.addEventListener('change', e => {
   if(e.target.id === 'secFilter'){
-    const search = $('qSearch') && $('qSearch').value || '';
+    const search = ($('qSearch') && $('qSearch').value) || '';
     paintQuestions(_qMock, e.target.value, search);
   }
 });
