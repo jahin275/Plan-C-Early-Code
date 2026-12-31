@@ -221,7 +221,7 @@ mjx-container[jax="CHTML"][display="true"] { display:block; margin:.6em 0; text-
   letter-spacing:.08em;
   font-weight:bold;
 }
-#snakeCanvas {
+#flappyCanvas {
   display:block;
   width:100%;
   max-width:360px;
@@ -229,7 +229,9 @@ mjx-container[jax="CHTML"][display="true"] { display:block; margin:.6em 0; text-
   margin:0 auto;
   border-radius:8px;
   border:2px solid var(--neon-purple);
-  background:#f9f7f2;
+  background:#dff1fb;
+  touch-action:none;
+  cursor:pointer;
 }
 .loading-subtitle {
   color:var(--neon-cyan);
@@ -355,6 +357,13 @@ mjx-container[jax="CHTML"][display="true"] { display:block; margin:.6em 0; text-
   background:rgba(239,108,0,.08); color:var(--neon-yellow); border:1px solid var(--neon-yellow);
 }
 
+/* ── VOCABJAM ── */
+.vocabjam-frame-wrap {
+  background:var(--bg-card); border:1px solid var(--border); border-radius:12px;
+  overflow:hidden; box-shadow:var(--shadow-sm); height:70vh; min-height:420px;
+}
+.vocabjam-frame-wrap iframe { width:100%; height:100%; border:none; display:block; }
+
 @media (max-width:767px) {
   .layout { flex-direction:column; }
   .sidebar {
@@ -432,6 +441,7 @@ mjx-container[jax="CHTML"][display="true"] { display:block; margin:.6em 0; text-
   .modal-body { padding:.75rem 1rem; }
 
   .practice-search-row input { min-width:100%; }
+  .vocabjam-frame-wrap { height:62vh; }
 }
 
 @media (max-width:380px) {
@@ -464,8 +474,8 @@ window.MathJax = {
 <div id="loadingOverlay" class="loading-overlay hidden">
   <div class="loading-card">
     <h2 id="loadingTitle">Loading…</h2>
-    <canvas id="snakeCanvas" width="360" height="240"></canvas>
-    <p class="loading-subtitle" id="loadingSubtitle">Please wait</p>
+    <canvas id="flappyCanvas" width="360" height="240"></canvas>
+    <p class="loading-subtitle" id="loadingSubtitle">Please wait — tap the game to flap</p>
   </div>
 </div>
 
@@ -588,115 +598,262 @@ let QUESTIONS=[], EXAM_META=null, answers=[];
 let tabSwitches=0, timeLeft=45*60, timerInterval=null, examActive=false;
 let examStartTime=null, examEndTime=null, timeTakenSeconds=0;
 let DURATION_MIN=45, SECTION_RANGES={}, countdownInterval=null;
-let snakeInstance=null;
+let loadingGameInstance=null;
 
 let isPracticeMode=false, practiceMeta=null, practiceExams=[], practiceAttemptsData=null;
 let practiceSort='default', practiceSearch='', practiceSubjectFilter='All';
 let practiceSearchTimer=null;
 
-/* ═══════════════ SNAKE GAME ═══════════════ */
-function startSnake(canvasId) {
+/* ═══════════════ FLAPPY BIRD LOADING GAME ═══════════════ */
+function startFlappy(canvasId) {
   const canvas = document.getElementById(canvasId);
   if (!canvas) return null;
   const ctx = canvas.getContext('2d');
   const W = canvas.width, H = canvas.height;
-  const CELL = 15;
-  const COLS = Math.floor(W / CELL);
-  const ROWS = Math.floor(H / CELL);
 
-  let snake, dir, food, score, gameOver, raf, tickCount;
+  canvas.style.touchAction = 'none';
+  canvas.style.cursor = 'pointer';
 
-  function placeFood() {
-    let tries = 0;
-    do {
-      food = { x: Math.floor(Math.random() * COLS), y: Math.floor(Math.random() * ROWS) };
-      tries++;
-    } while (snake.some(s => s.x === food.x && s.y === food.y) && tries < 200);
+  const GROUND_H = 34;
+  const SKY_H = H - GROUND_H;
+  const GRAVITY = 0.45;
+  const FLAP = -7.0;
+  const SPEED = 2.4;
+  const PIPE_W = 48;
+  const PIPE_GAP = 88;
+  const PIPE_SPACING = 190;
+
+  const bird = { x: 78, y: SKY_H / 2, vy: 0, r: 11, rot: 0 };
+
+  let pipes = [];
+  let score = 0;
+  let frame = 0;      // resets each round (hint timing)
+  let tick = 0;       // never resets (cloud scroll)
+  let groundOffset = 0;
+  let over = false;
+  let overFrames = 0;
+  let raf = null;
+
+  function randGapY() {
+    const margin = 34;
+    const min = margin;
+    const max = SKY_H - PIPE_GAP - margin;
+    return min + Math.random() * Math.max(1, max - min);
+  }
+
+  function spawnPipe(x) {
+    pipes.push({ x: x, gapY: randGapY(), scored: false });
   }
 
   function reset() {
-    const midY = Math.floor(ROWS / 2);
-    snake = [{ x: 4, y: midY }, { x: 3, y: midY }, { x: 2, y: midY }];
-    dir = { x: 1, y: 0 };
-    score = 0; gameOver = false; tickCount = 0;
-    placeFood();
+    bird.y = SKY_H / 2 - 24;
+    bird.vy = 0;
+    bird.rot = 0;
+    pipes = [];
+    score = 0;
+    frame = 0;
+    over = false;
+    overFrames = 0;
+    spawnPipe(W + 70);
+    spawnPipe(W + 70 + PIPE_SPACING);
   }
 
-  function step() {
-    if (gameOver) { reset(); return; }
-    const head = snake[0];
-    const dirs = [{ x: 1, y: 0 }, { x: -1, y: 0 }, { x: 0, y: 1 }, { x: 0, y: -1 }];
-    const valid = dirs.filter(d => {
-      if (d.x === -dir.x && d.y === -dir.y) return false;
-      const nx = head.x + d.x, ny = head.y + d.y;
-      if (nx < 0 || nx >= COLS || ny < 0 || ny >= ROWS) return false;
-      if (snake.slice(0, -1).some(s => s.x === nx && s.y === ny)) return false;
-      return true;
-    });
-    if (!valid.length) { gameOver = true; return; }
-    valid.sort((a, b) => {
-      const da = Math.abs(head.x + a.x - food.x) + Math.abs(head.y + a.y - food.y);
-      const db = Math.abs(head.x + b.x - food.x) + Math.abs(head.y + b.y - food.y);
-      return da - db;
-    });
-    dir = valid[0];
-    const newHead = { x: head.x + dir.x, y: head.y + dir.y };
-    snake.unshift(newHead);
-    if (newHead.x === food.x && newHead.y === food.y) { score++; placeFood(); }
-    else { snake.pop(); }
+  function flap() {
+    if (over) return;
+    bird.vy = FLAP;
+  }
+
+  function collided() {
+    if (bird.y + bird.r >= SKY_H) return true;
+    if (bird.y - bird.r <= 0) return true;
+    for (let i = 0; i < pipes.length; i++) {
+      const p = pipes[i];
+      if (bird.x + bird.r > p.x && bird.x - bird.r < p.x + PIPE_W) {
+        if (bird.y - bird.r < p.gapY) return true;
+        if (bird.y + bird.r > p.gapY + PIPE_GAP) return true;
+      }
+    }
+    return false;
+  }
+
+  function update() {
+    tick++;
+    frame++;
+    groundOffset = (groundOffset + SPEED) % 24;
+
+    if (over) {
+      bird.vy += GRAVITY;
+      bird.y = Math.min(bird.y + bird.vy, SKY_H - bird.r);
+      bird.rot = Math.min(1.4, bird.rot + 0.06);
+      overFrames++;
+      if (overFrames > 75) reset();
+      return;
+    }
+
+    bird.vy += GRAVITY;
+    if (bird.vy > 12) bird.vy = 12;
+    bird.y += bird.vy;
+    bird.rot = Math.max(-0.55, Math.min(1.15, bird.vy / 11));
+
+    for (let i = 0; i < pipes.length; i++) pipes[i].x -= SPEED;
+
+    if (pipes.length && pipes[0].x + PIPE_W < -30) pipes.shift();
+
+    const last = pipes[pipes.length - 1];
+    if (!last || last.x < W - (PIPE_SPACING - 20)) spawnPipe(W + 20);
+
+    for (let i = 0; i < pipes.length; i++) {
+      const p = pipes[i];
+      if (!p.scored && p.x + PIPE_W < bird.x - bird.r) {
+        p.scored = true;
+        score++;
+      }
+    }
+
+    if (collided()) {
+      over = true;
+      overFrames = 0;
+      bird.vy = 3;
+    }
   }
 
   function draw() {
-    ctx.fillStyle = '#f9f7f2';
-    ctx.fillRect(0, 0, W, H);
+    // Sky
+    const sky = ctx.createLinearGradient(0, 0, 0, SKY_H);
+    sky.addColorStop(0, '#dff1fb');
+    sky.addColorStop(1, '#f7f4ec');
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, W, SKY_H);
 
-    ctx.strokeStyle = 'rgba(59,124,191,0.08)';
-    ctx.lineWidth = 1;
-    for (let i = 0; i <= COLS; i++) {
-      ctx.beginPath(); ctx.moveTo(i * CELL + 0.5, 0); ctx.lineTo(i * CELL + 0.5, H); ctx.stroke();
-    }
-    for (let i = 0; i <= ROWS; i++) {
-      ctx.beginPath(); ctx.moveTo(0, i * CELL + 0.5); ctx.lineTo(W, i * CELL + 0.5); ctx.stroke();
+    // Clouds
+    ctx.fillStyle = 'rgba(255,255,255,0.9)';
+    const span = W + 140;
+    for (let i = 0; i < 3; i++) {
+      let cx = ((i * 160 - tick * 0.35) % span + span) % span - 70;
+      const cy = 34 + i * 30;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 15, 0, Math.PI * 2);
+      ctx.arc(cx + 17, cy + 5, 11, 0, Math.PI * 2);
+      ctx.arc(cx - 17, cy + 5, 11, 0, Math.PI * 2);
+      ctx.fill();
     }
 
-    const pulse = 0.85 + 0.15 * Math.sin(Date.now() / 200);
-    ctx.fillStyle = '#c62828';
+    // Pipes
+    for (let i = 0; i < pipes.length; i++) {
+      const p = pipes[i];
+      const bottomY = p.gapY + PIPE_GAP;
+      ctx.fillStyle = '#4caf50';
+      ctx.fillRect(p.x, 0, PIPE_W, p.gapY);
+      ctx.fillRect(p.x, bottomY, PIPE_W, SKY_H - bottomY);
+      ctx.fillStyle = '#2e7d32';
+      ctx.fillRect(p.x - 3, p.gapY - 14, PIPE_W + 6, 14);
+      ctx.fillRect(p.x - 3, bottomY, PIPE_W + 6, 14);
+      ctx.fillStyle = 'rgba(255,255,255,.18)';
+      ctx.fillRect(p.x + 6, 0, 6, p.gapY);
+      ctx.fillRect(p.x + 6, bottomY, 6, SKY_H - bottomY);
+    }
+
+    // Ground
+    ctx.fillStyle = '#e6e1d4';
+    ctx.fillRect(0, SKY_H, W, GROUND_H);
+    ctx.fillStyle = '#2e7d32';
+    ctx.fillRect(0, SKY_H, W, 3);
+    ctx.fillStyle = '#cfc9b8';
+    for (let x = -groundOffset; x < W; x += 24) {
+      ctx.fillRect(x, SKY_H + 12, 12, 5);
+    }
+
+    // Bird
+    ctx.save();
+    ctx.translate(bird.x, bird.y);
+    ctx.rotate(bird.rot);
+
+    ctx.fillStyle = '#f0b429';
     ctx.beginPath();
-    ctx.arc(food.x * CELL + CELL / 2, food.y * CELL + CELL / 2, (CELL / 2 - 2) * pulse, 0, Math.PI * 2);
+    ctx.ellipse(0, 0, 13, 10.5, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    snake.forEach((s, i) => {
-      const isHead = i === 0;
-      ctx.fillStyle = isHead ? '#2e7d32' : '#4caf50';
-      const pad = isHead ? 1 : 2;
-      ctx.fillRect(s.x * CELL + pad, s.y * CELL + pad, CELL - pad * 2, CELL - pad * 2);
-      if (isHead) {
-        ctx.fillStyle = '#fff';
-        const ex = s.x * CELL + CELL / 2;
-        const ey = s.y * CELL + CELL / 2;
-        const off = 4;
-        ctx.beginPath();
-        ctx.arc(ex + dir.x * 3 - dir.y * off, ey + dir.y * 3 + dir.x * off, 2, 0, Math.PI * 2);
-        ctx.arc(ex + dir.x * 3 + dir.y * off, ey + dir.y * 3 - dir.x * off, 2, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    });
+    ctx.fillStyle = '#f7d774';
+    ctx.beginPath();
+    ctx.ellipse(-3, 2, 7, 5, -0.35, 0, Math.PI * 2);
+    ctx.fill();
 
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.arc(6, -4, 4.4, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#2e3b4e';
+    ctx.beginPath();
+    ctx.arc(7.5, -4, 2, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#ef6c00';
+    ctx.beginPath();
+    ctx.moveTo(11, 0);
+    ctx.lineTo(19, 3);
+    ctx.lineTo(11, 6);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.restore();
+
+    // Score
     ctx.fillStyle = '#3b7cbf';
-    ctx.font = 'bold 13px Arial, sans-serif';
-    ctx.textAlign = 'left'; ctx.textBaseline = 'top';
-    ctx.fillText('Score: ' + score, 8, 8);
+    ctx.font = 'bold 18px Arial, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    ctx.fillText(String(score), W / 2, 12);
+
+    // Overlays
+    if (over) {
+      ctx.fillStyle = 'rgba(245,242,235,0.78)';
+      ctx.fillRect(0, 0, W, SKY_H);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#c62828';
+      ctx.font = 'bold 20px Arial, sans-serif';
+      ctx.fillText('GAME OVER', W / 2, SKY_H / 2 - 14);
+      ctx.fillStyle = '#3b7cbf';
+      ctx.font = 'bold 12px Arial, sans-serif';
+      ctx.fillText('Score ' + score + ' — restarting…', W / 2, SKY_H / 2 + 14);
+    } else if (frame < 120) {
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = 'rgba(59,124,191,0.9)';
+      ctx.font = 'bold 12px Arial, sans-serif';
+      ctx.fillText('TAP / SPACE TO FLAP', W / 2, SKY_H - 26);
+    }
   }
 
   function loop() {
-    tickCount++;
-    if (tickCount % 6 === 0) step();
+    update();
     draw();
     raf = requestAnimationFrame(loop);
   }
 
-  reset(); loop();
-  return { stop() { if (raf) cancelAnimationFrame(raf); } };
+  const onPointer = (e) => { e.preventDefault(); flap(); };
+  const onKey = (e) => {
+    if (e.code === 'Space' || e.key === ' ' || e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') {
+      e.preventDefault();
+      flap();
+    }
+  };
+
+  canvas.addEventListener('pointerdown', onPointer);
+  document.addEventListener('keydown', onKey);
+
+  reset();
+  loop();
+
+  return {
+    stop() {
+      if (raf) cancelAnimationFrame(raf);
+      raf = null;
+      canvas.removeEventListener('pointerdown', onPointer);
+      document.removeEventListener('keydown', onKey);
+    }
+  };
 }
 
 /* ═══════════════ LOADING OVERLAY ═══════════════ */
@@ -704,16 +861,16 @@ function showLoadingOverlay(title, subtitle) {
   const overlay = document.getElementById('loadingOverlay');
   if (!overlay.classList.contains('hidden')) return;
   document.getElementById('loadingTitle').textContent = title || 'Loading…';
-  document.getElementById('loadingSubtitle').textContent = subtitle || 'Please wait';
+  document.getElementById('loadingSubtitle').textContent = subtitle || 'Please wait — tap the game to flap';
   overlay.classList.remove('hidden');
   document.body.style.overflow = 'hidden';
-  if (snakeInstance) snakeInstance.stop();
-  snakeInstance = startSnake('snakeCanvas');
+  if (loadingGameInstance) loadingGameInstance.stop();
+  loadingGameInstance = startFlappy('flappyCanvas');
 }
 function hideLoadingOverlay() {
   document.getElementById('loadingOverlay').classList.add('hidden');
   document.body.style.overflow = '';
-  if (snakeInstance) { snakeInstance.stop(); snakeInstance = null; }
+  if (loadingGameInstance) { loadingGameInstance.stop(); loadingGameInstance = null; }
 }
 
 /* ═══════════════ MATHJAX HELPER ═══════════════ */
@@ -801,7 +958,7 @@ async function doLogin() {
   errEl.textContent = '';
   if (!email || !code) { errEl.textContent = 'Please enter email and code.'; return; }
 
-  showLoadingOverlay('Logging in…', 'Verifying your credentials');
+  showLoadingOverlay('Logging in…', 'Verifying your credentials — tap the game to flap');
   try {
     const data = await apiPost({ action:'login', email, code });
     session = { email, code };
@@ -832,6 +989,13 @@ function logout() {
   practiceExams=[]; practiceAttemptsData=null;
   practiceSort='default'; practiceSearch=''; practiceSubjectFilter='All';
   stopCountdowns(); showView('view-login');
+}
+
+async function loadConfig() {
+  try {
+    const data = await apiGet('config');
+    config = data.config || {};
+  } catch(_) { config = {}; }
 }
 
 /* ═══════════════ VIEWS ═══════════════ */
@@ -868,6 +1032,8 @@ document.querySelectorAll('.sidebar nav button').forEach(btn => {
     if (panel === 'subject-wise') renderSubjectWise();
     if (panel === 'result-analysis') renderAnalysis();
     if (panel === 'profile') renderProfile();
+    if (panel === 'practice') renderPractice();
+    if (panel === 'vocabjam') renderVocabJam();
   };
 });
 
@@ -1011,12 +1177,18 @@ function onSubjectFilter(s) {
   renderPracticeExamList();
 }
 
+/* ── Practice Exam list with attempt status (mirrors Tracker) ── */
 function renderPracticeExamList() {
   const box = document.getElementById('practiceExamList');
+  if (!box) return;
+
   if (!practiceExams.length) {
     box.innerHTML = '<div class="card"><p style="opacity:.7;text-align:center;">No practice exams available. Check that Practice_Exams has rows with an ExamID column.</p></div>';
     return;
   }
+
+  // Attempt data per examId (same logic as the Tracker panel)
+  const tracker = computePracticeTracker();
 
   const needle = practiceSearch.trim().toLowerCase();
   let filtered = practiceExams.filter(e => {
@@ -1041,6 +1213,22 @@ function renderPracticeExamList() {
     return;
   }
 
+  const isAttempted = (id) => {
+    const t = tracker[id];
+    return !!(t && t.attempts > 0);
+  };
+
+  const totalFiltered  = filtered.length;
+  const totalAttempted = filtered.filter(e => isAttempted(e.examId)).length;
+
+  let html = `<div class="card" style="background:rgba(59,124,191,.04);border-color:var(--neon-cyan);">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap;">
+      <strong style="color:var(--neon-cyan);font-size:.95rem;">Practice Progress</strong>
+      <span style="font-size:.8rem;opacity:.75;">${totalAttempted} / ${totalFiltered} attempted</span>
+    </div>
+    <div class="tracker-progress"><div class="tracker-progress-fill" style="width:${totalFiltered ? (totalAttempted / totalFiltered) * 100 : 0}%"></div></div>
+  </div>`;
+
   const bySubject = {};
   filtered.forEach(e => {
     const s = e.subject || 'Other';
@@ -1050,14 +1238,22 @@ function renderPracticeExamList() {
     bySubject[s][t].push(e);
   });
 
-  let html = '';
   Object.keys(bySubject).sort().forEach(subj => {
     const topicMap = bySubject[subj];
-    const totalExams = Object.values(topicMap).reduce((a, b) => a + b.length, 0);
+    const allInSubject = [];
+    Object.values(topicMap).forEach(list => list.forEach(e => allInSubject.push(e)));
+    const totalExams = allInSubject.length;
+    const attemptedInSubject = allInSubject.filter(e => isAttempted(e.examId)).length;
+    const subjPct = totalExams ? (attemptedInSubject / totalExams) * 100 : 0;
+
     html += `<div class="card">
-      <h3 style="color:var(--neon-cyan);font-size:1.05rem;margin-bottom:.9rem;letter-spacing:.03em;">
-        ${escapeHtml(subj)} <span style="opacity:.55;font-weight:normal;">(${totalExams} exams)</span>
-      </h3>`;
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap;">
+        <h3 style="color:var(--neon-cyan);font-size:1.05rem;letter-spacing:.03em;">
+          ${escapeHtml(subj)} <span style="opacity:.55;font-weight:normal;">(${totalExams} exams)</span>
+        </h3>
+        <span style="font-size:.78rem;opacity:.7;">${attemptedInSubject} / ${totalExams} attempted</span>
+      </div>
+      <div class="tracker-progress" style="margin-bottom:1rem;"><div class="tracker-progress-fill" style="width:${subjPct}%"></div></div>`;
 
     Object.keys(topicMap).sort((a, b) => a.localeCompare(b)).forEach(topic => {
       const examsList = topicMap[topic];
@@ -1065,13 +1261,24 @@ function renderPracticeExamList() {
         <div style="font-size:.85rem;color:var(--neon-purple);font-weight:bold;margin-bottom:.5rem;padding-bottom:.3rem;border-bottom:1px solid var(--border);">
           ${escapeHtml(topic)} <span style="opacity:.6;font-weight:normal;">(${examsList.length})</span>
         </div>`;
+
       examsList.forEach(e => {
-        html += `<div class="exam-card" style="padding:.85rem 1rem;margin-bottom:.5rem;">
+        const t = tracker[e.examId];
+        const attempted = !!(t && t.attempts > 0);
+        const bestPct = attempted ? t.best.toFixed(1) + '%' : '';
+        const extra = attempted
+          ? ` · Best ${bestPct} · ${t.attempts} attempt${t.attempts === 1 ? '' : 's'}`
+          : '';
+
+        html += `<div class="exam-card" style="padding:.85rem 1rem;margin-bottom:.5rem;${attempted ? 'border-left:3px solid var(--neon-green);' : ''}">
           <div class="info">
-            <div class="name" style="font-size:.92rem;">${escapeHtml(e.examId)}</div>
-            <div class="meta">${e.questions} Q · ${e.duration} min${e.examNo ? ' · Exam ' + e.examNo : ''}</div>
+            <div class="name" style="font-size:.92rem;">
+              ${escapeHtml(e.examId)}
+              ${attempted ? '<span class="tracker-status done" style="vertical-align:middle;margin-left:.35rem;">✓ Attempted</span>' : ''}
+            </div>
+            <div class="meta">${e.questions} Q · ${e.duration} min${e.examNo ? ' · Exam ' + e.examNo : ''}${extra}</div>
           </div>
-          <button class="btn btn-primary btn-sm" data-examid="${escapeHtml(e.examId)}" onclick="startPracticeExam(this.dataset.examid)">Start</button>
+          <button class="btn btn-primary btn-sm" style="white-space:nowrap;" data-examid="${escapeHtml(e.examId)}" onclick="startPracticeExam(this.dataset.examid)">${attempted ? 'Practice Again' : 'Start'}</button>
         </div>`;
       });
       html += `</div>`;
@@ -1085,7 +1292,7 @@ function renderPracticeExamList() {
 
 async function startPracticeExam(examId) {
   if (!examId) { alert('Exam ID missing.'); return; }
-  showLoadingOverlay('Loading Practice…', 'Fetching questions');
+  showLoadingOverlay('Loading Practice…', 'Fetching questions — tap the game to flap');
   try {
     const data = await apiPost({
       action: 'getPracticeQuestions',
@@ -1160,7 +1367,7 @@ async function doSubmitPractice(auto) {
     answers: answers,
     timeTaken: timeTakenSeconds
   };
-  showLoadingOverlay('Submitting Practice…', 'Saving your score');
+  showLoadingOverlay('Submitting Practice…', 'Saving your score — tap the game to flap');
   try {
     const data = await apiPost(payload, 'practice');
     hideLoadingOverlay();
@@ -1175,6 +1382,9 @@ async function doSubmitPractice(auto) {
 async function refreshPracticeAttempts() {
   try {
     practiceAttemptsData = await apiPost({ action:'getAttempts', email:session.email, code:session.code }, 'practice');
+    // Keep the Practice Exam panel in sync with the Tracker
+    if (document.getElementById('practiceExamList')) renderPracticeExamList();
+    if (document.getElementById('practiceStatsCard')) renderPracticeStats();
   } catch(_) {}
 }
 
@@ -1223,12 +1433,14 @@ function loadExamFile(slug) {
 async function startExam(slug) {
   const ex = exams.find(e => e.slug === slug);
   if (!ex) { alert('Exam not found.'); return; }
+  showLoadingOverlay('Loading Exam…', 'Fetching questions — tap the game to flap');
   try {
     const data = await loadExamFile(slug);
     EXAM_META = data.meta; QUESTIONS = data.questions || [];
     if (!QUESTIONS.length) throw new Error('No questions in ' + slug);
     DURATION_MIN = Number(EXAM_META.durationMinutes || ex.duration || 45);
-  } catch (err) { alert('Failed to load exam: ' + err.message); return; }
+  } catch (err) { hideLoadingOverlay(); alert('Failed to load exam: ' + err.message); return; }
+  hideLoadingOverlay();
 
   answers = new Array(QUESTIONS.length).fill(null);
   tabSwitches = 0; timeLeft = DURATION_MIN * 60;
@@ -1252,6 +1464,7 @@ function beforeUnloadHandler(e) { if (!examActive) return; e.preventDefault(); e
 
 /* ═══════════════ TIMER ═══════════════ */
 function startTimer() {
+  clearInterval(timerInterval);
   updateTimerDisplay();
   timerInterval = setInterval(() => {
     timeLeft--; updateTimerDisplay();
@@ -1356,7 +1569,7 @@ async function doSubmit(auto) {
     autoSubmitted: !!auto
   };
 
-  showLoadingOverlay('Submitting…', 'Saving your answers');
+  showLoadingOverlay('Submitting…', 'Saving your answers — tap the game to flap');
   try {
     const data = await apiPost(payload);
     hideLoadingOverlay();
@@ -2032,42 +2245,68 @@ async function renderSubjectWise() {
   c.innerHTML = html;
 }
 
+/* ═══════════════ PRACTICE RESOURCE ═══════════════ */
 function renderPractice() {
   const c = document.getElementById('practiceContent');
   c.innerHTML = '<div class="card" style="text-align:center;padding:2rem;color:var(--neon-cyan);">Loading…</div>';
   apiGet('resources').then(data => {
     const res = data.resources || [];
-    if (!res.length) { c.innerHTML = '<div class="card"><p style="opacity:.7;text-align:center;">No resources yet. Add rows to the Resources sheet.</p></div>'; return; }
-    c.innerHTML = res.map(r => `<div class="exam-card">
-      <div class="info">
-        <div class="name">${escapeHtml(r.Title || r['Title'] || '')}</div>
-        <div class="meta">${escapeHtml(r.Category || r['Category'] || '')} ${r.Note || r['Note'] ? '· ' + escapeHtml(r.Note || r['Note']) : ''}</div>
-      </div>
-      <a href="${escapeHtml(r.URL || r['URL'] || '#')}" target="_blank" rel="noopener" class="btn btn-sm" style="text-decoration:none;">Open</a>
-    </div>`).join('');
-  }).catch(() => { c.innerHTML = '<div class="card"><p style="color:var(--neon-red);">Could not load resources.</p></div>'; });
+    if (!res.length) {
+      c.innerHTML = '<div class="card"><p style="opacity:.7;text-align:center;">No resources yet. Add rows to the Resources sheet.</p></div>';
+      return;
+    }
+    c.innerHTML = res.map(r => {
+      const title = r.Title || r['Title'] || r.title || '';
+      const cat   = r.Category || r['Category'] || r.category || '';
+      const note  = r.Note || r['Note'] || r.note || '';
+      const link  = r.Link || r['Link'] || r.link || r.URL || r.url || '';
+
+      const linkBtn = link
+        ? `<a class="btn btn-sm" href="${escapeHtml(link)}" target="_blank" rel="noopener">Open</a>`
+        : '';
+
+      return `<div class="exam-card">
+        <div class="info">
+          <div class="name">${escapeHtml(title)}</div>
+          <div class="meta">${escapeHtml(cat)}${note ? ' · ' + escapeHtml(note) : ''}</div>
+        </div>
+        ${linkBtn}
+      </div>`;
+    }).join('');
+  }).catch(err => {
+    c.innerHTML = `<div class="card"><p style="color:var(--neon-red);font-weight:bold;">Failed to load resources: ${escapeHtml(err.message)}</p></div>`;
+  });
 }
 
+/* ═══════════════ VOCABJAM ═══════════════ */
 function renderVocabJam() {
   const c = document.getElementById('vocabjamContent');
-  const url = config.VOCABJAM_URL || config.vocabjam_url || VOCABJAM_FALLBACK_URL;
-  c.innerHTML = `<div class="card" style="text-align:center;padding:2rem 1.5rem;">
-    <p style="margin-bottom:1.2rem;line-height:1.6;">Practice vocabulary with VocabJam — the C Unit's interactive word trainer.</p>
-    <a href="${escapeHtml(url)}" target="_blank" rel="noopener" class="btn btn-primary" style="display:inline-block;text-decoration:none;">Open VocabJam</a>
-  </div>`;
-}
+  const url = VOCABJAM_FALLBACK_URL;
 
-async function loadConfig() {
-  try { const data = await apiGet('config'); config = data.config || {}; } catch(_) { config = {}; }
+  c.innerHTML = `<div class="card" style="background:rgba(106,76,147,.05);border-color:var(--neon-purple);">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap;">
+        <div>
+          <strong style="color:var(--neon-purple);font-size:1.05rem;">VocabJam</strong>
+          <div style="font-size:.78rem;opacity:.7;margin-top:.25rem;">Vocabulary practice — opens embedded below.</div>
+        </div>
+        <a class="btn btn-sm" href="${escapeHtml(url)}" target="_blank" rel="noopener">Open in New Tab</a>
+      </div>
+    </div>
+    <div class="vocabjam-frame-wrap">
+      <iframe src="${escapeHtml(url)}" title="VocabJam" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>`;
 }
 
 /* ═══════════════ BOOT ═══════════════ */
-document.addEventListener('DOMContentLoaded', () => { if (!tryAutoLogin()) showView('view-login'); });
-document.getElementById('loginCode').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
-document.getElementById('loginEmail').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('loginCode').focus(); });
+document.addEventListener('DOMContentLoaded', () => {
+  const emailEl = document.getElementById('loginEmail');
+  const codeEl  = document.getElementById('loginCode');
+  if (emailEl) emailEl.addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+  if (codeEl)  codeEl.addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
 
-document.getElementById('answerSheetModal').addEventListener('click', (e) => {
-  if (e.target.id === 'answerSheetModal') closeAnswerSheet();
+  if (!tryAutoLogin()) {
+    showView('view-login');
+  }
 });
 </script>
 </body>
