@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Question Reader — q_juiba1.js</title>
+<style>
+:root{
+  --bg:#f5f2eb; --card:#ffffff; --alt:#f9f7f2;
+  --text:#2e3b4e; --border:#d8d4c8;
+  --cyan:#3b7cbf; --green:#2e7d32; --red:#c62828;
+  --yellow:#ef6c00; --purple:#6a4c93;
+  --shadow:0 2px 10px rgba(0,0,0,.07);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg); color:var(--text); min-height:100vh;
+  -webkit-text-size-adjust:100%;
+}
+body{padding-bottom:3rem;}
+
+/* ── TOP BAR ─────────────────────────────── */
+.topbar{
+  position:sticky; top:0; z-index:100;
+  background:rgba(245,242,235,.97);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--border);
+  box-shadow:0 2px 10px rgba(0,0,0,.05);
+  padding:.6rem 1rem;
+}
+.topbar-row{
+  display:flex; align-items:center; gap:.75rem; flex-wrap:wrap;
+  max-width:1100px; margin:0 auto;
+}
+.brand{
+  font-size:1rem; font-weight:bold; color:var(--cyan);
+  letter-spacing:.08em; white-space:nowrap;
+}
+.brand small{
+  font-size:.72rem; color:var(--yellow); letter-spacing:.04em;
+  font-weight:bold; margin-left:.4rem;
+}
+.tools{
+  display:flex; align-items:center; gap:.5rem; flex-wrap:wrap;
+  margin-left:auto;
+}
+.tools input[type=text], .tools select{
+  padding:.5rem .8rem; border:1px solid var(--border);
+  border-radius:7px; font-family:inherit; font-size:.85rem;
+  background:var(--alt); color:var(--text); outline:none;
+  min-height:38px;
+}
+.tools input[type=text]{width:220px; min-width:140px;}
+.tools input[type=text]:focus, .tools select:focus{border-color:var(--cyan);}
+.tools button{
+  padding:.5rem .9rem; border:1px solid var(--border);
+  background:var(--card); border-radius:7px; cursor:pointer;
+  font-family:inherit; font-size:.82rem; font-weight:bold;
+  color:var(--cyan); min-height:38px; transition:all .15s;
+}
+.tools button:hover{background:var(--cyan); color:#fff; border-color:var(--cyan);}
+.switch{
+  display:flex; align-items:center; gap:.4rem; font-size:.82rem;
+  font-weight:bold; color:var(--cyan); cursor:pointer;
+  user-select:none; white-space:nowrap;
+}
+.switch input{width:18px; height:18px; accent-color:var(--green); cursor:pointer;}
+
+/* ── STATS + ANSWER KEY ──────────────────── */
+.stats{
+  max-width:1100px; margin:.75rem auto 0; padding:0 1rem;
+  font-size:.82rem; color:var(--text); opacity:.8;
+}
+.stats b{color:var(--cyan);}
+
+.answerkey{
+  max-width:1100px; margin:.6rem auto 0; padding:.6rem 1rem;
+  display:flex; flex-wrap:wrap; gap:.35rem;
+  max-height:120px; overflow-y:auto;
+  background:var(--card); border:1px solid var(--border);
+  border-radius:10px;
+}
+.answerkey.hidden{display:none;}
+.keychip{
+  font-size:.72rem; font-weight:bold; padding:.18rem .5rem;
+  border-radius:5px; background:var(--alt); border:1px solid var(--border);
+  cursor:pointer; transition:all .12s; white-space:nowrap;
+  color:var(--text);
+}
+.keychip:hover{background:var(--cyan); color:#fff; border-color:var(--cyan);}
+.keychip .k{color:var(--green);}
+.keychip.missing .k{color:var(--red);}
+
+/* ── MAIN ────────────────────────────────── */
+main{max-width:1100px; margin:0 auto; padding:1rem;}
+.empty{
+  text-align:center; padding:3rem 1rem; color:var(--cyan);
+  font-weight:bold; font-size:.95rem;
+}
+.q-card{
+  background:var(--card); border:1px solid var(--border);
+  border-radius:12px; padding:1.15rem 1.25rem;
+  margin-bottom:.9rem; box-shadow:var(--shadow);
+  border-left:4px solid var(--border);
+  transition:border-color .2s;
+}
+.q-card.has-key{border-left-color:var(--green);}
+.q-card.no-key{border-left-color:var(--red);}
+.q-card.collapsed .q-body{display:none;}
+
+.q-head{
+  display:flex; align-items:center; gap:.6rem; flex-wrap:wrap;
+  cursor:pointer;
+}
+.q-num{
+  font-size:.8rem; font-weight:bold; color:var(--cyan);
+  background:rgba(59,124,191,.08); padding:.28rem .6rem;
+  border-radius:5px; letter-spacing:.03em;
+}
+.q-subj{
+  font-size:.72rem; font-weight:bold; color:var(--purple);
+  border:1px solid var(--purple); padding:.2rem .55rem;
+  border-radius:5px;
+}
+.q-topic{
+  font-size:.7rem; color:var(--text); opacity:.65; font-weight:bold;
+}
+.q-head .spacer{flex:1;}
+.q-toggle{
+  font-size:.68rem; color:var(--text); opacity:.5;
+  font-weight:bold; letter-spacing:.05em;
+}
+.q-body{margin-top:.9rem;}
+
+.scenario-box{
+  background:rgba(106,76,147,.06);
+  border-left:3px solid var(--purple);
+  border-radius:6px; padding:.7rem .95rem;
+  margin-bottom:.85rem; font-size:.9rem; line-height:1.65;
+  word-break:break-word;
+}
+.q-text{
+  font-size:1.02rem; line-height:1.75; color:#1a1a1a;
+  margin-bottom:.9rem; word-break:break-word;
+}
+.opts{display:flex; flex-direction:column; gap:.45rem;}
+.opt{
+  display:flex; align-items:flex-start; gap:.75rem;
+  padding:.7rem .9rem; border:1px solid var(--border);
+  border-radius:9px; background:var(--alt);
+  font-size:.95rem; line-height:1.6; word-break:break-word;
+  transition:all .15s; cursor:pointer;
+}
+.opt:hover{border-color:var(--cyan);}
+.opt .ltr{
+  font-weight:bold; color:var(--cyan); min-width:1.5rem; font-size:.95rem;
+}
+.opt .txt{flex:1;}
+.opt .tick{
+  color:var(--green); font-weight:bold; font-size:1rem;
+  margin-left:auto; padding-left:.5rem;
+}
+.opt.correct{
+  border-color:var(--green); background:rgba(46,125,50,.10);
+  box-shadow:0 0 0 2px rgba(46,125,50,.08);
+}
+.opt.correct .ltr{color:var(--green);}
+.opt.wrong{
+  border-color:var(--red); background:rgba(198,40,40,.08);
+}
+.opt.wrong .ltr{color:var(--red);}
+
+.expl{
+  background:rgba(59,124,191,.06);
+  border-left:3px solid var(--cyan);
+  border-radius:6px; padding:.65rem .95rem;
+  margin-top:.8rem; font-size:.86rem; line-height:1.65;
+  word-break:break-word;
+}
+.expl strong{color:var(--cyan);}
+
+.reveal-btn{
+  font-size:.72rem; font-weight:bold; padding:.3rem .75rem;
+  border:1px solid var(--yellow); color:var(--yellow);
+  background:transparent; border-radius:6px; cursor:pointer;
+  font-family:inherit; transition:all .15s;
+}
+.reveal-btn:hover{background:var(--yellow); color:#fff;}
+
+.no-key-warn{
+  font-size:.72rem; color:var(--red); font-weight:bold;
+  margin-top:.6rem;
+}
+
+/* ── LOADER / ERROR ──────────────────────── */
+.loader{
+  text-align:center; padding:3rem 1rem; color:var(--cyan);
+  font-weight:bold; font-size:.95rem;
+}
+.loader .err{color:var(--red); display:block; margin-top:.75rem; font-size:.85rem;}
+.file-pick{
+  display:inline-block; margin-top:1rem; padding:.7rem 1.3rem;
+  border:2px solid var(--cyan); color:var(--cyan); border-radius:8px;
+  font-weight:bold; font-size:.85rem; cursor:pointer;
+  background:transparent; font-family:inherit;
+}
+.file-pick:hover{background:var(--cyan); color:#fff;}
+
+/* ── MATHJAX ─────────────────────────────── */
+mjx-container{display:inline-block; vertical-align:middle;}
+mjx-container[jax="CHTML"][display="true"]{
+  display:block; margin:.6em 0; text-align:center;
+}
+
+/* ── MOBILE ──────────────────────────────── */
+@media (max-width:700px){
+  .tools{width:100%; margin-left:0;}
+  .tools input[type=text]{flex:1; width:auto;}
+  .q-card{padding:.9rem 1rem;}
+  .q-text{font-size:.98rem;}
+  .opt{font-size:.9rem; padding:.65rem .8rem;}
+  .answerkey{max-height:96px;}
+}
+@media print{
+  .topbar,.answerkey,.stats,.reveal-btn{display:none !important;}
+  .q-card{break-inside:avoid; box-shadow:none;}
+  body{background:#fff;}
+}
+</style>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    displayMath: [['$$','$$'], ['\\[','\\]']]
+  },
+  chtml: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-row">
+    <div class="brand">QUESTION READER <small id="srcTag">q_juiba1.js</small></div>
+    <div class="tools">
+      <input type="text" id="search" placeholder="Search question, option, topic…">
+      <select id="subjectFilter"><option value="All">All subjects</option></select>
+      <label class="switch"><input type="checkbox" id="showAnswers" checked> Show answers</label>
+      <button id="toggleKey">Answer key</button>
+      <button id="collapseAll">Collapse all</button>
+    </div>
+  </div>
+</div>
+
+<div class="stats" id="stats"></div>
+<div class="answerkey hidden" id="answerKey"></div>
+<main id="app"><div class="loader">Loading q_juiba1.js…</div></main>
+
+<script>
+/* ══════════════════════════════════════════════════════════
+   CONFIG
+   ══════════════════════════════════════════════════════════ */
+const SLUG = 'juiba1';
+const LETTERS = ['A','B','C','D','E','F'];
+
+/* ══════════════════════════════════════════════════════════
+   STATE
+   ══════════════════════════════════════════════════════════ */
+let ALL = [];              // normalized questions
+let showAnswers = true;
+let query = '';
+let subjectFilter = 'All';
+
+/* ══════════════════════════════════════════════════════════
+   HELPERS
+   ══════════════════════════════════════════════════════════ */
+function esc(s){
+  return String(s == null ? '' : s)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+function typeset(el){
+  if (!el) return;
+  const run = () => {
+    if (window.MathJax && typeof MathJax.typesetPromise === 'function') {
+      MathJax.typesetPromise([el]).catch(()=>{});
+    }
+  };
+  if (window.MathJax && MathJax.typesetPromise) { run(); return; }
+  let tries = 0;
+  const poll = () => {
+    tries++;
+    if (window.MathJax && MathJax.typesetPromise) run();
+    else if (tries < 120) setTimeout(poll, 100);
+  };
+  setTimeout(poll, 100);
+}
+
+/* ══════════════════════════════════════════════════════════
+   NORMALIZER — handles many possible shapes of question objects
+   ══════════════════════════════════════════════════════════ */
+function looksLikeQuestion(o){
+  if (!o || typeof o !== 'object' || Array.isArray(o)) return false;
+  return ('question' in o) || ('q' in o) || ('questionText' in o) ||
+         ('text' in o && ('A' in o || 'options' in o || 'choices' in o));
+}
+
+function extractExamShape(val){
+  if (!val) return null;
+  if (Array.isArray(val) && val.length && looksLikeQuestion(val[0])) {
+    return { questions: val, meta: {} };
+  }
+  if (typeof val === 'object' && Array.isArray(val.questions)) {
+    return { questions: val.questions, meta: val.meta || val };
+  }
+  return null;
+}
+
+function normalize(raw, idx){
+  const pick = (...keys) => {
+    for (const k of keys){
+      const v = raw[k];
+      if (v !== undefined && v !== null && String(v).trim() !== '') return v;
+    }
+    return '';
+  };
+
+  const question   = pick('question','q','questionText','text','prompt','stem');
+  const scenario   = pick('scenario','passage','context','case','paragraph','comprehension');
+  const subject    = pick('subject','section','category','paper','part');
+  const topic      = pick('topic','chapter','subtopic','lesson');
+  const explanation= pick('explanation','explain','rationale','solution','reason','note');
+
+  /* ── options ── */
+  let opts = [];
+  LETTERS.forEach(L => {
+    const v = raw[L] !== undefined ? raw[L] : raw[L.toLowerCase()];
+    if (v !== undefined && v !== null && String(v).trim() !== ''){
+      opts.push({ letter: L, text: String(v) });
+    }
+  });
+  if (!opts.length){
+    const arr = raw.options || raw.choices || raw.alternatives;
+    if (Array.isArray(arr)){
+      arr.forEach((v, i) => {
+        if (v === undefined || v === null || String(v).trim() === '') return;
+        if (typeof v === 'object'){
+          const l = String(v.letter || v.key || v.label || LETTERS[i]).toUpperCase();
+          opts.push({ letter: l, text: String(v.text || v.value || v.content || '') });
+        } else {
+          opts.push({ letter: LETTERS[i], text: String(v) });
+        }
+      });
+    } else if (arr && typeof arr === 'object'){
+      Object.keys(arr).sort().forEach(k => {
+        opts.push({ letter: String(k).toUpperCase(), text: String(arr[k]) });
+      });
+    }
+  }
+
+  /* ── answer key ── */
+  let ansRaw = pick('ansKey','answer','correct','correctAnswer','key','ans','correctOption','answerKey');
+  let ans = String(ansRaw).trim().toUpperCase();
+
+  // "(A)" / "A)" / "A." → "A"
+  const m1 = ans.match(/^[\(\[\s]*([A-F])[\)\]\.\s]*$/);
+  if (m1) ans = m1[1];
+
+  // "1".."6" → letter
+  if (/^[1-9]$/.test(ans)){
+    const n = Number(ans) - 1;
+    if (LETTERS[n]) ans = LETTERS[n];
+  }
+
+  // full option text → letter
+  if (ans.length > 1){
+    const hit = opts.find(o => o.text.trim().toUpperCase() === ans);
+    if (hit) ans = hit.letter;
+    else {
+      const m2 = ans.match(/\b([A-F])\b/);
+      if (m2) ans = m2[1];
+    }
+  }
+
+  if (!/^[A-F]$/.test(ans)) ans = '';
+
+  return {
+    n: idx + 1,
+    subject: String(subject || 'General'),
+    topic: String(topic || ''),
+    scenario: String(scenario || ''),
+    question: String(question || ''),
+    options: opts,
+    answer: ans,
+    explanation: String(explanation || ''),
+    _revealed: false,
+    _picked: null
+  };
+}
+
+/* ══════════════════════════════════════════════════════════
+   LOADING q_juiba1.js
+   ══════════════════════════════════════════════════════════ */
+function loadScript(slug){
+  return new Promise((resolve, reject) => {
+    // already registered?
+    if (window.EXAM_REGISTRY && window.EXAM_REGISTRY[slug]){
+      return resolve(window.EXAM_REGISTRY[slug]);
+    }
+
+    const before = new Set(Object.keys(window));
+    const s = document.createElement('script');
+    s.src = 'q_' + slug + '.js';
+    s.async = true;
+
+    s.onload = () => {
+      const reg = window.EXAM_REGISTRY || {};
+      if (reg[slug]) return resolve(reg[slug]);
+
+      // registry under a different key
+      const keys = Object.keys(reg);
+      if (keys.length){
+        const hit = keys.find(k => k.toLowerCase() === slug) || keys[keys.length - 1];
+        return resolve(reg[hit]);
+      }
+
+      // maybe a plain global was defined
+      const added = Object.keys(window).filter(k => !before.has(k));
+      for (const k of added){
+        const shape = extractExamShape(window[k]);
+        if (shape) return resolve(shape);
+      }
+
+      reject(new Error('q_' + slug + '.js loaded, but no EXAM_REGISTRY entry or question array was found.'));
+    };
+
+    s.onerror = () => reject(new Error('Could not load q_' + slug + '.js — put it in the same folder as this HTML file.'));
+    document.head.appendChild(s);
+  });
+}
+
+function loadFromText(text){
+  try { new Function(text)(); }
+  catch (e){
+    // maybe raw JSON
+    const j = JSON.parse(text);
+    const shape = extractExamShape(j);
+    if (shape) return shape;
+    throw new Error('File is neither JS nor a JSON question array.');
+  }
+  const reg = window.EXAM_REGISTRY || {};
+  const keys = Object.keys(reg);
+  if (keys.length) return reg[keys.find(k => k.toLowerCase() === SLUG) || keys[keys.length - 1]];
+
+  for (const k of Object.keys(window)){
+    const shape = extractExamShape(window[k]);
+    if (shape) return shape;
+  }
+  throw new Error('No questions found in that file.');
+}
+
+/* ══════════════════════════════════════════════════════════
+   BOOT
+   ══════════════════════════════════════════════════════════ */
+function boot(data){
+  const rawQs = (data && data.questions) || [];
+  if (!rawQs.length){
+    document.getElementById('app').innerHTML =
+      '<div class="loader"><span class="err">q_' + SLUG + '.js contains 0 questions.</span></div>';
+    return;
+  }
+  ALL = rawQs.map(normalize);
+
+  const meta = data.meta || {};
+  document.getElementById('srcTag').textContent =
+    'q_' + SLUG + '.js' + (meta.type ? ' · ' + meta.type : '');
+
+  buildSubjectFilter();
+  renderStats();
+  renderAnswerKey();
+  render();
+}
+
+function buildSubjectFilter(){
+  const sel = document.getElementById('subjectFilter');
+  const subs = Array.from(new Set(ALL.map(q => q.subject))).sort();
+  sel.innerHTML = '<option value="All">All subjects (' + ALL.length + ')</option>' +
+    subs.map(s => {
+      const c = ALL.filter(q => q.subject === s).length;
+      return '<option value="' + esc(s) + '">' + esc(s) + ' (' + c + ')</option>';
+    }).join('');
+}
+
+function renderStats(){
+  const withKey = ALL.filter(q => q.answer).length;
+  const noKey = ALL.length - withKey;
+  const subs = new Set(ALL.map(q => q.subject)).size;
+  document.getElementById('stats').innerHTML =
+    '<b>' + ALL.length + '</b> questions &nbsp;·&nbsp; ' +
+    '<b>' + subs + '</b> subject' + (subs === 1 ? '' : 's') + ' &nbsp;·&nbsp; ' +
+    '<b>' + withKey + '</b> with answer key' +
+    (noKey ? ' &nbsp;·&nbsp; <span style="color:var(--red);font-weight:bold;">' + noKey + ' missing</span>' : '');
+}
+
+function renderAnswerKey(){
+  const box = document.getElementById('answerKey');
+  box.innerHTML = ALL.map(q =>
+    '<span class="keychip' + (q.answer ? '' : ' missing') + '" data-jump="' + q.n + '">' +
+      q.n + ':' + (q.answer ? '<span class="k">' + q.answer + '</span>' : '<span class="k">—</span>') +
+    '</span>'
+  ).join('');
+}
+
+/* ══════════════════════════════════════════════════════════
+   RENDER
+   ══════════════════════════════════════════════════════════ */
+function cardHtml(q){
+  const revealed = showAnswers || q._revealed;
+
+  const opts = q.options.map(o => {
+    const isAns = revealed && o.letter === q.answer;
+    const isPicked = q._picked === o.letter;
+    let cls = 'opt';
+    if (isAns) cls += ' correct';
+    else if (isPicked) cls += ' wrong';
+
+    return '<div class="' + cls + '" data-n="' + q.n + '" data-l="' + o.letter + '">' +
+      '<span class="ltr">' + o.letter + '</span>' +
+      '<span class="txt">' + o.text + '</span>' +
+      (isAns ? '<span class="tick">✓</span>' : '') +
+    '</div>';
+  }).join('');
+
+  const revealBtn = (!revealed)
+    ? '<button class="reveal-btn" data-reveal="' + q.n + '">Reveal answer</button>'
+    : '';
+
+  return '' +
+  '<div class="q-card ' + (q.answer ? 'has-key' : 'no-key') + '" id="q-' + q.n + '">' +
+    '<div class="q-head" data-toggle="' + q.n + '">' +
+      '<span class="q-num">Q ' + q.n + '</span>' +
+      '<span class="q-subj">' + esc(q.subject) + '</span>' +
+      (q.topic ? '<span class="q-topic">' + esc(q.topic) + '</span>' : '') +
+      '<span class="spacer"></span>' +
+      revealBtn +
+    '</div>' +
+    '<div class="q-body">' +
+      (q.scenario ? '<div class="scenario-box">' + q.scenario + '</div>' : '') +
+      '<div class="q-text">' + q.question + '</div>' +
+      '<div class="opts">' + opts + '</div>' +
+      (revealed && q.explanation
+        ? '<div class="expl"><strong>Explanation:</strong> ' + q.explanation + '</div>'
+        : '') +
+      (!q.answer ? '<div class="no-key-warn">⚠ No answer key found for this question.</div>' : '') +
+    '</div>' +
+  '</div>';
+}
+
+function render(){
+  const app = document.getElementById('app');
+  const needle = query.trim().toLowerCase();
+
+  const list = ALL.filter(q => {
+    if (subjectFilter !== 'All' && q.subject !== subjectFilter) return false;
+    if (!needle) return true;
+    const hay = [
+      q.question, q.scenario, q.explanation, q.subject, q.topic, q.answer,
+      q.options.map(o => o.text).join(' ')
+    ].join(' ').toLowerCase();
+    return hay.indexOf(needle) !== -1;
+  });
+
+  if (!list.length){
+    app.innerHTML = '<div class="empty">No questions match your filter.</div>';
+    return;
+  }
+
+  app.innerHTML = list.map(cardHtml).join('');
+  typeset(app);
+}
+
+/* ══════════════════════════════════════════════════════════
+   EVENTS
+   ══════════════════════════════════════════════════════════ */
+document.getElementById('search').addEventListener('input', e => {
+  query = e.target.value;
+  render();
+});
+
+document.getElementById('subjectFilter').addEventListener('change', e => {
+  subjectFilter = e.target.value;
+  render();
+});
+
+document.getElementById('showAnswers').addEventListener('change', e => {
+  showAnswers = e.target.checked;
+  ALL.forEach(q => { q._revealed = false; q._picked = null; });
+  render();
+});
+
+document.getElementById('toggleKey').addEventListener('click', () => {
+  document.getElementById('answerKey').classList.toggle('hidden');
+});
+
+document.getElementById('collapseAll').addEventListener('click', e => {
+  const cards = document.querySelectorAll('.q-card');
+  const anyOpen = Array.from(cards).some(c => !c.classList.contains('collapsed'));
+  cards.forEach(c => c.classList.toggle('collapsed', anyOpen));
+  e.target.textContent = anyOpen ? 'Expand all' : 'Collapse all';
+});
+
+document.getElementById('answerKey').addEventListener('click', e => {
+  const chip = e.target.closest('[data-jump]');
+  if (!chip) return;
+  const card = document.getElementById('q-' + chip.dataset.jump);
+  if (!card) return;
+  card.classList.remove('collapsed');
+  const top = card.getBoundingClientRect().top + window.pageYOffset - 90;
+  window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+});
+
+document.getElementById('app').addEventListener('click', e => {
+  // reveal button
+  const rev = e.target.closest('[data-reveal]');
+  if (rev){
+    e.stopPropagation();
+    const q = ALL.find(x => x.n === Number(rev.dataset.reveal));
+    if (q) { q._revealed = true; render(); }
+    return;
+  }
+
+  // option click (quiz mode)
+  const opt = e.target.closest('.opt');
+  if (opt && !showAnswers){
+    const q = ALL.find(x => x.n === Number(opt.dataset.n));
+    if (q && !q._revealed){
+      q._picked = opt.dataset.l;
+      q._revealed = true;
+      render();
+    }
+    return;
+  }
+
+  // collapse toggle
+  const head = e.target.closest('[data-toggle]');
+  if (head){
+    const card = head.closest('.q-card');
+    if (card) card.classList.toggle('collapsed');
+  }
+});
+
+/* ══════════════════════════════════════════════════════════
+   START
+   ══════════════════════════════════════════════════════════ */
+(async function init(){
+  try {
+    const data = await loadScript(SLUG);
+    boot(data);
+  } catch (err){
+    document.getElementById('app').innerHTML =
+      '<div class="loader">' +
+        '<span class="err">' + esc(err.message) + '</span>' +
+        '<div style="margin-top:1rem;font-size:.82rem;opacity:.75;color:var(--text);font-weight:normal;">' +
+          'Tip: keep <b>q_' + SLUG + '.js</b> in the same folder as this file, or load it manually below.' +
+        '</div>' +
+        '<button class="file-pick" id="pickFile">Choose q_' + SLUG + '.js…</button>' +
+        '<input type="file" id="fileInput" accept=".js,.json,.txt" style="display:none">' +
+      '</div>';
+
+    document.getElementById('pickFile').onclick = () => document.getElementById('fileInput').click();
+    document.getElementById('fileInput').onchange = async (ev) => {
+      const f = ev.target.files && ev.target.files[0];
+      if (!f) return;
+      try {
+        const text = await f.text();
+        boot(loadFromText(text));
+      } catch (e2){
+        document.getElementById('app').innerHTML =
+          '<div class="loader"><span class="err">' + esc(e2.message) + '</span></div>';
+      }
+    };
+  }
+})();
+</script>
+</body>
+</html>
